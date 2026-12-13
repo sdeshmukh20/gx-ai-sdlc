@@ -2,26 +2,26 @@ schema_version: 1
 
 workflow:
   id: ai-sdlc-local
-  status: initialized
+  status: blocked
   current_phase: requirement
-  active_agent: null
+  active_agent: Requirement Agent
   last_completed_phase: null
-  last_event_at: null
+  last_event_at: "2026-12-13T15:22:41Z"
 
 phases:
   requirement:
-    status: not_started
-    requirement_id: null
-    original_prompt: null
-    refined_draft: null
-    artifact_version: 0
-    started_at: null
+    status: blocked
+    requirement_id: requirement-001
+    original_prompt: .ai-sdlc/artifacts/requirements/requirement-001-original.txt
+    refined_draft: .ai-sdlc/artifacts/requirements/requirement-001-draft.md
+    artifact_version: 1
+    started_at: "2026-12-13T15:22:41Z"
     completed_at: null
     approved_at: null
     approved_by: null
     reopened: false
     downstream_review_required: false
-    blocking_reason: null
+    blocking_reason: Unresolved owner clarification is required for route, exact message text, delivery mechanism, public scope, and update behavior.
 
   architecture:
     status: not_started
@@ -95,6 +95,31 @@ phases:
     downstream_review_required: false
     blocking_reason: null
 
-clarifications: []
+clarifications:
+  - id: Q-001
+    requirement_id: requirement-001
+    question: Which dashboard route or page should display the message?
+    status: open
+    resolution: null
+  - id: Q-002
+    requirement_id: requirement-001
+    question: Is the source text exactly "Hello THis is GX bank", including the existing capitalization, or should it be corrected?
+    status: open
+    resolution: null
+  - id: Q-003
+    requirement_id: requirement-001
+    question: Is the message static content or must it be supplied through a backend REST API?
+    status: open
+    resolution: null
+  - id: Q-004
+    requirement_id: requirement-001
+    question: Must anonymous access remain available for every environment, including production?
+    status: open
+    resolution: null
+  - id: Q-005
+    requirement_id: requirement-001
+    question: Should the message update dynamically or remain unchanged until redeployment?
+    status: open
+    resolution: null
 failure_events: []
 approval_events: []
