@@ -4,7 +4,7 @@
 - Artifact: requirement-001-draft.md
 - Original Prompt: requirement-001-original.txt
 - Draft Version: 1
-- Status: awaiting-approval
+- Status: approved
 
 ## Overview
 
@@ -90,6 +90,6 @@ An anonymous user can open the home-page dashboard and receive `Hello, this is G
 
 ## Approval
 
-- Status: awaiting-approval
-- Approved by:
-- Approved at:
+- Status: approved
+- Approved by: owner
+- Approved at: 2026-12-13T16:39:22Z
