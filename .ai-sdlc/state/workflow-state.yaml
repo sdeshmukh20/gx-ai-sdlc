@@ -2,26 +2,26 @@ schema_version: 1
 
 workflow:
   id: ai-sdlc-local
-  status: blocked
+  status: awaiting_approval
   current_phase: requirement
-  active_agent: Requirement Agent
+  active_agent: null
   last_completed_phase: null
   last_event_at: "2026-12-13T15:22:41Z"
 
 phases:
   requirement:
-    status: blocked
+    status: awaiting_approval
     requirement_id: requirement-001
     original_prompt: .ai-sdlc/artifacts/requirements/requirement-001-original.txt
     refined_draft: .ai-sdlc/artifacts/requirements/requirement-001-draft.md
     artifact_version: 1
     started_at: "2026-12-13T15:22:41Z"
-    completed_at: null
+    completed_at: "2026-12-13T15:22:41Z"
     approved_at: null
     approved_by: null
     reopened: false
     downstream_review_required: false
-    blocking_reason: Unresolved owner clarification is required for route, exact message text, delivery mechanism, public scope, and update behavior.
+    blocking_reason: null
 
   architecture:
     status: not_started
@@ -99,27 +99,27 @@ clarifications:
   - id: Q-001
     requirement_id: requirement-001
     question: Which dashboard route or page should display the message?
-    status: open
-    resolution: null
+    status: resolved
+    resolution: Home page
   - id: Q-002
     requirement_id: requirement-001
-    question: Is the source text exactly "Hello THis is GX bank", including the existing capitalization, or should it be corrected?
-    status: open
-    resolution: null
+    question: Should the source text remain exact or be corrected?
+    status: resolved
+    resolution: Correct branding; display "Hello, this is GX Bank"
   - id: Q-003
     requirement_id: requirement-001
-    question: Is the message static content or must it be supplied through a backend REST API?
-    status: open
-    resolution: null
+    question: Static frontend text or backend REST API?
+    status: resolved
+    resolution: Backend REST API
   - id: Q-004
     requirement_id: requirement-001
-    question: Must anonymous access remain available for every environment, including production?
-    status: open
-    resolution: null
+    question: Must anonymous access remain available for every environment?
+    status: resolved
+    resolution: All environments
   - id: Q-005
     requirement_id: requirement-001
-    question: Should the message update dynamically or remain unchanged until redeployment?
-    status: open
-    resolution: null
+    question: Dynamic update or static until redeployment?
+    status: resolved
+    resolution: Static until redeployment
 failure_events: []
 approval_events: []

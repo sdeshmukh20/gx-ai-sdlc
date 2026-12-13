@@ -4,11 +4,11 @@
 - Artifact: requirement-001-draft.md
 - Original Prompt: requirement-001-original.txt
 - Draft Version: 1
-- Status: blocked-pending-clarification
+- Status: awaiting-approval
 
 ## Overview
 
-Anonymous users must be able to see a message on a dashboard.
+Anonymous users must be able to see a GX Bank message on the home-page dashboard.
 
 ## Business Goal
 
@@ -16,23 +16,26 @@ Display a GX Bank message to visitors who have not authenticated.
 
 ## In Scope
 
-- Public dashboard visibility.
-- Display of a text message containing the GX Bank wording.
+- Public home-page dashboard visibility.
+- Display of `Hello, this is GX Bank`.
 - A browser-accessible presentation area.
+- Delivery of the message through a backend REST/JSON API.
+- Anonymous access in all environments.
 
 ## Out of Scope
 
 - Authenticated account features.
 - Message administration.
 - Publishing or distribution workflows.
-- Persistence and analytics, unless clarified.
+- Dynamic runtime updates.
 
 ## Functional Requirements
 
 | ID | Requirement | Priority | Acceptance Criteria |
 | --- | ----------- | -------- | ------------------- |
-| FR-001 | An anonymous user can open the dashboard and see the specified GX Bank message. | Must | The dashboard response is accessible without authentication and contains the owner-confirmed message text. |
-| FR-002 | The displayed message text is visually identifiable on the dashboard. | Must | The text is rendered without truncation on the owner-confirmed dashboard viewport. |
+| FR-001 | An anonymous user can open the home-page dashboard and see `Hello, this is GX Bank`. | Must | A dashboard request returns successfully without authentication and renders the exact owner-approved text. |
+| FR-002 | The dashboard receives the message through a backend REST/JSON API. | Must | The browser renders the API-returned message on the home page. |
+| FR-003 | The message remains unchanged until the application is redeployed. | Must | No runtime configuration or dynamic update mechanism is required. |
 
 ## Non-Functional Requirements
 
@@ -69,24 +72,24 @@ Display a GX Bank message to visitors who have not authenticated.
 
 | ID | Question | Status | Resolution |
 | --- | -------- | ------ | ---------- |
-| Q-001 | Which dashboard route or page should display the message? | Open | |
-| Q-002 | Is the source text exactly `Hello THis is GX bank`, including the capital `T` and lowercase `bank`, or should it be corrected to `Hello, this is GX Bank`? | Open | |
-| Q-003 | Is the message static content, or must it be stored and supplied through a backend REST API? | Open | |
-| Q-004 | Must anonymous access remain available for every environment, including production? | Open | |
-| Q-005 | Should the message update dynamically or remain unchanged until the application is redeployed? | Open | |
+| None | No unresolved questions remain. | Resolved | |
 
 ## Resolved Clarifications
 
 | ID | Question | Owner Answer | Applied To |
 | --- | -------- | ------------ | ---------- |
-| None | No owner clarification has been recorded yet. | Pending | Requirement draft |
+| Q-001 | Which dashboard route or page should display the message? | Home page | Home-page dashboard route |
+| Q-002 | Should the source text be preserved or corrected? | Correct branding | Display `Hello, this is GX Bank` |
+| Q-003 | Static frontend text or backend REST API? | Backend REST API | Message delivery through REST/JSON |
+| Q-004 | Public access scope? | All environments | Anonymous access across environments |
+| Q-005 | Dynamic or static update behavior? | Static until deployment | No runtime update mechanism |
 
 ## Acceptance Summary
 
-Pending clarification. The final acceptance criteria will confirm the route, exact message text, delivery mechanism, and public-access scope.
+An anonymous user can open the home-page dashboard and receive `Hello, this is GX Bank` through a backend REST/JSON API. The text remains static until redeployment, and anonymous access is expected in all environments.
 
 ## Approval
 
-- Status: blocked
+- Status: awaiting-approval
 - Approved by:
 - Approved at:
