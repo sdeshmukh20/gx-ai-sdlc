@@ -12,16 +12,17 @@ Build `gx-bank-ui`, a browser-visible GX Bank home-page dashboard that anonymous
 
 - Frontend repository: `gx-bank-ui`
 - Gateway repository: `gx-gateway`
-- Backend repository: `gx-account-service`
+- Backend API repository: `gx-api-account`
+- API contract library repository: `gx-lib-api-account`
 - Infrastructure repository: `gx-infra`
-
-Every application repository uses the `gx-` name prefix.
 
 ## Architectural Summary
 
-- `gx-bank-ui`: React/Vite/TypeScript/Nginx frontend.
+- `gx-bank-ui`: React/Vite/TypeScript/Nginx frontend with a generated HTTP client SDK.
 - `gx-gateway`: Spring Cloud Gateway is the only browser-facing backend entry point.
-- `gx-account-service`: REST/JSON backend service supplies the static public message.
+- `gx-api-account`: REST/JSON backend service implements interfaces generated from the shared OpenAPI contract.
+- `gx-lib-api-account`: Maven JAR library contains and packages the versioned OpenAPI specification.
+- `gx-bank-ui` and `gx-api-account` consume the same OpenAPI contract source.
 - No OIDC login or bearer token is required for the public message route.
 - Docker Compose deployment is managed from `gx-infra`.
 - No MySQL or persistence service is required for requirement-001.
@@ -42,9 +43,19 @@ Every application repository uses the `gx-` name prefix.
 - Backend: `backend.md`
 - Frontend: `frontend.md`
 
+## API-First Repository Principle
+
+Every GX REST backend service exposing APIs must use:
+
+- Backend repository name: `gx-api-<name>`.
+- Contract repository name: `gx-lib-api-<name>`.
+- One versioned OpenAPI specification as the shared source of truth.
+
+`gx-api-account` depends on `gx-lib-api-account`. The Maven build extracts the packaged specification and generates Java interfaces and DTOs. Controllers implement generated interfaces. `gx-bank-ui` generates an HTTP client SDK from the same specification.
+
 ## Cross-Layer Integration
 
-The browser loads `/` from `gx-bank-ui` and calls `GET /api/public/dashboard-message` through `gx-gateway`. Gateway routes the public request to `gx-account-service`. The backend returns a static REST/JSON response. `gx-infra` coordinates the local Docker Compose stack.
+The browser loads `/` from `gx-bank-ui`, generates or consumes the account API client SDK, and calls `GET /api/public/dashboard-message` through `gx-gateway`. Gateway routes the public request to `gx-api-account`, whose controllers implement interfaces generated from `gx-lib-api-account`. `gx-infra` coordinates the local Docker Compose stack.
 
 ## Dependency Compatibility
 

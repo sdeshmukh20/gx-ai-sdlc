@@ -5,20 +5,21 @@
 
 ## Scope
 
-Local Docker Compose deployment managed in the `gx-infra` repository for `gx-bank-ui`, `gx-gateway`, `gx-account-service`, and local observability.
+Local Docker Compose deployment managed in the `gx-infra` repository for `gx-bank-ui`, `gx-gateway`, `gx-api-account`, and local observability.
 
 ## Repository and Compose Topology
 
 - Frontend repository: `gx-bank-ui`, served by Nginx on host port 5173.
 - Gateway repository: `gx-gateway`, exposed on host port 8080.
-- Backend repository: `gx-account-service`, internally exposed on port 8081.
+- Backend API repository: `gx-api-account`, internally exposed on port 8081.
+- API contract repository: `gx-lib-api-account`, published as a Maven JAR dependency.
 - Infrastructure repository: `gx-infra`.
 
 Compose service names:
 
 - `gx-bank-ui`
 - `gx-gateway`
-- `gx-account-service`
+- `gx-api-account`
 - `otel-collector`
 - `prometheus`
 - `tempo`

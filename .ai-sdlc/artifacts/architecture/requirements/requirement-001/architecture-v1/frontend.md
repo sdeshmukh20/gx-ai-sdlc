@@ -81,3 +81,15 @@ No PKCE login is required on the public home route. PKCE remains available for f
 ## Open Questions
 
 None for architecture-v1.
+
+## API Contract Integration
+
+The frontend consumes the same contract library used by the backend:
+
+- Contract source: `gx-lib-api-account`
+- OpenAPI specification: package resource from the Maven contract JAR or a versioned checked-out contract artifact
+- HTTP client: generated TypeScript SDK
+- Generated SDK must be based on the exact same specification version used by `gx-api-account`
+- Handwritten HTTP calls must not duplicate generated operation or DTO contracts
+
+The frontend build or dependency workflow must validate the selected contract artifact version and fail if generated API types differ from the contract.

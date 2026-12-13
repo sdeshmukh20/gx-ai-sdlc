@@ -5,12 +5,14 @@
 
 ## Scope
 
-The `gx-account-service` Spring Boot service provides a public REST/JSON message API for the home-page dashboard.
+The `gx-api-account` Spring Boot service provides a public REST/JSON message API for the home-page dashboard. Its contract is owned by `gx-lib-api-account`.
 
 ## Repository and Maven Identity
 
-- Repository: `gx-account-service`
-- Maven artifact: `gx-account-service`
+- Backend repository: `gx-api-account`
+- Backend Maven artifact: `gx-api-account`
+- Contract repository: `gx-lib-api-account`
+- Contract Maven artifact: `gx-lib-api-account`
 - Group ID: `com.gx`
 - Java package: `com.gx.accountservice`
 - Internal port: 8081
@@ -56,7 +58,7 @@ Store the text in backend `application.yml` as static configuration. The value c
 
 ## Spring Cloud Gateway
 
-`gx-gateway` routes browser requests to `gx-account-service`. The public route must allow anonymous access. Unknown routes return 404; backend availability failures return 503.
+`gx-gateway` routes browser requests to `gx-api-account`. The public route must allow anonymous access. Unknown routes return 404; backend availability failures return 503.
 
 ## CORS
 
@@ -101,3 +103,41 @@ The frontend communicates through `gx-gateway`. No direct cross-service database
 ## Open Questions
 
 None for architecture-v1.
+
+## API Contract Library
+
+`gx-lib-api-account` is a Maven library with a standardized structure:
+
+- OpenAPI specification under a dedicated specification source directory.
+- Maven build packages the specification and related contract resources into a JAR.
+- Published Maven artifact: `com.gx:gx-lib-api-account:<version>`.
+- Artifact versions follow semantic versioning and are immutable once released.
+- This JAR is the shared source of truth for backend generation and frontend SDK generation.
+
+## API Contract Library Structure
+
+`gx-lib-api-account` uses a standardized Maven structure:
+
+- `pom.xml` packages the contract resources and publishes the versioned JAR.
+- `src/main/resources/openapi/` contains the primary OpenAPI YAML or JSON specification.
+- `src/main/resources/openapi/examples/` contains optional examples where required.
+- `src/test/resources/` contains contract validation fixtures.
+- `README.md` documents the artifact coordinates and consumed specification version.
+
+The JAR resource path must identify the OpenAPI specification consistently. The Maven build validates, packages, and publishes the contract JAR. Backend and frontend builds consume the same released artifact version.
+
+## Backend API Generation
+
+`gx-api-account` depends on `gx-lib-api-account`.
+
+During the Maven build:
+
+1. Extract the OpenAPI specification from the contract dependency JAR.
+2. Configure the OpenAPI Generator Maven plugin.
+3. Generate Java API interfaces and DTOs.
+4. Compile REST controllers that implement the generated interfaces.
+5. Generate no handwritten duplicate DTO or API interface for this contract.
+
+## API Contract Boundaries
+
+The OpenAPI specification defines paths, operations, HTTP statuses, headers, security, and schemas. Generated interfaces and DTOs must match the specification exactly.
