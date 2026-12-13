@@ -1,0 +1,82 @@
+schema_version: 1
+
+workflow:
+  id: ai-sdlc-local
+  name: Local AI-SDLC Workflow
+  status: initialized
+  current_phase: requirement
+  mode: sequential_owner_approval
+
+phases:
+  - id: requirement
+    name: Requirement
+    state_key: requirement
+  - id: architecture
+    name: Solution Architecture
+    state_key: architecture
+  - id: tickets
+    name: Ticket Creation
+    state_key: tickets
+  - id: development
+    name: Development
+    state_key: development
+  - id: deployment
+    name: Local Deployment
+    state_key: deployment
+  - id: qa
+    name: Local QA
+    state_key: qa
+  - id: release_notes
+    name: Release Notes
+    state_key: release_notes
+
+allowed_statuses:
+  - not_started
+  - in_progress
+  - blocked
+  - awaiting_approval
+  - approved
+  - failed
+  - reopened
+  - review_required
+  - superseded
+
+execution_rules:
+  only_one_agent_at_a_time: true
+  automatic_agent_handoff: false
+  explicit_owner_instruction_required: true
+  approved_artifacts_are_immutable: true
+  reopen_requires_authorization: true
+
+development_constraints:
+  backend:
+    java: "21.0.8"
+    spring_boot: "3.5.x"
+    spring_cloud: "2025.0.1"
+  frontend:
+    node_js: "20.11.1"
+    npm: "10.2.4"
+  infrastructure:
+    docker_engine: "29.1.1"
+    docker_cli: "29.1.1"
+    docker_compose: "2.39.2"
+    mysql: "8.0.44"
+    keycloak: "26.0.5"
+
+commit_message:
+  format: "category: relevant normal message"
+  categories:
+    - framework-development
+    - workflow-state-change
+    - application-development
+    - other
+  markdown_template:
+    - "<mymd>"
+    - "## Summary"
+    - "## Next"
+    - "</mymd>"
+  validator: scripts/validate_commit_message.rb
+  installer: scripts/install-git-hooks.sh
+  template: .gitmessage
+enforcement: local_commit_msg_hook
+remote_events: none

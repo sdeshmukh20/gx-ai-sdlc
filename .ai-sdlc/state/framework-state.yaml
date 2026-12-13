@@ -1,0 +1,65 @@
+schema_version: 1
+
+framework:
+  name: GitHub Copilot AI-SDLC Framework
+  status: implementation_in_progress
+  current_step: step_2
+  last_approved_step: null
+
+steps:
+  step_1:
+    name: Propose and create the minimal directory structure
+    status: awaiting_approval
+    artifact:
+      - .ai-sdlc/
+      - .github/agents/
+      - .github/copilot-instructions.md
+    started_at: null
+    completed_at: null
+    approved_at: null
+    approved_by: null
+
+  step_2:
+    name: Define workflow and state management
+    status: awaiting_approval
+    artifact:
+      - .ai-sdlc/config/workflow.yaml
+      - .ai-sdlc/state/workflow-state.yaml
+      - .ai-sdlc/state/framework-state.yaml
+      - scripts/validate_commit_message.rb
+      - scripts/install-git-hooks.sh
+      - scripts/hooks/commit-msg
+      - .gitmessage
+    started_at: "2026-12-13T14:21:29Z"
+    completed_at: "2026-12-13T14:21:29Z"
+    approved_at: null
+    approved_by: null
+
+  step_3:
+    name: Implement Requirement Agent
+    status: not_started
+    artifact: null
+    started_at: null
+    completed_at: null
+    approved_at: null
+    approved_by: null
+
+  step_4:
+    name: Test Requirement Agent with a sample requirement
+    status: not_started
+    artifact: null
+    started_at: null
+    completed_at: null
+    approved_at: null
+    approved_by: null
+
+  step_5:
+    name: Implement remaining agents incrementally
+    status: not_started
+    artifact: null
+    started_at: null
+    completed_at: null
+    approved_at: null
+    approved_by: null
+
+approval_events: []

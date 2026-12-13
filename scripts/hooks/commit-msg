@@ -1,0 +1,6 @@
+#!/bin/sh
+
+set -eu
+
+repo_root=$(git rev-parse --show-toplevel)
+exec ruby "$repo_root/scripts/validate_commit_message.rb" "$1"

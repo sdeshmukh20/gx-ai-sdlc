@@ -1,0 +1,98 @@
+schema_version: 1
+
+workflow:
+  id: ai-sdlc-local
+  status: initialized
+  current_phase: requirement
+  active_agent: null
+  last_completed_phase: null
+  last_event_at: null
+
+phases:
+  requirement:
+    status: not_started
+    artifact: null
+    artifact_version: 0
+    started_at: null
+    completed_at: null
+    approved_at: null
+    approved_by: null
+    reopened: false
+    downstream_review_required: false
+    blocking_reason: null
+
+  architecture:
+    status: not_started
+    artifact: null
+    artifact_version: 0
+    started_at: null
+    completed_at: null
+    approved_at: null
+    approved_by: null
+    reopened: false
+    downstream_review_required: false
+    blocking_reason: null
+
+  tickets:
+    status: not_started
+    artifact: null
+    artifact_version: 0
+    started_at: null
+    completed_at: null
+    approved_at: null
+    approved_by: null
+    reopened: false
+    downstream_review_required: false
+    blocking_reason: null
+
+  development:
+    status: not_started
+    artifact: null
+    artifact_version: 0
+    started_at: null
+    completed_at: null
+    approved_at: null
+    approved_by: null
+    reopened: false
+    downstream_review_required: false
+    blocking_reason: null
+
+  deployment:
+    status: not_started
+    artifact: null
+    artifact_version: 0
+    started_at: null
+    completed_at: null
+    approved_at: null
+    approved_by: null
+    reopened: false
+    downstream_review_required: false
+    blocking_reason: null
+
+  qa:
+    status: not_started
+    artifact: null
+    artifact_version: 0
+    started_at: null
+    completed_at: null
+    approved_at: null
+    approved_by: null
+    reopened: false
+    downstream_review_required: false
+    blocking_reason: null
+
+  release_notes:
+    status: not_started
+    artifact: null
+    artifact_version: 0
+    started_at: null
+    completed_at: null
+    approved_at: null
+    approved_by: null
+    reopened: false
+    downstream_review_required: false
+    blocking_reason: null
+
+clarifications: []
+failure_events: []
+approval_events: []
