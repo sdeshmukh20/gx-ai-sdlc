@@ -138,6 +138,27 @@ During the Maven build:
 4. Compile REST controllers that implement the generated interfaces.
 5. Generate no handwritten duplicate DTO or API interface for this contract.
 
+## API Contract Dependency
+
+`gx-api-account` depends exactly on:
+
+```xml
+<dependency>
+  <groupId>com.gx</groupId>
+  <artifactId>gx-lib-api-account</artifactId>
+  <version>1.0.0</version>
+</dependency>
+```
+
+The build uses Maven Dependency Plugin extraction for `openapi/gx-api-account.yaml`, then uses `org.openapitools:openapi-generator-maven-plugin`.
+
+Generated packages:
+
+- API interfaces: `com.gx.accountservice.api`
+- Models and DTOs: `com.gx.accountservice.model`
+
+REST controllers implement only the generated API interfaces. Generated files must not be manually edited.
+
 ## API Contract Boundaries
 
 The OpenAPI specification defines paths, operations, HTTP statuses, headers, security, and schemas. Generated interfaces and DTOs must match the specification exactly.

@@ -79,3 +79,15 @@ The public message response uses `Cache-Control: no-store`.
 ## Open Questions
 
 None for architecture-v1.
+
+## Maven and Contract Repository Integration
+
+The local infrastructure plan must support GitHub Packages access for:
+
+- Publishing `com.gx:gx-lib-api-account:1.0.0`.
+- Resolving the exact contract artifact in `gx-api-account` Maven builds.
+- Resolving the exact contract artifact in `gx-bank-ui` build workflows.
+
+CI and build environments must use repository credentials from environment variables or the build platform secret store. Maven credentials must not be committed to repositories or Docker images.
+
+The infrastructure repository must document local Maven settings needed to resolve GitHub Packages. Frontend, backend, and contract builds must use the same approved contract version for a release.

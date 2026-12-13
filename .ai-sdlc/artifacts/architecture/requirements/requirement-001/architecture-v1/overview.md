@@ -30,12 +30,12 @@ Build `gx-bank-ui`, a browser-visible GX Bank home-page dashboard that anonymous
 
 ## Requirements Traceability
 
-| Requirement ID | Architecture Decision | Document |
-|---|---|---|
-| FR-001 | Home route renders the approved public message. | frontend.md |
-| FR-002 | Frontend calls a Gateway-routed REST endpoint. | backend.md, frontend.md |
-| FR-003 | Message is static in backend configuration until redeployment. | backend.md |
-| NFR-001 | Public route bypasses authentication across environments. | backend.md |
+| Requirement ID | Architecture Decision                                          | Document                |
+| -------------- | -------------------------------------------------------------- | ----------------------- |
+| FR-001         | Home route renders the approved public message.                | frontend.md             |
+| FR-002         | Frontend calls a Gateway-routed REST endpoint.                 | backend.md, frontend.md |
+| FR-003         | Message is static in backend configuration until redeployment. | backend.md              |
+| NFR-001        | Public route bypasses authentication across environments.      | backend.md              |
 
 ## Component Map
 
@@ -52,6 +52,21 @@ Every GX REST backend service exposing APIs must use:
 - One versioned OpenAPI specification as the shared source of truth.
 
 `gx-api-account` depends on `gx-lib-api-account`. The Maven build extracts the packaged specification and generates Java interfaces and DTOs. Controllers implement generated interfaces. `gx-bank-ui` generates an HTTP client SDK from the same specification.
+
+## API Contract Artifact
+
+- Contract repository: `gx-lib-api-account`
+- Maven coordinates: `com.gx:gx-lib-api-account:1.0.0`
+- Published repository: GitHub Packages
+- JAR resource: `openapi/gx-api-account.yaml`
+- Contract library structure:
+  - `pom.xml`
+  - `src/main/resources/openapi/gx-api-account.yaml`
+  - `src/test/resources/`
+  - `README.md`
+- Contract version policy: exact version pinning in both backend and frontend; no Maven ranges or `latest`
+
+Backend `gx-api-account` uses the contract artifact to generate Java API interfaces and DTOs. Frontend `gx-bank-ui` uses the same artifact to generate a TypeScript-Axios HTTP client SDK. Both builds must fail if the contract is missing, invalid, or differs from the selected exact version.
 
 ## Cross-Layer Integration
 

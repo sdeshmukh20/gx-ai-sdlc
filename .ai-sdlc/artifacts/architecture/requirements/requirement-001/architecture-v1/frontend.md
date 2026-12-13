@@ -93,3 +93,19 @@ The frontend consumes the same contract library used by the backend:
 - Handwritten HTTP calls must not duplicate generated operation or DTO contracts
 
 The frontend build or dependency workflow must validate the selected contract artifact version and fail if generated API types differ from the contract.
+
+## API Contract Build Integration
+
+`gx-bank-ui` consumes exactly `com.gx:gx-lib-api-account:1.0.0` from GitHub Packages.
+
+The frontend build workflow must:
+
+1. Resolve the Maven JAR dependency.
+2. Extract `openapi/gx-api-account.yaml`.
+3. Generate a TypeScript-Axios SDK with OpenAPI Generator.
+4. Write generated SDK sources to `src/api/generated/`.
+5. Do not commit generated SDK sources.
+6. Compile against the generated types before application compilation.
+7. Fail the build if the contract is missing, invalid, or differs from `gx-api-account`'s pinned version.
+
+Generated SDK operations and DTOs must be used by application API modules. Handwritten duplicate request or response models are prohibited.
