@@ -62,6 +62,8 @@ development_constraints:
     docker_compose: "2.39.2"
     mysql: "8.0.44"
     keycloak: "26.0.5"
+constraints:
+  catalog: .ai-sdlc/config/constraints.yaml
 
 commit_message:
   format: "category: relevant normal message"

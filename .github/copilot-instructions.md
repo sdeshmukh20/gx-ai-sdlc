@@ -84,3 +84,12 @@ Natural-language requests such as the following are supported:
 - Run `ruby scripts/validate_commit_message.rb` before committing a manually prepared message.
 - Run `scripts/install-git-hooks.sh` once after initializing or cloning a Git repository.
 - Do not silently bypass validation with `--no-verify`.
+
+## Solution Architecture
+
+- Architecture work may start only after the Requirement phase is explicitly approved.
+- Read `.ai-sdlc/config/constraints.yaml` and load only the relevant backend, frontend, and infrastructure constraint skills.
+- Use `.github/skills/architecture-versioning/SKILL.md` for requirement-specific architecture versions.
+- Store drafts under `.ai-sdlc/artifacts/architecture/requirements/requirement-NNN/`.
+- Update `.ai-sdlc/artifacts/architecture/architecture-current.md` only after explicit architecture approval and activation instruction.
+- Never perform Git branch, tag, merge, commit, or push operations as part of Solution Architecture work.

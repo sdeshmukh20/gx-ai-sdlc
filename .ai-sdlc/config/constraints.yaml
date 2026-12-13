@@ -1,0 +1,38 @@
+schema_version: 1
+
+backend:
+  java: "21.0.8"
+  spring_boot: "3.5.x"
+  spring_cloud: "2025.0.1"
+  spring_cloud_gateway: true
+  maven: "3.8.8"
+  database: "MySQL 8.0.44"
+  keycloak: "26.0.5"
+  authentication: "OIDC bearer-token"
+
+frontend:
+  language: "TypeScript"
+  node_js: "20.11.1"
+  npm: "10.2.4"
+  framework: "React"
+  build_tool: "Vite"
+  browser_testing: "Playwright"
+  authentication: "OIDC Authorization Code Flow with PKCE"
+
+infrastructure:
+  docker_engine: "29.1.1"
+  docker_cli: "29.1.1"
+  docker_compose: "2.39.2"
+  mysql: "8.0.44"
+  keycloak: "26.0.5"
+  observability:
+    - "OpenTelemetry"
+    - "Micrometer"
+    - "Grafana"
+
+architectural_principles:
+  rest_json_microservices: true
+  gateway_for_browser_backend: true
+  service_owned_databases: true
+  no_cross_service_database_access: true
+  local_deployment_docker_compose: true
