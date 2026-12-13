@@ -3,7 +3,7 @@ schema_version: 1
 framework:
   name: GitHub Copilot AI-SDLC Framework
   status: implementation_in_progress
-  current_step: step_5
+  current_step: step_11
   last_approved_step: step_4
 
 steps:
@@ -61,7 +61,7 @@ steps:
     approved_by: owner
 
   step_5:
-    name: Implement remaining agents incrementally
+    name: Implement Solution Architect Agent and architecture support
     status: awaiting_approval
     artifact:
       - .github/agents/solution-architect.agent.md
@@ -70,11 +70,82 @@ steps:
       - .github/skills/frontend-constraints/SKILL.md
       - .github/skills/infrastructure-constraints/SKILL.md
       - .ai-sdlc/config/constraints.yaml
-      - .ai-sdlc/templates/architecture.md
+      - .ai-sdlc/templates/architecture/overview.md
+      - .ai-sdlc/templates/architecture/infra.md
+      - .ai-sdlc/templates/architecture/backend.md
+      - .ai-sdlc/templates/architecture/frontend.md
       - .ai-sdlc/artifacts/architecture/architecture-current.md
       - .ai-sdlc/artifacts/architecture/requirements/README.md
     started_at: "2026-12-13T16:04:01Z"
     completed_at: "2026-12-13T16:04:01Z"
+    approved_at: null
+    approved_by: null
+
+  step_6:
+    name: Implement Ticket Agent
+    status: not_started
+    artifact:
+      - .github/agents/ticket.agent.md
+      - .ai-sdlc/templates/ticket.md
+    started_at: null
+    completed_at: null
+    approved_at: null
+    approved_by: null
+
+  step_7:
+    name: Implement Developer Agent
+    status: not_started
+    artifact:
+      - .github/agents/developer.agent.md
+      - .ai-sdlc/templates/development-summary.md
+    started_at: null
+    completed_at: null
+    approved_at: null
+    approved_by: null
+
+  step_8:
+    name: Implement Deployment Agent
+    status: not_started
+    artifact:
+      - .github/agents/deployment.agent.md
+      - .ai-sdlc/templates/deployment.md
+    started_at: null
+    completed_at: null
+    approved_at: null
+    approved_by: null
+
+  step_9:
+    name: Implement QA Agent
+    status: not_started
+    artifact:
+      - .github/agents/qa.agent.md
+      - .ai-sdlc/templates/qa-report.md
+    started_at: null
+    completed_at: null
+    approved_at: null
+    approved_by: null
+
+  step_10:
+    name: Implement Release Notes Agent
+    status: not_started
+    artifact:
+      - .github/agents/release-notes.agent.md
+      - .ai-sdlc/templates/release-notes.md
+    started_at: null
+    completed_at: null
+    approved_at: null
+    approved_by: null
+
+  step_11:
+    name: Integrate and validate the complete workflow
+    status: not_started
+    artifact:
+      - .ai-sdlc/state/workflow-state.yaml
+      - .github/agents/
+      - .github/skills/
+      - scripts/validate_commit_message.rb
+    started_at: null
+    completed_at: null
     approved_at: null
     approved_by: null
 
