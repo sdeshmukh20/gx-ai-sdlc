@@ -1,6 +1,6 @@
 ---
 name: architecture-versioning
-description: 'Version and protect Solution Architecture artifacts. Use for requirement-specific architecture drafts, approved architectures, reopenings, downstream review, and architecture-current updates.'
+description: "Version and protect Solution Architecture artifacts. Use for requirement-specific architecture drafts, approved architectures, reopenings, downstream review, and architecture-current updates."
 user-invocable: false
 disable-model-invocation: false
 ---
@@ -14,20 +14,28 @@ disable-model-invocation: false
 ├── architecture-current.md
 └── requirements/
     └── requirement-NNN/
-        ├── architecture-v1.md
-        ├── architecture-v2.md
-        └── architecture-approved.md
+        └── architecture-vN/
+            ├── overview.md
+            ├── infra.md
+            ├── backend.md
+            └── frontend.md
 ```
 
 ## Rules
 
 - Create requirement-specific architecture only under `requirements/requirement-NNN/`.
-- Never overwrite an approved architecture artifact.
-- Start a new requirement architecture at `architecture-v1.md`.
+- Place each architecture version in a separate `architecture-vN/` directory.
+- Generate four documents for every version:
+  - `overview.md`: project summary, traceability, cross-layer integration, risks, and approvals.
+  - `infra.md`: Docker, Compose, databases, Keycloak, networking, and observability.
+  - `backend.md`: services, APIs, Gateway, OIDC bearer security, and database ownership.
+  - `frontend.md`: React/Vite structure, PKCE, Gateway integration, and Playwright testing.
+- Never overwrite an approved architecture version.
+- Start a new requirement architecture at `architecture-v1/`.
 - Increase the version for meaningful architecture corrections or reopening changes.
-- Preserve `architecture-approved.md` as an immutable approved version.
-- Update `architecture-current.md` only after explicit architecture approval.
-- Record requirement ID, version, artifact path, branch, commit, status, approval actor, and approval timestamp in workflow state.
+- Preserve approved versions as immutable directories.
+- Update `architecture-current.md` only after explicit architecture approval and activation.
+- Record requirement ID, version, overview, infra, backend, frontend, status, approval actor, and approval timestamp in workflow state.
 - Git branch management is outside this skill unless the owner explicitly requests it.
 
 ## Reopening Procedure

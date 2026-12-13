@@ -26,10 +26,12 @@ phases:
   architecture:
     status: not_started
     requirement_id: null
-    artifact: null
-    approved_artifact: null
-    current_architecture: .ai-sdlc/artifacts/architecture/architecture-current.md
     artifact_version: 0
+    overview: null
+    infra: null
+    backend: null
+    frontend: null
+    current_architecture: .ai-sdlc/artifacts/architecture/architecture-current.md
     started_at: null
     completed_at: null
     approved_at: null

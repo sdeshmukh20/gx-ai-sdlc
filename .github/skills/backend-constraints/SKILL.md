@@ -1,6 +1,6 @@
 ---
 name: backend-constraints
-description: 'Apply Java and Spring backend constraints. Use for backend architecture, service design, Maven dependencies, OIDC bearer security, MySQL ownership, REST APIs, and Spring implementation.'
+description: "Apply Java and Spring backend constraints. Use for backend architecture, service design, Maven dependencies, OIDC bearer security, MySQL ownership, REST APIs, and Spring implementation."
 user-invocable: false
 disable-model-invocation: false
 ---

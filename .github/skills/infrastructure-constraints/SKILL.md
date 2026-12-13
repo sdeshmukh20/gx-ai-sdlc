@@ -1,6 +1,6 @@
 ---
 name: infrastructure-constraints
-description: 'Apply local infrastructure constraints. Use for Docker Compose, Docker, MySQL, Keycloak, OpenTelemetry, Micrometer, and Grafana.'
+description: "Apply local infrastructure constraints. Use for Docker Compose, Docker, MySQL, Keycloak, OpenTelemetry, Micrometer, and Grafana."
 user-invocable: false
 disable-model-invocation: false
 ---

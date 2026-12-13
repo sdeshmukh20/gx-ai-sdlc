@@ -1,6 +1,6 @@
 ---
 name: frontend-constraints
-description: 'Apply browser frontend constraints. Use for React, Vite, TypeScript, Playwright, Node.js, npm, PKCE, and Gateway browser integration.'
+description: "Apply browser frontend constraints. Use for React, Vite, TypeScript, Playwright, Node.js, npm, PKCE, and Gateway browser integration."
 user-invocable: false
 disable-model-invocation: false
 ---

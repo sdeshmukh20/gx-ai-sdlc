@@ -4,11 +4,17 @@ Each approved requirement has a versioned architecture directory:
 
 ```text
 requirement-NNN/
-├── architecture-v1.md
-├── architecture-v2.md
-└── architecture-approved.md
+└── architecture-vN/
+    ├── overview.md
+    ├── infra.md
+    ├── backend.md
+    └── frontend.md
 ```
 
-Approved architecture files are immutable. The aggregate active architecture is maintained separately at `../architecture-current.md`.
+- `overview.md` summarizes the project, traceability, cross-layer integration, risks, and approval.
+- `infra.md` is loaded by Infrastructure and Deployment work.
+- `backend.md` is loaded by Backend and integration work.
+- `frontend.md` is loaded by Frontend work.
+- The aggregate active architecture is maintained separately at `../architecture-current.md`.
 
-Git branches and tags may be used outside the Solution Architect Agent, but this directory remains the requirement-specific artifact source.
+Approved architecture directories are immutable. Developer agents must load Overview plus their relevant section rather than rewriting architecture documents.
