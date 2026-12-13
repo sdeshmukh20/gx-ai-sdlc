@@ -31,17 +31,17 @@ Display a GX Bank message to visitors who have not authenticated.
 
 ## Functional Requirements
 
-| ID | Requirement | Priority | Acceptance Criteria |
-| --- | ----------- | -------- | ------------------- |
-| FR-001 | An anonymous user can open the home-page dashboard and see `Hello, this is GX Bank`. | Must | A dashboard request returns successfully without authentication and renders the exact owner-approved text. |
-| FR-002 | The dashboard receives the message through a backend REST/JSON API. | Must | The browser renders the API-returned message on the home page. |
-| FR-003 | The message remains unchanged until the application is redeployed. | Must | No runtime configuration or dynamic update mechanism is required. |
+| ID     | Requirement                                                                          | Priority | Acceptance Criteria                                                                                        |
+| ------ | ------------------------------------------------------------------------------------ | -------- | ---------------------------------------------------------------------------------------------------------- |
+| FR-001 | An anonymous user can open the home-page dashboard and see `Hello, this is GX Bank`. | Must     | A dashboard request returns successfully without authentication and renders the exact owner-approved text. |
+| FR-002 | The dashboard receives the message through a backend REST/JSON API.                  | Must     | The browser renders the API-returned message on the home page.                                             |
+| FR-003 | The message remains unchanged until the application is redeployed.                   | Must     | No runtime configuration or dynamic update mechanism is required.                                          |
 
 ## Non-Functional Requirements
 
-| ID | Requirement | Priority | Acceptance Criteria |
-| --- | ----------- | -------- | ------------------- |
-| NFR-001 | Public access must not require OIDC authentication, unless owner requirements change. | Must | An anonymous browser request can load the dashboard route. |
+| ID      | Requirement                                                                           | Priority | Acceptance Criteria                                        |
+| ------- | ------------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------- |
+| NFR-001 | Public access must not require OIDC authentication, unless owner requirements change. | Must     | An anonymous browser request can load the dashboard route. |
 
 ## Actors and Roles
 
@@ -70,19 +70,19 @@ Display a GX Bank message to visitors who have not authenticated.
 
 ## Open Questions
 
-| ID | Question | Status | Resolution |
-| --- | -------- | ------ | ---------- |
-| None | No unresolved questions remain. | Resolved | |
+| ID   | Question                        | Status   | Resolution |
+| ---- | ------------------------------- | -------- | ---------- |
+| None | No unresolved questions remain. | Resolved |            |
 
 ## Resolved Clarifications
 
-| ID | Question | Owner Answer | Applied To |
-| --- | -------- | ------------ | ---------- |
-| Q-001 | Which dashboard route or page should display the message? | Home page | Home-page dashboard route |
-| Q-002 | Should the source text be preserved or corrected? | Correct branding | Display `Hello, this is GX Bank` |
-| Q-003 | Static frontend text or backend REST API? | Backend REST API | Message delivery through REST/JSON |
-| Q-004 | Public access scope? | All environments | Anonymous access across environments |
-| Q-005 | Dynamic or static update behavior? | Static until deployment | No runtime update mechanism |
+| ID    | Question                                                  | Owner Answer            | Applied To                           |
+| ----- | --------------------------------------------------------- | ----------------------- | ------------------------------------ |
+| Q-001 | Which dashboard route or page should display the message? | Home page               | Home-page dashboard route            |
+| Q-002 | Should the source text be preserved or corrected?         | Correct branding        | Display `Hello, this is GX Bank`     |
+| Q-003 | Static frontend text or backend REST API?                 | Backend REST API        | Message delivery through REST/JSON   |
+| Q-004 | Public access scope?                                      | All environments        | Anonymous access across environments |
+| Q-005 | Dynamic or static update behavior?                        | Static until deployment | No runtime update mechanism          |
 
 ## Acceptance Summary
 

@@ -34,22 +34,22 @@ Allow users to privately manage their own tasks through a browser interface.
 
 ## Functional Requirements
 
-| ID | Requirement | Priority | Acceptance Criteria |
-| --- | ----------- | -------- | ------------------- |
-| FR-001 | An authenticated user can create a task with a title, optional description, optional due date, and status. | Must | A valid task is persisted and appears in the user's task list. |
-| FR-002 | A signed-in user can view only tasks owned by that user. | Must | The task list contains no tasks owned by another user. |
-| FR-003 | A user can edit a task title, description, due date, and status. | Must | Saved changes appear in the task detail and task list. |
-| FR-004 | A user can mark a task complete. | Must | The task status changes to complete and is retained after reload. |
-| FR-005 | A user can delete one of their tasks. | Must | The task is removed and cannot be retrieved by that user. |
-| FR-006 | Unauthenticated requests to protected APIs are rejected. | Must | The API returns an authentication failure response. |
+| ID     | Requirement                                                                                                | Priority | Acceptance Criteria                                               |
+| ------ | ---------------------------------------------------------------------------------------------------------- | -------- | ----------------------------------------------------------------- |
+| FR-001 | An authenticated user can create a task with a title, optional description, optional due date, and status. | Must     | A valid task is persisted and appears in the user's task list.    |
+| FR-002 | A signed-in user can view only tasks owned by that user.                                                   | Must     | The task list contains no tasks owned by another user.            |
+| FR-003 | A user can edit a task title, description, due date, and status.                                           | Must     | Saved changes appear in the task detail and task list.            |
+| FR-004 | A user can mark a task complete.                                                                           | Must     | The task status changes to complete and is retained after reload. |
+| FR-005 | A user can delete one of their tasks.                                                                      | Must     | The task is removed and cannot be retrieved by that user.         |
+| FR-006 | Unauthenticated requests to protected APIs are rejected.                                                   | Must     | The API returns an authentication failure response.               |
 
 ## Non-Functional Requirements
 
-| ID | Requirement | Priority | Acceptance Criteria |
-| --- | ----------- | -------- | ------------------- |
-| NFR-001 | Browser APIs must use REST and JSON through Spring Cloud Gateway. | Must | Browser network requests resolve through Gateway routes. |
-| NFR-002 | Authentication must use Keycloak OIDC. | Must | Protected routes require a valid Keycloak bearer token. |
-| NFR-003 | Local deployment must use Docker Compose. | Must | The complete local system starts with a documented single command. |
+| ID      | Requirement                                                       | Priority | Acceptance Criteria                                                |
+| ------- | ----------------------------------------------------------------- | -------- | ------------------------------------------------------------------ |
+| NFR-001 | Browser APIs must use REST and JSON through Spring Cloud Gateway. | Must     | Browser network requests resolve through Gateway routes.           |
+| NFR-002 | Authentication must use Keycloak OIDC.                            | Must     | Protected routes require a valid Keycloak bearer token.            |
+| NFR-003 | Local deployment must use Docker Compose.                         | Must     | The complete local system starts with a documented single command. |
 
 ## Actors and Roles
 
@@ -89,14 +89,14 @@ Allow users to privately manage their own tasks through a browser interface.
 
 ## Open Questions
 
-| ID | Question | Status | Resolution |
-| --- | -------- | ------ | ---------- |
+| ID   | Question                                          | Status   | Resolution                                               |
+| ---- | ------------------------------------------------- | -------- | -------------------------------------------------------- |
 | None | No unresolved clarification questions identified. | Resolved | Sample requirement is sufficiently complete for testing. |
 
 ## Resolved Clarifications
 
-| ID | Question | Owner Answer | Applied To |
-| --- | -------- | ------------ | ---------- |
+| ID   | Question                                   | Owner Answer                                              | Applied To |
+| ---- | ------------------------------------------ | --------------------------------------------------------- | ---------- |
 | None | No clarification interaction was required. | The sample prompt was complete enough to refine directly. | Test draft |
 
 ## Acceptance Summary
