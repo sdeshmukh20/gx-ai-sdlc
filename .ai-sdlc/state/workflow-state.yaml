@@ -11,7 +11,9 @@ workflow:
 phases:
   requirement:
     status: not_started
-    artifact: null
+    requirement_id: null
+    original_prompt: null
+    refined_draft: null
     artifact_version: 0
     started_at: null
     completed_at: null

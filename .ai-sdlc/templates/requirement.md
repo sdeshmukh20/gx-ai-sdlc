@@ -1,5 +1,11 @@
 # Requirement Specification
 
+- Requirement ID: requirement-NNN
+- Artifact: requirement-NNN-draft.md
+- Original Prompt: requirement-NNN-original.txt
+- Draft Version: 1
+- Status: draft
+
 ## Overview
 
 ## Business Goal
@@ -32,6 +38,11 @@
 
 | ID  | Question | Status | Resolution |
 | --- | -------- | ------ | ---------- |
+
+## Resolved Clarifications
+
+| ID  | Question | Owner Answer | Applied To |
+| --- | -------- | ------------ | ---------- |
 
 ## Acceptance Summary
 
