@@ -4,7 +4,7 @@ framework:
   name: GitHub Copilot AI-SDLC Framework
   status: implementation_in_progress
   current_step: step_4
-  last_approved_step: step_3
+  last_approved_step: step_4
 
 steps:
   step_1:
@@ -48,15 +48,17 @@ steps:
 
   step_4:
     name: Test Requirement Agent with a sample requirement
-    status: awaiting_approval
+    status: approved
     artifact:
       - .ai-sdlc/tests/requirement-agent/sample-functional-requirement-original.txt
       - .ai-sdlc/tests/requirement-agent/sample-functional-requirement-draft.md
       - .ai-sdlc/tests/requirement-agent/test-report.md
+      - .ai-sdlc/artifacts/requirements/requirement-001-original.txt
+      - .ai-sdlc/artifacts/requirements/requirement-001-draft.md
     started_at: "2026-12-13T15:17:59Z"
-    completed_at: "2026-12-13T15:17:59Z"
-    approved_at: null
-    approved_by: null
+    completed_at: "2026-12-13T15:22:41Z"
+    approved_at: "2026-12-13T15:22:41Z"
+    approved_by: owner
 
   step_5:
     name: Implement remaining agents incrementally
@@ -80,3 +82,7 @@ approval_events:
     step: step_3
     approved_by: owner
     approved_at: "2026-12-13T15:15:22Z"
+  - event: step_4_approved
+    step: step_4
+    approved_by: owner
+    approved_at: "2026-12-13T15:22:41Z"
