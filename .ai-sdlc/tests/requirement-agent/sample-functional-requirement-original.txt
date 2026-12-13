@@ -1,0 +1,13 @@
+Build a browser-based task management application for authenticated users.
+
+Users must be able to create, view, edit, complete, and delete tasks. Each task has a title, optional description, optional due date, and status. Users must only see and modify their own tasks.
+
+The application must provide a REST API through the Spring Cloud Gateway and use Keycloak OIDC authentication. It must be deployable locally with Docker Compose.
+
+Acceptance summary:
+- An authenticated user can create a task.
+- The task list shows only tasks owned by the signed-in user.
+- A user can update or complete their task.
+- A user can delete their task.
+- An unauthenticated request is rejected.
+- The local deployment starts with one command.
