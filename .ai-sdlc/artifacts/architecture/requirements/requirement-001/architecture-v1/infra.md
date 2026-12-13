@@ -5,54 +5,75 @@
 
 ## Scope
 
-Local Docker Compose deployment for the browser application, Spring Cloud Gateway, public message service, and optional infrastructure dependencies.
+Local Docker Compose deployment managed in the `gx-infra` repository for `gx-bank-ui`, `gx-gateway`, `gx-account-service`, and local observability.
 
-## Docker Compose Topology
+## Repository and Compose Topology
 
-- Frontend container serving the React/Vite build.
-- Spring Cloud Gateway container.
-- Backend message service container.
-- Keycloak container for future protected workflows.
-- Grafana container for metrics visualization.
-- OpenTelemetry collector, if added through the approved observability design.
+- Frontend repository: `gx-bank-ui`, served by Nginx on host port 5173.
+- Gateway repository: `gx-gateway`, exposed on host port 8080.
+- Backend repository: `gx-account-service`, internally exposed on port 8081.
+- Infrastructure repository: `gx-infra`.
+
+Compose service names:
+
+- `gx-bank-ui`
+- `gx-gateway`
+- `gx-account-service`
+- `otel-collector`
+- `prometheus`
+- `tempo`
+- `grafana`
+
+Backend and observability ports are not published to the host unless explicitly required for debugging.
 
 ## Networks
 
-Use one application network for frontend, Gateway, backend, Keycloak, and observability containers. Publish only the local frontend and Gateway ports to the host.
+Use one application network for frontend, Gateway, backend, and observability containers. Publish only frontend and Gateway host ports.
 
 ## Volumes
 
-- Keycloak data
+- Prometheus data
+- Tempo data
 - Grafana data
-- OpenTelemetry collector configuration
-- No application database volume is required for requirement-001
+- No application database volume
 
 ## MySQL
 
-No MySQL service is required for the static message. If a future requirement introduces persistence, the owning backend service receives a service-owned database and no other service receives direct access.
+MySQL is not provisioned for requirement-001. A future service-owned persistence requirement must add a database only to the owning service topology.
 
 ## Keycloak
 
-Keycloak remains available for future protected APIs and users. The public dashboard message route must not require an OIDC login or bearer token.
+Keycloak is deferred for requirement-001. The public dashboard route is anonymous and does not require an OIDC login or bearer token.
 
 ## Observability
 
-- OpenTelemetry trace and metric export.
-- Micrometer metrics from Spring services.
-- Grafana dashboards for local metrics and traces.
+- Spring Boot and Gateway Micrometer metrics.
+- OpenTelemetry OTLP/HTTP exporter on port 4318.
+- `otel-collector` receives telemetry.
+- Prometheus stores metrics.
+- Tempo stores traces.
+- Grafana provides dashboards and datasource configuration.
 
 ## Health and Startup
 
-Docker Compose must define startup dependencies and health checks for frontend, Gateway, backend, and Keycloak. The public message must remain accessible after the local stack is healthy.
+- Backend liveness: `/actuator/health/liveness`
+- Backend readiness: `/actuator/health/readiness`
+- Gateway health: `/actuator/health`
+- Frontend readiness: `/`
+- Docker Compose health checks and startup dependencies must prevent routing traffic to an unhealthy service.
 
 ## Configuration and Secrets
 
-Use local environment variables and a reproducible Keycloak realm configuration. No secrets should be committed to source files.
+Use `gx-infra/.env.example` plus Docker Compose variable substitution. Required variables include frontend Gateway URL, OTLP endpoint, Prometheus settings, Tempo settings, and Grafana settings. No secrets are committed to Git.
+
+## Caching
+
+The public message response uses `Cache-Control: no-store`.
 
 ## Risks
 
 - Publishing backend ports directly would bypass Gateway enforcement.
-- An unnecessary database adds startup and maintenance cost.
+- Grafana, Prometheus, Tempo, and OTLP collector configuration must use explicit reproducible container versions.
 
 ## Open Questions
 

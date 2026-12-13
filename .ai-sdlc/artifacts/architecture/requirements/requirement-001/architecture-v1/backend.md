@@ -5,11 +5,19 @@
 
 ## Scope
 
-Provide a public REST/JSON message API for the home-page dashboard.
+The `gx-account-service` Spring Boot service provides a public REST/JSON message API for the home-page dashboard.
+
+## Repository and Maven Identity
+
+- Repository: `gx-account-service`
+- Maven artifact: `gx-account-service`
+- Group ID: `com.gx`
+- Java package: `com.gx.accountservice`
+- Internal port: 8081
 
 ## Services
 
-One lightweight backend service provides the public message endpoint. A separate microservice is not justified by the current requirement.
+One lightweight backend service provides the public message endpoint. No additional microservice is justified by the current requirement.
 
 ## REST API Boundaries
 
@@ -19,7 +27,7 @@ Public endpoint:
 GET /api/public/dashboard-message
 ```
 
-Response:
+Success response:
 
 ```json
 {
@@ -27,21 +35,44 @@ Response:
 }
 ```
 
+- HTTP 200
+- `Content-Type: application/json`
+- `Cache-Control: no-store`
+
+Unavailable service response:
+
+```json
+{
+  "error": "MESSAGE_SERVICE_UNAVAILABLE"
+}
+```
+
+- HTTP 503
+- Unknown route: HTTP 404
+
+## Message Source
+
+Store the text in backend `application.yml` as static configuration. The value changes only when the application is rebuilt and redeployed.
+
 ## Spring Cloud Gateway
 
-Gateway routes browser requests to the public message endpoint. The route must allow anonymous access. Protected routes are not required by this requirement.
+`gx-gateway` routes browser requests to `gx-account-service`. The public route must allow anonymous access. Unknown routes return 404; backend availability failures return 503.
+
+## CORS
+
+Allow the public API methods `GET` and `OPTIONS` only for environment-specific approved frontend origins, including `http://localhost:5173` locally. Do not add wildcard origins.
 
 ## Authentication and Authorization
 
-No bearer token or OIDC login is required for the public message endpoint. The application does not need to invent user roles for anonymous access.
+No bearer token or OIDC login is required for the public message endpoint. Keycloak is deferred, and no application roles are needed for this route.
 
 ## Database Ownership
 
-No database is required. If persistence is introduced later, it must belong exclusively to the owning service and never be accessed directly by another service or frontend.
+No database is required. If persistence is introduced later, it belongs exclusively to the owning service and is not directly accessed by another service or frontend.
 
 ## Cross-Service Communication
 
-The frontend communicates through Spring Cloud Gateway. No direct cross-service database access is permitted.
+The frontend communicates through `gx-gateway`. No direct cross-service database access is permitted.
 
 ## Testing Strategy
 
@@ -49,6 +80,8 @@ The frontend communicates through Spring Cloud Gateway. No direct cross-service 
 - Spring Test controller tests.
 - Anonymous public route integration test.
 - Gateway route integration test.
+- CORS and 503/404 contract tests.
+- Maven command: `mvn test`
 
 ## Dependency Compatibility
 
@@ -62,7 +95,8 @@ The frontend communicates through Spring Cloud Gateway. No direct cross-service 
 ## Risks
 
 - Public route configuration must not inherit a global bearer-token requirement.
-- A static response should not introduce unnecessary persistence or admin infrastructure.
+- CORS must remain restricted to approved origins.
+- Static configuration must not be silently replaced by a client-side fallback.
 
 ## Open Questions
 
