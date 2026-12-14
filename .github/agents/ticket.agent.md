@@ -87,6 +87,7 @@ Use stable ticket IDs and preserve them across reopening or revision cycles.
 - Test-data tickets must specify setup sequence, authentication prerequisites, context variables, isolation, cleanup, reset, and no-real-secret/personal-data rules.
 - Documentation-only tickets are valid implementation tickets and must define the artifact and review criteria.
 - Do not estimate effort or assign owners unless the workflow template or owner explicitly requires it.
+- Record requirement ID and architecture version explicitly on every ticket and TDD entry.
 
 ## Execution Rules
 
@@ -95,7 +96,7 @@ Use stable ticket IDs and preserve them across reopening or revision cycles.
 3. Set ticket phase to `in_progress` and record `started_at` in UTC ISO 8601 format.
 4. Resolve the active architecture and relevant contract-impact artifact through workflow state and the guideline registry.
 5. Read the approved requirement, architecture overview, component documents, contract impact, constraints, and relevant repository guideline skills.
-6. Generate TDD scope before decomposing tickets. Create one or more TDD artifacts mapped to affected tickets.
+6. Generate TDD scope before decomposing tickets. Create one or more TDD artifacts mapped to affected tickets, and apply the endpoint curl verification rules from `tdd-planning` for any TDD that defines or changes an HTTP endpoint.
 7. Decompose each TDD into Epics, Stories, and Subtasks.
 8. Include contract, backend, frontend, Gateway, infrastructure, configuration, test-data, documentation, and validation work only where architecture scope requires it.
 9. Define exact acceptance criteria and implementation/evidence steps without inventing API signatures or architectural decisions.

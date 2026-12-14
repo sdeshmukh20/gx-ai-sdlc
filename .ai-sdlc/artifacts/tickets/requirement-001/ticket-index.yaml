@@ -1,0 +1,410 @@
+schema_version: 1
+requirement_id: requirement-001
+architecture_version: architecture-v2
+status: awaiting_approval
+
+tickets:
+  - ticket_id: TICKET-001
+    title: GX Bank public dashboard
+    hierarchy_level: EPIC
+    labels: [CONTRACT, BE, GATEWAY, FE, INFRA, VALIDATION]
+    status: BACKLOG
+    tdd_ids: [TDD-001, TDD-002, TDD-003, TDD-004, TDD-005, TDD-006]
+    dependencies: []
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/tickets/TICKET-001.md
+    requirement_id: requirement-001
+    architecture_version: architecture-v2
+  - ticket_id: TICKET-002
+    title: Contract baseline
+    hierarchy_level: STORY
+    labels: [CONTRACT]
+    status: BACKLOG
+    tdd_ids: [TDD-001]
+    dependencies:
+      [
+        {
+          ticket_id: TICKET-001,
+          relationship: BLOCKS,
+          required_status: IN_PROGRESS,
+        },
+      ]
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/tickets/TICKET-002.md
+    requirement_id: requirement-001
+    architecture_version: architecture-v2
+  - ticket_id: TICKET-003
+    title: Verify contract artifact and generation
+    hierarchy_level: SUBTASK
+    labels: [CONTRACT]
+    status: BACKLOG
+    tdd_ids: [TDD-001]
+    dependencies:
+      [
+        {
+          ticket_id: TICKET-002,
+          relationship: BLOCKS,
+          required_status: IN_PROGRESS,
+        },
+      ]
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/tickets/TICKET-003.md
+    requirement_id: requirement-001
+    architecture_version: architecture-v2
+  - ticket_id: TICKET-004
+    title: Backend public dashboard API
+    hierarchy_level: STORY
+    labels: [BE]
+    status: BACKLOG
+    tdd_ids: [TDD-002]
+    dependencies:
+      [
+        {
+          ticket_id: TICKET-001,
+          relationship: BLOCKS,
+          required_status: IN_PROGRESS,
+        },
+      ]
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/tickets/TICKET-004.md
+    requirement_id: requirement-001
+    architecture_version: architecture-v2
+  - ticket_id: TICKET-005
+    title: Integrate contract artifact
+    hierarchy_level: SUBTASK
+    labels: [BE, CONTRACT]
+    status: BACKLOG
+    tdd_ids: [TDD-002]
+    dependencies:
+      [
+        {
+          ticket_id: TICKET-003,
+          relationship: BLOCKS,
+          required_status: DEV_DONE,
+        },
+      ]
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/tickets/TICKET-005.md
+    requirement_id: requirement-001
+    architecture_version: architecture-v2
+  - ticket_id: TICKET-006
+    title: Implement dashboard API
+    hierarchy_level: SUBTASK
+    labels: [BE]
+    status: BACKLOG
+    tdd_ids: [TDD-002]
+    dependencies:
+      [
+        {
+          ticket_id: TICKET-005,
+          relationship: BLOCKS,
+          required_status: DEV_DONE,
+        },
+      ]
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/tickets/TICKET-006.md
+    requirement_id: requirement-001
+    architecture_version: architecture-v2
+  - ticket_id: TICKET-007
+    title: Add backend tests
+    hierarchy_level: SUBTASK
+    labels: [BE, VALIDATION]
+    status: BACKLOG
+    tdd_ids: [TDD-002]
+    dependencies:
+      [
+        {
+          ticket_id: TICKET-006,
+          relationship: BLOCKS,
+          required_status: DEV_DONE,
+        },
+      ]
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/tickets/TICKET-007.md
+    requirement_id: requirement-001
+    architecture_version: architecture-v2
+  - ticket_id: TICKET-008
+    title: Gateway public dashboard route
+    hierarchy_level: STORY
+    labels: [GATEWAY]
+    status: BACKLOG
+    tdd_ids: [TDD-003]
+    dependencies:
+      [
+        {
+          ticket_id: TICKET-001,
+          relationship: BLOCKS,
+          required_status: IN_PROGRESS,
+        },
+      ]
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/tickets/TICKET-008.md
+    requirement_id: requirement-001
+    architecture_version: architecture-v2
+  - ticket_id: TICKET-009
+    title: Add public Gateway route
+    hierarchy_level: SUBTASK
+    labels: [GATEWAY]
+    status: BACKLOG
+    tdd_ids: [TDD-003]
+    dependencies:
+      [
+        {
+          ticket_id: TICKET-006,
+          relationship: BLOCKS,
+          required_status: DEV_DONE,
+        },
+      ]
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/tickets/TICKET-009.md
+    requirement_id: requirement-001
+    architecture_version: architecture-v2
+  - ticket_id: TICKET-010
+    title: Configure Gateway CORS
+    hierarchy_level: SUBTASK
+    labels: [GATEWAY, CONFIG]
+    status: BACKLOG
+    tdd_ids: [TDD-003]
+    dependencies:
+      [
+        {
+          ticket_id: TICKET-009,
+          relationship: BLOCKS,
+          required_status: DEV_DONE,
+        },
+      ]
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/tickets/TICKET-010.md
+    requirement_id: requirement-001
+    architecture_version: architecture-v2
+  - ticket_id: TICKET-011
+    title: Add Gateway health verification
+    hierarchy_level: SUBTASK
+    labels: [GATEWAY, VALIDATION]
+    status: BACKLOG
+    tdd_ids: [TDD-003]
+    dependencies:
+      [
+        {
+          ticket_id: TICKET-009,
+          relationship: BLOCKS,
+          required_status: DEV_DONE,
+        },
+      ]
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/tickets/TICKET-011.md
+    requirement_id: requirement-001
+    architecture_version: architecture-v2
+  - ticket_id: TICKET-012
+    title: Dashboard frontend
+    hierarchy_level: STORY
+    labels: [FE]
+    status: BACKLOG
+    tdd_ids: [TDD-004]
+    dependencies:
+      [
+        {
+          ticket_id: TICKET-001,
+          relationship: BLOCKS,
+          required_status: IN_PROGRESS,
+        },
+      ]
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/tickets/TICKET-012.md
+    requirement_id: requirement-001
+    architecture_version: architecture-v2
+  - ticket_id: TICKET-013
+    title: Generate frontend SDK
+    hierarchy_level: SUBTASK
+    labels: [FE, CONTRACT]
+    status: BACKLOG
+    tdd_ids: [TDD-004]
+    dependencies:
+      [
+        {
+          ticket_id: TICKET-003,
+          relationship: BLOCKS,
+          required_status: DEV_DONE,
+        },
+      ]
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/tickets/TICKET-013.md
+    requirement_id: requirement-001
+    architecture_version: architecture-v2
+  - ticket_id: TICKET-014
+    title: Implement dashboard page
+    hierarchy_level: SUBTASK
+    labels: [FE]
+    status: BACKLOG
+    tdd_ids: [TDD-004]
+    dependencies:
+      [
+        {
+          ticket_id: TICKET-013,
+          relationship: BLOCKS,
+          required_status: DEV_DONE,
+        },
+      ]
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/tickets/TICKET-014.md
+    requirement_id: requirement-001
+    architecture_version: architecture-v2
+  - ticket_id: TICKET-015
+    title: Add frontend component and browser tests
+    hierarchy_level: SUBTASK
+    labels: [FE, VALIDATION]
+    status: BACKLOG
+    tdd_ids: [TDD-004]
+    dependencies:
+      [
+        {
+          ticket_id: TICKET-014,
+          relationship: BLOCKS,
+          required_status: DEV_DONE,
+        },
+      ]
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/tickets/TICKET-015.md
+    requirement_id: requirement-001
+    architecture_version: architecture-v2
+  - ticket_id: TICKET-016
+    title: Local Docker Compose deployment
+    hierarchy_level: STORY
+    labels: [INFRA]
+    status: BACKLOG
+    tdd_ids: [TDD-005]
+    dependencies:
+      [
+        {
+          ticket_id: TICKET-001,
+          relationship: BLOCKS,
+          required_status: IN_PROGRESS,
+        },
+      ]
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/tickets/TICKET-016.md
+    requirement_id: requirement-001
+    architecture_version: architecture-v2
+  - ticket_id: TICKET-017
+    title: Configure application containers
+    hierarchy_level: SUBTASK
+    labels: [INFRA, CONFIG]
+    status: BACKLOG
+    tdd_ids: [TDD-005]
+    dependencies:
+      [
+        {
+          ticket_id: TICKET-007,
+          relationship: BLOCKS,
+          required_status: DEV_DONE,
+        },
+        {
+          ticket_id: TICKET-011,
+          relationship: BLOCKS,
+          required_status: DEV_DONE,
+        },
+        {
+          ticket_id: TICKET-015,
+          relationship: BLOCKS,
+          required_status: DEV_DONE,
+        },
+      ]
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/tickets/TICKET-017.md
+    requirement_id: requirement-001
+    architecture_version: architecture-v2
+  - ticket_id: TICKET-018
+    title: Configure startup and health checks
+    hierarchy_level: SUBTASK
+    labels: [INFRA, VALIDATION]
+    status: BACKLOG
+    tdd_ids: [TDD-005]
+    dependencies:
+      [
+        {
+          ticket_id: TICKET-017,
+          relationship: BLOCKS,
+          required_status: DEV_DONE,
+        },
+      ]
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/tickets/TICKET-018.md
+    requirement_id: requirement-001
+    architecture_version: architecture-v2
+  - ticket_id: TICKET-019
+    title: End-to-end dashboard validation
+    hierarchy_level: STORY
+    labels: [VALIDATION]
+    status: BACKLOG
+    tdd_ids: [TDD-006]
+    dependencies:
+      [
+        {
+          ticket_id: TICKET-001,
+          relationship: BLOCKS,
+          required_status: IN_PROGRESS,
+        },
+      ]
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/tickets/TICKET-019.md
+    requirement_id: requirement-001
+    architecture_version: architecture-v2
+  - ticket_id: TICKET-020
+    title: Deploy the local stack
+    hierarchy_level: SUBTASK
+    labels: [INFRA, VALIDATION]
+    status: BACKLOG
+    tdd_ids: [TDD-006]
+    dependencies:
+      [
+        {
+          ticket_id: TICKET-018,
+          relationship: BLOCKS,
+          required_status: DEV_DONE,
+        },
+      ]
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/tickets/TICKET-020.md
+    requirement_id: requirement-001
+    architecture_version: architecture-v2
+  - ticket_id: TICKET-021
+    title: Verify anonymous dashboard flow
+    hierarchy_level: SUBTASK
+    labels: [VALIDATION, TEST-DATA]
+    status: BACKLOG
+    tdd_ids: [TDD-006]
+    dependencies:
+      [
+        {
+          ticket_id: TICKET-020,
+          relationship: BLOCKS,
+          required_status: DEV_DONE,
+        },
+      ]
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/tickets/TICKET-021.md
+    requirement_id: requirement-001
+    architecture_version: architecture-v2
+
+tdds:
+  - tdd_id: TDD-001
+    title: Contract baseline
+    status: draft
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/tdds/TDD-001.md
+    ticket_ids: [TICKET-002, TICKET-003]
+    requirement_id: requirement-001
+    architecture_version: architecture-v2
+  - tdd_id: TDD-002
+    title: Backend public dashboard API
+    status: draft
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/tdds/TDD-002.md
+    ticket_ids: [TICKET-004, TICKET-005, TICKET-006, TICKET-007]
+    requirement_id: requirement-001
+    architecture_version: architecture-v2
+  - tdd_id: TDD-003
+    title: Gateway public dashboard route
+    status: draft
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/tdds/TDD-003.md
+    ticket_ids: [TICKET-008, TICKET-009, TICKET-010, TICKET-011]
+    requirement_id: requirement-001
+    architecture_version: architecture-v2
+  - tdd_id: TDD-004
+    title: Dashboard frontend
+    status: draft
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/tdds/TDD-004.md
+    ticket_ids: [TICKET-012, TICKET-013, TICKET-014, TICKET-015]
+    requirement_id: requirement-001
+    architecture_version: architecture-v2
+  - tdd_id: TDD-005
+    title: Docker Compose infrastructure
+    status: draft
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/tdds/TDD-005.md
+    ticket_ids: [TICKET-016, TICKET-017, TICKET-018]
+    requirement_id: requirement-001
+    architecture_version: architecture-v2
+  - tdd_id: TDD-006
+    title: End-to-end dashboard validation
+    status: draft
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/tdds/TDD-006.md
+    ticket_ids: [TICKET-019, TICKET-020, TICKET-021]
+    requirement_id: requirement-001
+    architecture_version: architecture-v2

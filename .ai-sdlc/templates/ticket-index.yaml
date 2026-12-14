@@ -6,12 +6,14 @@ status: draft
 tickets:
   - ticket_id: TICKET-NNN
     title:
+    requirement_id: requirement-NNN
+    architecture_version: architecture-vN
     hierarchy_level: STORY
     labels:
       - BE
     parent_ticket:
     epic_id:
-    status: BACKLOG
+    status: awaiting_approval
     tdd_ids: []
     dependencies:
       - ticket_id:
@@ -25,3 +27,5 @@ tdds:
     status: draft
     artifact:
     ticket_ids: []
+    requirement_id: requirement-NNN
+    architecture_version: architecture-vN

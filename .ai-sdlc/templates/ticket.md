@@ -2,6 +2,8 @@
 
 - Ticket ID:
 - Title:
+- Requirement ID:
+- Architecture Version:
 - Hierarchy Level: EPIC | STORY | SUBTASK
 - Labels: BE | FE | GATEWAY | INFRA | CONTRACT | CONFIG | TEST-DATA | DOCUMENTATION | VALIDATION
 - Parent Ticket:
@@ -72,6 +74,7 @@
 - Build command:
 - Test command:
 - Deployment/health command:
+- TDD Endpoint Curl Verification: applicable | not applicable
 - Evidence location:
 - Negative and rollback cases:
 

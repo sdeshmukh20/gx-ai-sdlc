@@ -19,6 +19,8 @@ Create component TDD scope before ticket decomposition. The TDD converts approve
 
 ## Required TDD Sections
 
+- Requirement ID
+- Architecture Version
 - Scope and exclusions
 - Repository/component responsibility
 - Contract artifact and version
@@ -30,6 +32,7 @@ Create component TDD scope before ticket decomposition. The TDD converts approve
 - Implementation sequence
 - Configuration/test data
 - Unit, integration, contract, deployment, and negative tests
+- Executable endpoint curl verification for new or changed HTTP endpoints
 - Acceptance criteria
 - Ticket mappings
 - Dependency ticket IDs
@@ -42,3 +45,36 @@ Create component TDD scope before ticket decomposition. The TDD converts approve
 - Ticket scope must be limited to the approved TDD.
 - Every TDD maps to one or more `TICKET-NNN` IDs in `ticket-index.yaml`.
 - Every mapped ticket references the TDD artifact and TDD ID.
+
+## Endpoint Curl Verification
+
+For every TDD that defines or changes an HTTP endpoint, add an executable `curl` verification section named `## Endpoint Curl Verification`.
+
+- Include only the minimum steps required by the scenario; determine the count dynamically from prerequisites and endpoint dependencies.
+- Number and order the steps from setup through the endpoint under test, including authentication and token acquisition when required.
+- Pass values produced by earlier steps to later commands (for example, extract a login token and use it as `Authorization: Bearer "$TOKEN"`).
+- Use exact approved paths and HTTP methods. Do not invent endpoints or signatures.
+- Include required headers and request bodies, with no real secrets or personal data.
+- State the expected HTTP status and response assertions for every step that is part of verification.
+- Use shell variables and safe extraction (for example, `curl -fsS` plus `jq`) rather than repeating resolved values manually.
+- For anonymous/public endpoints, omit login and bearer setup when authentication is not required.
+- Use `no` applicability for TDDs with no HTTP endpoint change, rather than emitting placeholder curl commands.
+- For changed/new endpoints, cover the target endpoint and only scenario-dependent prerequisite endpoints.
+- Keep negative and rollback HTTP checks in the same section when they are part of the TDD acceptance criteria.
+
+Example sequence shape:
+
+```sh
+set -euo pipefail
+
+# Step 1: Acquire a scenario prerequisite only when the scenario requires it.
+LOGIN_RESPONSE=$(curl -sS -X POST "$BASE_URL/api/auth/login" \
+  -H 'Content-Type: application/json' \
+  -d '{"username":"test-user","password":"test-password"}')
+TOKEN=$(printf '%s' "$LOGIN_RESPONSE" | jq -r '.accessToken')
+
+# Step 2: Invoke the endpoint under test using state from Step 1.
+RESPONSE=$(curl -sS -w '\n%{http_code}' -X GET "$BASE_URL/api/resource" \
+  -H "Authorization: Bearer $TOKEN")
+# Assert the final status and approved response fields before completing the test.
+```

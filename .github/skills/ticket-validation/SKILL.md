@@ -17,7 +17,7 @@ Every ticket must contain:
 - Parent ticket or Epic
 - Repository or target
 - Status
-- Requirement and architecture traceability
+- Ticket-level Requirement ID and Architecture Version
 - TDD mapping
 - Scope and exclusions
 - Acceptance criteria
@@ -26,6 +26,7 @@ Every ticket must contain:
 - Implementation tasks
 - Verification evidence
 - Definition of Done
+- Ticket-level requirement and architecture traceability
 
 ## Acceptance Criteria
 
@@ -55,3 +56,10 @@ Specify target document, source evidence, review criteria, and publication locat
 ## Validation Failure
 
 Stop ticket completion when required fields, dependency records, TDD mappings, or traceability are missing.
+
+## TDD Endpoint Curl Verification
+
+- A TDD that defines or changes an HTTP endpoint must contain `## Endpoint Curl Verification` with executable ordered `curl` steps.
+- The script applicability must match the TDD scope: `yes` for endpoint work, `no` when no HTTP endpoint is in scope.
+- The TDD must specify the dynamically required setup and target endpoint steps, plus state transfer and expected status/response assertions according to `tdd-planning`.
+- Tickets must reference the mapped TDD section in Verification; do not duplicate the full endpoint script in every ticket.

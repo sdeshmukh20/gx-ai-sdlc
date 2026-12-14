@@ -59,6 +59,25 @@
 - Evidence location:
 - Negative and rollback cases:
 
+## Endpoint Curl Verification
+
+- Applicable: yes | no
+- Base URL or environment variable:
+- Auth/setup prerequisites:
+
+```sh
+set -euo pipefail
+
+# Add only the dynamically required numbered setup and endpoint steps.
+# Example: Step 1 can acquire a token and export a shell variable.
+# Example: Step 2 invokes the new or changed endpoint with that variable.
+# Add status and response assertions after each relevant request.
+```
+
+- Step expectations:
+  - Step 1:
+  - Step 2:
+
 ## Acceptance Criteria
 
 - [ ]
