@@ -6,7 +6,9 @@ status: draft
 tickets:
   - ticket_id: TICKET-NNN
     title:
-    type:
+    hierarchy_level: STORY
+    labels:
+      - BE
     parent_ticket:
     epic_id:
     status: BACKLOG

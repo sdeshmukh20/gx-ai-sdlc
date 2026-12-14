@@ -13,7 +13,7 @@ Every ticket must contain:
 
 - Ticket ID
 - Title
-- Hierarchical type and technical type
+- Hierarchy level and labels
 - Parent ticket or Epic
 - Repository or target
 - Status
@@ -38,7 +38,7 @@ Acceptance criteria must be observable and measurable. Include:
 - Negative and rollback behavior
 - Evidence or artifact location
 
-## Special Ticket Types
+## Special Ticket Labels
 
 ### CONFIG
 

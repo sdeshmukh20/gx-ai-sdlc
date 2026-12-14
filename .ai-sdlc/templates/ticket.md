@@ -2,7 +2,8 @@
 
 - Ticket ID:
 - Title:
-- Type: EPIC | STORY | SUBTASK | BE | FE | GATEWAY | INFRA | CONTRACT | CONFIG | TEST-DATA | DOCUMENTATION | VALIDATION
+- Hierarchy Level: EPIC | STORY | SUBTASK
+- Labels: BE | FE | GATEWAY | INFRA | CONTRACT | CONFIG | TEST-DATA | DOCUMENTATION | VALIDATION
 - Parent Ticket:
 - Epic:
 - Repository/Target:

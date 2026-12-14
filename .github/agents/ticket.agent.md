@@ -47,23 +47,6 @@ Epic
     └── Subtask
 ```
 
-Ticket types:
-
-- `EPIC`
-- `STORY`
-- `SUBTASK`
-- `BE`
-- `FE`
-- `GATEWAY`
-- `INFRA`
-- `CONTRACT`
-- `CONFIG`
-- `TEST-DATA`
-- `DOCUMENTATION`
-- `VALIDATION`
-
-A ticket may contain a technical component type even when the hierarchy ticket itself is a Story or Subtask.
-
 ## Artifact Location
 
 Create requirement-specific ticket artifacts under:
@@ -83,21 +66,12 @@ Use stable ticket IDs and preserve them across reopening or revision cycles.
 ## ID and Status Rules
 
 - Allocate ticket IDs sequentially by requirement as `TICKET-NNN`, where `NNN` starts at `001` and increases across Epic, Story, and Subtask artifacts.
-- Do not add ticket type prefixes to ticket IDs.
-- Record the technical classification in the `type` attribute, for example `BE`, `FE`, `GATEWAY`, `INFRA`, `CONFIG`, or `TEST-DATA`.
+- Do not encode labels as hierarchy levels or add label prefixes to ticket IDs.
+- Record `hierarchy_level` and `labels` separately in the ticket and `ticket-index.yaml`.
 - Allocate TDD IDs sequentially by requirement as `TDD-NNN`, starting at `001`.
-- Maintain ticket status only in the requirement-specific `ticket-index.yaml` and individual ticket artifact:
-  - `BACKLOG`
-  - `IN_PROGRESS`
-  - `DEV_DONE`
-  - `DEPLOYED`
-  - `QA`
-  - `QA_DONE`
-  - `CLOSED`
-- Apply transitions only from `.ai-sdlc/config/ticket-lifecycle.yaml`.
-- Map every TDD ID to one or more ticket IDs in `ticket-index.yaml`.
-- Every ticket has explicit `dependencies` entries containing the blocking ticket IDs and relationship type.
-- Mark a dependency satisfied only after the blocking ticket reaches the lifecycle state permitted for the work sequence.
+- Epic status: `BACKLOG`, `IN_PROGRESS`, `CLOSED`.
+- Story status: `BACKLOG`, `IN_PROGRESS`, `DEV_DONE`, `DEPLOYED`, `QA`, `QA_DONE`, `CLOSED`.
+- Subtask status: `BACKLOG`, `IN_PROGRESS`, `DEV_DONE`, `CLOSED`.
 
 ## Ticket Rules
 
@@ -157,3 +131,14 @@ Use stable ticket IDs and preserve them across reopening or revision cycles.
 - No deployment or testing execution.
 - No automatic handoff to Development or another phase.
 - No modification of approved tickets without reopening authorization.
+
+## Hierarchy and Labels
+
+- `hierarchy_level` is `EPIC`, `STORY`, or `SUBTASK`.
+- `labels` classify work: `BE`, `FE`, `GATEWAY`, `INFRA`, `CONTRACT`, `CONFIG`, `TEST-DATA`, `DOCUMENTATION`, or `VALIDATION`.
+- An infrastructure, backend, frontend, test-data, or documentation Story or Subtask may belong under any relevant Epic.
+
+## Status Evidence Rules
+
+- Epic closure requires all required child Stories to close.
+- Subtask closure does not by itself close the parent Story.

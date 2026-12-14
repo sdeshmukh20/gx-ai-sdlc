@@ -10,40 +10,87 @@ ids:
     scope: requirement
     allocation: sequential
 
-ticket_statuses:
-  - BACKLOG
-  - IN_PROGRESS
-  - DEV_DONE
-  - DEPLOYED
-  - QA
-  - QA_DONE
-  - CLOSED
-
-status_transitions:
-  BACKLOG:
-    - IN_PROGRESS
-  IN_PROGRESS:
-    - DEV_DONE
-    - BACKLOG
-  DEV_DONE:
-    - DEPLOYED
-    - IN_PROGRESS
-  DEPLOYED:
-    - QA
-    - DEV_DONE
-  QA:
-    - QA_DONE
-    - DEPLOYED
-  QA_DONE:
-    - CLOSED
-    - QA
-  CLOSED: []
-
 rules:
-  ticket_type_is_attribute: true
-  ticket_id_has_no_type_prefix: true
+  hierarchy_level_is_attribute: true
+  hierarchy_levels:
+    - EPIC
+    - STORY
+    - SUBTASK
+  labels_are_attributes: true
+  labels:
+    - BE
+    - FE
+    - GATEWAY
+    - INFRA
+    - CONTRACT
+    - CONFIG
+    - TEST-DATA
+    - DOCUMENTATION
+    - VALIDATION
+  hierarchy_level_is_status_applicability_source: true
+  ticket_id_has_no_label_prefix: true
+  labels_do_not_define_hierarchy_level: true
+  epic_closes_only_when_required_stories_close: true
+  subtask_completion_does_not_by_itself_close_parent_story: true
   dependencies_must_be_explicit: true
   dependency_status_must_be_closed_or_satisfied_before_start: true
   tdd_mapping_must_reference_ticket_ids: true
   tdd_artifacts_must_reference_one_or_more_ticket_ids: true
   closed_tickets_require_release_note_phase: true
+
+hierarchy_statuses:
+  EPIC:
+    - BACKLOG
+    - IN_PROGRESS
+    - CLOSED
+  STORY:
+    - BACKLOG
+    - IN_PROGRESS
+    - DEV_DONE
+    - DEPLOYED
+    - QA
+    - QA_DONE
+    - CLOSED
+  SUBTASK:
+    - BACKLOG
+    - IN_PROGRESS
+    - DEV_DONE
+    - CLOSED
+
+hierarchy_status_transitions:
+  EPIC:
+    BACKLOG:
+      - IN_PROGRESS
+    IN_PROGRESS:
+      - CLOSED
+      - BACKLOG
+    CLOSED: []
+  STORY:
+    BACKLOG:
+      - IN_PROGRESS
+    IN_PROGRESS:
+      - DEV_DONE
+      - BACKLOG
+    DEV_DONE:
+      - DEPLOYED
+      - IN_PROGRESS
+    DEPLOYED:
+      - QA
+      - DEV_DONE
+    QA:
+      - QA_DONE
+      - DEPLOYED
+    QA_DONE:
+      - CLOSED
+      - QA
+    CLOSED: []
+  SUBTASK:
+    BACKLOG:
+      - IN_PROGRESS
+    IN_PROGRESS:
+      - DEV_DONE
+      - BACKLOG
+    DEV_DONE:
+      - CLOSED
+      - IN_PROGRESS
+    CLOSED: []
