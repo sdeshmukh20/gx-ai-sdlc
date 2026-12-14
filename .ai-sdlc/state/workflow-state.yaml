@@ -45,6 +45,9 @@ phases:
   tickets:
     status: not_started
     artifact: null
+    ticket_plan: null
+    ticket_index: null
+    tdd_index: null
     artifact_version: 0
     started_at: null
     completed_at: null

@@ -61,3 +61,11 @@ agent_artifact_loading:
   release_notes:
     - overview
     - approved implementation and QA summaries
+
+ticket_skills:
+  hierarchy: .github/skills/ticket-hierarchy/SKILL.md
+  dependencies: .github/skills/ticket-dependencies/SKILL.md
+  tdd_planning: .github/skills/tdd-planning/SKILL.md
+  validation: .github/skills/ticket-validation/SKILL.md
+  lifecycle: .github/skills/ticket-lifecycle/SKILL.md
+  contract_impact: .github/skills/ticket-contract-impact/SKILL.md

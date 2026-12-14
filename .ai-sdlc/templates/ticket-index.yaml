@@ -1,0 +1,25 @@
+schema_version: 1
+requirement_id: requirement-NNN
+architecture_version: architecture-vN
+status: draft
+
+tickets:
+  - ticket_id: TICKET-NNN
+    title:
+    type:
+    parent_ticket:
+    epic_id:
+    status: BACKLOG
+    tdd_ids: []
+    dependencies:
+      - ticket_id:
+        relationship: BLOCKS
+        required_status:
+    artifact:
+
+tdds:
+  - tdd_id: TDD-NNN
+    title:
+    status: draft
+    artifact:
+    ticket_ids: []

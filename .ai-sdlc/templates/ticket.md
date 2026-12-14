@@ -1,29 +1,90 @@
 # Ticket
 
-## Title
+- Ticket ID:
+- Title:
+- Type: EPIC | STORY | SUBTASK | BE | FE | GATEWAY | INFRA | CONTRACT | CONFIG | TEST-DATA | DOCUMENTATION | VALIDATION
+- Parent Ticket:
+- Epic:
+- Repository/Target:
+- Status: BACKLOG
 
-## Type
+## Requirement Traceability
+
+- Requirement IDs:
+- Architecture decisions:
+- Contract impact artifact:
+- Contract artifact and version:
 
 ## Description
+
+## Scope
+
+### In Scope
+
+- [ ]
+
+### Out of Scope
+
+- [ ]
+
+## API and Contract Details
+
+- Operation ID:
+- Method:
+- Path:
+- Shared component impact:
+- Request/response summary:
+- Contract authority:
+
+## Implementation Tasks
+
+- [ ]
+
+## Prerequisites
+
+- [ ]
+
+## Configuration or Test Data
+
+- Target file/service:
+- Environment variables:
+- Authentication/context setup:
+- Seed data:
+- Cleanup/reset procedure:
+- Secret and personal-data rules:
+
+## Dependencies
+
+- Blocking ticket IDs:
+  - Ticket ID:
+  - Relationship: BLOCKS | ENABLES
+  - Required lifecycle state:
+- Dependent ticket IDs:
+  - [ ]
 
 ## Acceptance Criteria
 
 - [ ]
 
-## Technical Notes
+## Verification
 
-## Dependencies
-
-## Test Notes
+- Build command:
+- Test command:
+- Deployment/health command:
+- Evidence location:
+- Negative and rollback cases:
 
 ## Definition of Done
 
 - [ ] Implementation complete
-- [ ] Unit tests added
-- [ ] Integration tests added
-- [ ] Documentation updated
+- [ ] Contract or configuration rules satisfied
+- [ ] Unit tests added or not applicable
+- [ ] Integration tests added or not applicable
+- [ ] Evidence recorded
+- [ ] Traceability complete
+- [ ] Documentation updated or not applicable
 
-## Traceability
+## TDD Mapping
 
-- Requirement IDs:
-- Architecture decisions:
+- TDD ID:
+- TDD artifact:
