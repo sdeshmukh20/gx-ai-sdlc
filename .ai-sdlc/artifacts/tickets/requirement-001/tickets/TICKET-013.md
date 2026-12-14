@@ -26,4 +26,4 @@
 
 ## Dependencies
 
-- Blocking: TICKET-003 DEV_DONE.
+- Blocking: TICKET-002 DEV_DONE.

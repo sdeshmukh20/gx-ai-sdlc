@@ -14,6 +14,10 @@ Read `.ai-sdlc/config/ticket-lifecycle.yaml` for hierarchy-specific statuses and
 ## Transition Rules
 
 - Status changes must follow the lifecycle catalog.
+- A Story cannot move directly from `DEV_DONE` to `QA`.
+- A Story must reach `DEPLOYED` before QA begins.
+- The QA agent can move a deployed Story to `QA` and then from `QA` to `QA_DONE` after evidence is complete.
+- Deployment evidence must be recorded before `DEPLOYED`; QA evidence must be recorded before `QA_DONE`.
 - Ticket status must be consistent in the ticket artifact and `ticket-index.yaml`.
 - `CLOSED` requires inclusion in an approved Release Notes phase or owner-authorized closure event.
 - Reopening a closed or approved ticket returns it to the permitted reopening state and records downstream review requirements.
@@ -38,7 +42,7 @@ Record status change evidence where available:
 - `IN_PROGRESS`
 - `CLOSED`
 
-Epics are summary/completion records. An Epic closes only after all required child Stories are closed.
+Epics are summary/completion records. An Epic closes only after all required child Stories and direct Epic Subtasks are closed.
 
 ### Story
 
@@ -50,7 +54,7 @@ Epics are summary/completion records. An Epic closes only after all required chi
 - `QA_DONE`
 - `CLOSED`
 
-Stories use the full delivery lifecycle because they represent deployable or user-visible work units.
+Stories use the full delivery lifecycle because they represent deployable or user-visible work units. The permitted sequence is `BACKLOG → IN_PROGRESS → DEV_DONE → DEPLOYED → QA → QA_DONE → CLOSED`; deployment and QA never skip the intervening status.
 
 ### Subtask
 
@@ -63,6 +67,6 @@ Subtasks represent implementation or preparation units. They close when their sc
 
 ## Hierarchy Closure Rules
 
-- An Epic closes only after all required child Stories are closed.
+- An Epic closes only after all required child Stories and direct Epic Subtasks are closed.
 - A Subtask can close independently of sibling Subtasks but does not close its parent Story by itself.
 - A Story reaches `CLOSED` only after its lifecycle and required child work are complete.

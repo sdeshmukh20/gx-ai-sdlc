@@ -7,13 +7,24 @@ disable-model-invocation: false
 
 # Ticket Hierarchy
 
+## Global Scope Rule
+
+Create tickets only for work explicitly required by the approved requirement and activated architecture.
+
+Do not create additional tickets for inferred implementation, deployment, QA, validation, baseline, or documentation work that is already owned by another ticket or lifecycle phase. Assign work to the existing component ticket where it belongs. If approved scope leaves an unassigned requirement, stop and ask for clarification rather than inventing a ticket.
+
+Use the hierarchy and TDD skills only to organize explicitly required work; hierarchy level and lifecycle status do not create new scope.
+
 ## Structure
 
 ```text
 Epic
-└── Story
-    └── Subtask
+├── Story
+│   └── Subtask
+└── Subtask
 ```
+
+A Subtask may be created directly under an Epic when the work is a single verification or baseline task with no child work of its own. A Subtask may also remain under a Story for implementation decomposition.
 
 ## IDs
 
@@ -42,5 +53,5 @@ Epic
 
 - Every Epic references requirement and architecture overview IDs.
 - Every Story references exactly one Epic and relevant component architecture.
-- Every Subtask references exactly one Story and one repository or configuration target.
+- Every Subtask references exactly one parent (Story or Epic) and one repository or configuration target.
 - Child tickets inherit parent scope and cannot introduce out-of-scope work.

@@ -27,6 +27,7 @@ Every ticket must contain:
 - Verification evidence
 - Definition of Done
 - Ticket-level requirement and architecture traceability
+- Valid parent: Epic for a direct Epic Subtask, or Story for a Story Subtask
 
 ## Acceptance Criteria
 

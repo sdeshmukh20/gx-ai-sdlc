@@ -1,28 +1,24 @@
 # Ticket
 
 - Ticket ID: TICKET-019
-- Title: End-to-end dashboard validation
+- Title: End-to-end dashboard validation (merged into Epic leaf Subtasks)
 - Hierarchy Level: STORY
 - Labels: VALIDATION
 - Parent Ticket: TICKET-001
 - Epic: TICKET-001
 - Repository/Target: multi-repository
-- Status: BACKLOG
+- Status: CLOSED
 - TDD: TDD-006
 - Requirement ID: requirement-001
 - Architecture Version: architecture-v2
 
-## Scope
+## Merge Record
 
-Validate the deployed public dashboard flow from browser through Gateway to backend.
+- Scope moved to: TICKET-020 and TICKET-021
+- Reason: Component delivery Stories already cover backend, Gateway, frontend, deployment, and QA verification; no umbrella validation Story is required.
+- Stable ID preserved: TICKET-019 remains for traceability only.
 
 ## Acceptance Criteria
 
-- [ ] Anonymous browser request succeeds.
-- [ ] Exact dashboard message is rendered.
-- [ ] No authentication or bearer token is required.
-- [ ] Evidence includes request ID across components.
-
-## Dependencies
-
-- Blocking: TICKET-001 IN_PROGRESS.
+- [ ] Scope is fully covered by TICKET-020 and TICKET-021.
+- [ ] No duplicate umbrella validation work remains.

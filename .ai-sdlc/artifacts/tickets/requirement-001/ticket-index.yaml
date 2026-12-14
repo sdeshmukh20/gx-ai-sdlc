@@ -15,8 +15,8 @@ tickets:
     requirement_id: requirement-001
     architecture_version: architecture-v2
   - ticket_id: TICKET-002
-    title: Contract baseline
-    hierarchy_level: STORY
+    title: Verify contract artifact and generation baseline
+    hierarchy_level: SUBTASK
     labels: [CONTRACT]
     status: BACKLOG
     tdd_ids: [TDD-001]
@@ -32,19 +32,13 @@ tickets:
     requirement_id: requirement-001
     architecture_version: architecture-v2
   - ticket_id: TICKET-003
-    title: Verify contract artifact and generation
+    title: Verify contract artifact and generation (merged into TICKET-002)
     hierarchy_level: SUBTASK
     labels: [CONTRACT]
-    status: BACKLOG
+    status: CLOSED
     tdd_ids: [TDD-001]
     dependencies:
-      [
-        {
-          ticket_id: TICKET-002,
-          relationship: BLOCKS,
-          required_status: IN_PROGRESS,
-        },
-      ]
+      [{ ticket_id: TICKET-002, relationship: BLOCKS, required_status: CLOSED }]
     artifact: .ai-sdlc/artifacts/tickets/requirement-001/tickets/TICKET-003.md
     requirement_id: requirement-001
     architecture_version: architecture-v2
@@ -74,7 +68,7 @@ tickets:
     dependencies:
       [
         {
-          ticket_id: TICKET-003,
+          ticket_id: TICKET-002,
           relationship: BLOCKS,
           required_status: DEV_DONE,
         },
@@ -210,7 +204,7 @@ tickets:
     dependencies:
       [
         {
-          ticket_id: TICKET-003,
+          ticket_id: TICKET-002,
           relationship: BLOCKS,
           required_status: DEV_DONE,
         },
@@ -314,19 +308,13 @@ tickets:
     requirement_id: requirement-001
     architecture_version: architecture-v2
   - ticket_id: TICKET-019
-    title: End-to-end dashboard validation
+    title: End-to-end dashboard validation (merged into Epic leaf Subtasks)
     hierarchy_level: STORY
     labels: [VALIDATION]
-    status: BACKLOG
+    status: CLOSED
     tdd_ids: [TDD-006]
     dependencies:
-      [
-        {
-          ticket_id: TICKET-001,
-          relationship: BLOCKS,
-          required_status: IN_PROGRESS,
-        },
-      ]
+      [{ ticket_id: TICKET-001, relationship: BLOCKS, required_status: CLOSED }]
     artifact: .ai-sdlc/artifacts/tickets/requirement-001/tickets/TICKET-019.md
     requirement_id: requirement-001
     architecture_version: architecture-v2
@@ -370,7 +358,7 @@ tdds:
     title: Contract baseline
     status: draft
     artifact: .ai-sdlc/artifacts/tickets/requirement-001/tdds/TDD-001.md
-    ticket_ids: [TICKET-002, TICKET-003]
+    ticket_ids: [TICKET-002]
     requirement_id: requirement-001
     architecture_version: architecture-v2
   - tdd_id: TDD-002
@@ -405,6 +393,6 @@ tdds:
     title: End-to-end dashboard validation
     status: draft
     artifact: .ai-sdlc/artifacts/tickets/requirement-001/tdds/TDD-006.md
-    ticket_ids: [TICKET-019, TICKET-020, TICKET-021]
+    ticket_ids: [TICKET-020, TICKET-021]
     requirement_id: requirement-001
     architecture_version: architecture-v2

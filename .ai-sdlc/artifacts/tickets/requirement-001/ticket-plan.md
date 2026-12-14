@@ -13,8 +13,7 @@ Create implementation, configuration, validation, and test setup tickets for the
 
 ```text
 TICKET-001 EPIC — GX Bank public dashboard
-├── TICKET-002 STORY [CONTRACT] — Contract baseline
-│   └── TICKET-003 SUBTASK [CONTRACT] — Verify contract artifact and generation
+├── TICKET-002 SUBTASK [CONTRACT] — Verify contract artifact and generation baseline
 ├── TICKET-004 STORY [BE] — Backend public dashboard API
 │   ├── TICKET-005 SUBTASK [BE, CONTRACT] — Integrate contract artifact
 │   ├── TICKET-006 SUBTASK [BE] — Implement dashboard API
@@ -30,27 +29,26 @@ TICKET-001 EPIC — GX Bank public dashboard
 ├── TICKET-016 STORY [INFRA] — Local Docker Compose deployment
 │   ├── TICKET-017 SUBTASK [INFRA, CONFIG] — Configure application containers
 │   └── TICKET-018 SUBTASK [INFRA, VALIDATION] — Configure startup and health checks
-└── TICKET-019 STORY [VALIDATION] — End-to-end dashboard validation
-    ├── TICKET-020 SUBTASK [INFRA, VALIDATION] — Deploy local stack
-    └── TICKET-021 SUBTASK [VALIDATION, TEST-DATA] — Verify anonymous dashboard flow
+├── TICKET-020 SUBTASK [INFRA, VALIDATION] — Deploy local stack
+└── TICKET-021 SUBTASK [VALIDATION, TEST-DATA] — Verify anonymous dashboard flow
 ```
 
 ## TDD Mapping
 
-- TDD-001 Contract baseline — TICKET-002, TICKET-003
+- TDD-001 Contract baseline — TICKET-002
 - TDD-002 Backend API — TICKET-004 through TICKET-007
 - TDD-003 Gateway routing — TICKET-008 through TICKET-011
 - TDD-004 Frontend dashboard — TICKET-012 through TICKET-015
 - TDD-005 Docker Compose infrastructure — TICKET-016 through TICKET-018
-- TDD-006 End-to-end validation — TICKET-019 through TICKET-021
+- TDD-006 End-to-end validation — TICKET-020, TICKET-021
 
 ## Dependency Sequence
 
-1. TICKET-003 enables contract integration.
-2. TICKET-005 and TICKET-009 proceed after TICKET-003.
+1. TICKET-002 enables contract integration.
+2. TICKET-005 and TICKET-009 proceed after TICKET-002.
 3. TICKET-006 proceeds after TICKET-005.
 4. TICKET-009 and TICKET-010 proceed after backend implementation is available.
-5. TICKET-013 proceeds after TICKET-003.
+5. TICKET-013 proceeds after TICKET-002.
 6. TICKET-014 proceeds after TICKET-013.
 7. TICKET-017 proceeds after backend, Gateway, and frontend implementation artifacts are available.
 8. TICKET-020 proceeds after TICKET-017 and TICKET-018.

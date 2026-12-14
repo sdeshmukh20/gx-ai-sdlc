@@ -4,7 +4,7 @@
 - Title: Deploy the local stack
 - Hierarchy Level: SUBTASK
 - Labels: INFRA, VALIDATION
-- Parent Ticket: TICKET-019
+- Parent Ticket: TICKET-001
 - Epic: TICKET-001
 - Repository/Target: gx-infra
 - Status: BACKLOG

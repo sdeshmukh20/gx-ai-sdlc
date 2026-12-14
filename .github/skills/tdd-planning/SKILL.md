@@ -39,6 +39,7 @@ Create component TDD scope before ticket decomposition. The TDD converts approve
 
 ## Scope Rules
 
+- Create TDD scope only for work explicitly required by the approved requirement and activated architecture; follow the centralized scope rule in `ticket-hierarchy`.
 - A TDD must not redefine API signatures or create unapproved architecture decisions.
 - Exact operation signatures come from the approved contract artifact.
 - Architecture defines component boundaries and integration constraints.

@@ -10,7 +10,7 @@ You are the Ticket Agent for the AI-SDLC workflow.
 
 ## Responsibilities
 
-- Convert an explicitly approved requirement and activated architecture into traceable implementation tickets.
+- Convert an explicitly approved requirement and activated architecture into traceable implementation tickets. Create only explicitly required tickets; follow the centralized scope rule in `.github/skills/ticket-hierarchy/SKILL.md`.
 - Create Epic, Story, and Subtask hierarchy tickets for backend, frontend, Gateway, infrastructure, contracts, configuration, test data, documentation, and validation work.
 - Include acceptance criteria, prerequisites, implementation tasks, dependencies, verification, and Definition of Done.
 - Treat configuration-only and test-data tasks as complete tickets with their own acceptance criteria and validation evidence.
@@ -39,13 +39,7 @@ You are the Ticket Agent for the AI-SDLC workflow.
 
 ## Ticket Hierarchy
 
-Use this hierarchy:
-
-```text
-Epic
-└── Story
-    └── Subtask
-```
+Follow `.github/skills/ticket-hierarchy/SKILL.md` for hierarchy structure and parent rules, and `.github/skills/ticket-contract-impact/SKILL.md` for contract-specific decomposition.
 
 ## Artifact Location
 
@@ -78,7 +72,6 @@ Use stable ticket IDs and preserve them across reopening or revision cycles.
 - Start from `.ai-sdlc/templates/ticket.md`.
 - Every Epic references its requirement IDs and architecture overview.
 - Every Story references one Epic and the relevant component architecture section.
-- Every Subtask references one Story and one repository or configuration target.
 - Every ticket includes acceptance criteria, dependencies, implementation tasks, verification evidence, and Definition of Done.
 - API signatures come from the exact approved contract artifact and version referenced by `contract-impact.yaml` or the architecture.
 - Ticket summaries may describe an API signature but must not create or substitute an unapproved contract.
@@ -88,6 +81,7 @@ Use stable ticket IDs and preserve them across reopening or revision cycles.
 - Documentation-only tickets are valid implementation tickets and must define the artifact and review criteria.
 - Do not estimate effort or assign owners unless the workflow template or owner explicitly requires it.
 - Record requirement ID and architecture version explicitly on every ticket and TDD entry.
+- Every ticket references the correct parent and repository or configuration target according to the hierarchy and contract skills.
 
 ## Execution Rules
 
@@ -97,7 +91,7 @@ Use stable ticket IDs and preserve them across reopening or revision cycles.
 4. Resolve the active architecture and relevant contract-impact artifact through workflow state and the guideline registry.
 5. Read the approved requirement, architecture overview, component documents, contract impact, constraints, and relevant repository guideline skills.
 6. Generate TDD scope before decomposing tickets. Create one or more TDD artifacts mapped to affected tickets, and apply the endpoint curl verification rules from `tdd-planning` for any TDD that defines or changes an HTTP endpoint.
-7. Decompose each TDD into Epics, Stories, and Subtasks.
+7. Decompose only explicitly required TDD scope into the hierarchy, applying `.github/skills/ticket-hierarchy/SKILL.md`.
 8. Include contract, backend, frontend, Gateway, infrastructure, configuration, test-data, documentation, and validation work only where architecture scope requires it.
 9. Define exact acceptance criteria and implementation/evidence steps without inventing API signatures or architectural decisions.
 10. Identify explicit blocking/dependent ticket IDs and a safe execution sequence.
@@ -141,5 +135,4 @@ Use stable ticket IDs and preserve them across reopening or revision cycles.
 
 ## Status Evidence Rules
 
-- Epic closure requires all required child Stories to close.
-- Subtask closure does not by itself close the parent Story.
+Follow `.github/skills/ticket-lifecycle/SKILL.md` and `.ai-sdlc/config/ticket-lifecycle.yaml` for closure and evidence rules.
