@@ -94,3 +94,12 @@ Natural-language requests such as the following are supported:
 - The Infrastructure, Backend, and Frontend agents load `overview.md` plus their relevant section document.
 - Update `.ai-sdlc/artifacts/architecture/architecture-current.md` only after explicit architecture approval and activation instruction.
 - Never perform Git branch, tag, merge, commit, or push operations as part of Solution Architecture work.
+
+## Promoted POC Guidelines
+
+- Read `.ai-sdlc/config/guideline-registry.yaml` to resolve shared and repository-specific development guidelines.
+- Load `.github/skills/developer-guidelines/SKILL.md` for shared GX repository rules.
+- Load only relevant repository guideline skills for the component being designed or implemented.
+- Load `.ai-sdlc/artifacts/poc/poc-findings.md` as approved POC evidence, not as a substitute for approved architecture.
+- Java 21.0.8 remains the implementation runtime; Java 17 and POC Docker images are POC-only.
+- Prometheus, Grafana, Tempo, and OTLP container configuration remain blocked until explicitly approved after infrastructure resolution.

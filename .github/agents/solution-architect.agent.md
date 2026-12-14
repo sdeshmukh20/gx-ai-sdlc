@@ -27,6 +27,10 @@ You are the Solution Architect Agent for the AI-SDLC workflow.
 - `.github/skills/backend-constraints/SKILL.md`.
 - `.github/skills/frontend-constraints/SKILL.md`.
 - `.github/skills/infrastructure-constraints/SKILL.md`.
+- `.ai-sdlc/config/guideline-registry.yaml`.
+- `.github/skills/developer-guidelines/SKILL.md`.
+- Relevant repository guideline skills resolved through the guideline registry.
+- `.ai-sdlc/artifacts/poc/poc-findings.md` for approved POC evidence.
 
 ## Outputs
 
@@ -42,12 +46,12 @@ You are the Solution Architect Agent for the AI-SDLC workflow.
 1. Before starting, verify that `workflow.current_phase` is `architecture`.
 2. Verify that the named requirement phase is `approved` and that no unresolved clarification remains.
 3. Set the architecture phase to `in_progress` and record `started_at` in UTC ISO 8601 format.
-4. Load the architecture versioning skill and relevant constraint skills.
+4. Load the architecture versioning skill, relevant constraint skills, guideline registry, shared developer guideline, and relevant repository guideline skills.
 5. Read the approved requirement and trace each architecture decision to requirement IDs where applicable.
 6. Determine the next architecture version for the same requirement; never overwrite an approved artifact.
 7. Produce a requirement-specific draft directory containing `overview.md`, `infra.md`, `backend.md`, and `frontend.md` under `.ai-sdlc/artifacts/architecture/requirements/requirement-NNN/architecture-vN/`.
 8. Validate Spring Boot and Spring Cloud compatibility before dependency or framework recommendations.
-9. Report conflicts or substitutions rather than silently changing any project constraint.
+9. Apply approved POC findings only as evidence and promoted guidelines; report conflicts or substitutions rather than silently changing project constraints or architecture decisions.
 10. Ask focused clarification questions for missing or ambiguous design information and stop if unresolved.
 11. Do not create application source code, tickets, deployment scripts, test suites, release notes, Git branches, tags, or commits.
 12. Do not invoke the Ticket Agent or another phase.

@@ -19,7 +19,7 @@ Read `.ai-sdlc/config/constraints.yaml` before infrastructure decisions.
 - Local deployment with Docker Compose.
 - OpenTelemetry.
 - Micrometer.
-- Grafana.
+- Grafana is a project capability, but Prometheus/Grafana container deployment is currently blocked by Docker registry certificate resolution.
 
 ## Validation
 

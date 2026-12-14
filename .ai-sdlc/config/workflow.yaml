@@ -64,6 +64,8 @@ development_constraints:
     keycloak: "26.0.5"
 constraints:
   catalog: .ai-sdlc/config/constraints.yaml
+guidelines:
+  registry: .ai-sdlc/config/guideline-registry.yaml
 
 commit_message:
   format: "category: relevant normal message"
