@@ -2,11 +2,11 @@ schema_version: 1
 
 workflow:
   id: ai-sdlc-local
-  status: awaiting_approval
+  status: approved
   current_phase: architecture
   active_agent: null
   last_completed_phase: architecture
-  last_event_at: "2026-12-14T07:09:32Z"
+  last_event_at: "2026-12-14T10:51:19Z"
 
 phases:
   requirement:
@@ -24,7 +24,7 @@ phases:
     blocking_reason: null
 
   architecture:
-    status: awaiting_approval
+    status: approved
     requirement_id: requirement-001
     artifact_version: 2
     overview: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v2/overview.md
@@ -35,11 +35,12 @@ phases:
     current_architecture: .ai-sdlc/artifacts/architecture/architecture-current.md
     started_at: "2026-12-13T16:39:22Z"
     completed_at: "2026-12-13T16:39:22Z"
-    approved_at: null
-    approved_by: null
+    approved_at: "2026-12-14T10:51:19Z"
+    approved_by: owner
     reopened: false
     downstream_review_required: false
     blocking_reason: null
+    activated_at: "2026-12-14T10:51:19Z"
 
   tickets:
     status: not_started
@@ -140,3 +141,10 @@ approval_events:
     approved_by: owner
     approved_at: "2026-12-14T07:09:32Z"
     source: .ai-sdlc/config/constraints.yaml
+  - event: architecture-v2-approved-and-activated
+    requirement_id: requirement-001
+    phase: architecture
+    approved_by: owner
+    approved_at: "2026-12-14T10:51:19Z"
+    architecture_version: 2
+    source: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v2

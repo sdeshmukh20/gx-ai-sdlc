@@ -2,7 +2,7 @@
 
 - Requirement ID: requirement-001
 - Architecture Version: architecture-v2
-- Status: draft
+- Status: approved
 - Previous Version: architecture-v1
 
 ## Project Summary
@@ -50,6 +50,6 @@ OpenTelemetry integration must not be committed as implemented until included in
 
 ## Approval
 
-- Status: awaiting-approval
-- Approved by:
-- Approved at:
+- Status: approved
+- Approved by: owner
+- Approved at: "2026-12-14T10:51:19Z"
