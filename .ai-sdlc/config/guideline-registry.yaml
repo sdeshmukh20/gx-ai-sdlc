@@ -19,35 +19,6 @@ repositories:
 approved_evidence:
   - .ai-sdlc/artifacts/poc/poc-findings.md
 
-agent_loading:
-  requirement:
-    - shared constraints only
-  architecture:
-    - shared
-    - relevant constraint skill
-    - relevant repository guideline skill
-    - approved POC evidence
-  tickets:
-    - approved requirement
-    - approved architecture
-    - relevant repository guideline skill
-  development:
-    - shared
-    - only guideline skills for repositories being changed
-    - approved POC evidence when explicitly relevant
-  deployment:
-    - infrastructure-guidelines
-    - gateway-guidelines
-    - backend-guidelines as applicable
-  qa:
-    - shared
-    - relevant repository guideline skills
-    - approved architecture testing strategy
-  release_notes:
-    - approved requirement
-    - approved architecture
-    - development and QA artifacts
-
 authority_order:
   - workflow_state
   - approved_requirement
@@ -56,3 +27,37 @@ authority_order:
   - guideline_skills
   - approved_poc_evidence
   - poc_repository_code
+
+architecture_artifacts:
+  resolution: workflow-state architecture section
+  roles:
+    overview: overview
+    infrastructure: infra
+    backend: backend
+    frontend: frontend
+    contract_impact: contract_impact
+
+agent_artifact_loading:
+  architecture:
+    - overview
+    - infra
+    - backend
+    - frontend
+    - contract_impact
+  tickets:
+    - overview
+    - contract_impact
+    - relevant component sections
+  development:
+    - relevant component section
+    - contract_impact when contract operations or shared components change
+  deployment:
+    - overview
+    - infra
+  qa:
+    - overview
+    - relevant component sections
+    - contract_impact
+  release_notes:
+    - overview
+    - approved implementation and QA summaries

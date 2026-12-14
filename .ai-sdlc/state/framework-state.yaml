@@ -74,6 +74,7 @@ steps:
       - .ai-sdlc/templates/architecture/infra.md
       - .ai-sdlc/templates/architecture/backend.md
       - .ai-sdlc/templates/architecture/frontend.md
+      - .ai-sdlc/templates/architecture/contract-impact.yaml
       - .ai-sdlc/artifacts/architecture/architecture-current.md
       - .ai-sdlc/artifacts/architecture/requirements/README.md
     started_at: "2026-12-13T16:04:01Z"

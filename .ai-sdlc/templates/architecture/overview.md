@@ -18,17 +18,6 @@
 - Infrastructure: `infra.md`
 - Backend: `backend.md`
 - Frontend: `frontend.md`
-- Contract impact: `contract-impact.yaml`
-
-## Contract Impact
-
-- Canonical artifact: `contract-impact.yaml`
-- Contract change status:
-- New operations:
-- Changed operations:
-- Shared component impact:
-
-## Cross-Layer Integration
 
 ## Dependency Compatibility
 

@@ -1,0 +1,23 @@
+schema_version: 1
+requirement_id: requirement-NNN
+architecture_version: architecture-vN
+status: draft
+
+contract:
+  artifact: com.gx:gx-lib-api-name:exact-version
+  jar_resource: openapi/gx-api-name.yaml
+  change_type: none
+
+new_operations: []
+changed_operations: []
+affected_shared_components: []
+
+impact_summary:
+  requires_contract_ticket: false
+  affected_repositories: []
+  affected_downstream_endpoints: []
+  compatibility: not_applicable
+  regression_scope: no_contract_change
+
+rationale:
+  - Describe why the contract is unchanged or summarize the approved impact analysis.

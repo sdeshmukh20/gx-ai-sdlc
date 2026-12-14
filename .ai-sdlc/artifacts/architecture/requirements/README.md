@@ -1,22 +1,11 @@
 # Requirement-Specific Architectures
 
-Each approved requirement has a versioned architecture directory:
+Each requirement architecture is resolved through:
 
-```text
-requirement-NNN/
-└── architecture-vN/
-    ├── overview.md
-    ├── infra.md
-    ├── backend.md
-    ├── frontend.md
-    └── contract-impact.yaml
-```
+- `.ai-sdlc/state/workflow-state.yaml` for concrete artifact paths.
+- `.ai-sdlc/config/guideline-registry.yaml` for agent loading and artifact roles.
+- `.github/skills/architecture-versioning/SKILL.md` for layout and versioning rules.
 
-- `overview.md` summarizes the project, traceability, cross-layer integration, risks, and approval.
-- `infra.md` is loaded by Infrastructure and Deployment work.
-- `backend.md` is loaded by Backend and integration work.
-- `frontend.md` is loaded by Frontend work.
-- `contract-impact.yaml` is the canonical machine-readable source for new operations, changed operations, shared component impact, compatibility, and affected repositories/endpoints.
-- The aggregate active architecture is maintained separately at `../architecture-current.md`.
+The active aggregate architecture is maintained at `../architecture-current.md`.
 
-Approved architecture directories are immutable. Developer agents must load Overview plus their relevant section rather than rewriting architecture documents.
+Approved architecture directories are immutable. Agents must resolve only the relevant architecture artifacts instead of maintaining separate file lists.

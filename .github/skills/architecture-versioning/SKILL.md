@@ -40,8 +40,6 @@ disable-model-invocation: false
 - Increase the version for meaningful architecture corrections or reopening changes.
 - Preserve approved versions as immutable directories.
 - Update `architecture-current.md` only after explicit architecture approval and activation.
-- Record requirement ID, version, overview, infra, backend, frontend, contract-impact, status, approval actor, and approval timestamp in workflow state.
-- Git branch management is outside this skill unless the owner explicitly requests it.
 
 ## Reopening Procedure
 
@@ -51,3 +49,7 @@ disable-model-invocation: false
 4. Mark affected Ticket and downstream phases as `review_required`.
 5. Do not silently edit downstream artifacts.
 6. Request explicit reapproval of the new architecture version.
+
+## Contract Impact Template
+
+- Start `contract-impact.yaml` from `.ai-sdlc/templates/architecture/contract-impact.yaml`.
