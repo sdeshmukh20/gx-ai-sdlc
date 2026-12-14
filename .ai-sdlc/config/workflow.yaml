@@ -70,10 +70,10 @@ guidelines:
 commit_message:
   format: "category: relevant normal message"
   categories:
-    - framework-development
-    - workflow-state-change
-    - application-development
-    - other
+    - frw
+    - wfs
+    - app
+    - oth
   markdown_template:
     - "<mymd>"
     - "## Summary"

@@ -3,11 +3,18 @@
 require "open3"
 
 VALID_CATEGORIES = %w[
-  framework-development
-  workflow-state-change
-  application-development
-  other
+  frw
+  wfs
+  app
+  oth
 ].freeze
+
+CATEGORY_NAMES = {
+  "frw" => "framework-development",
+  "wfs" => "workflow-state-change",
+  "app" => "application-development",
+  "oth" => "other"
+}.freeze
 
 SOURCE = if ARGV[0] == "--commit" && ARGV[1]
   stdout, status = Open3.capture2("git", "show", "-s", "--format=%B", ARGV[1])
@@ -22,17 +29,20 @@ end
 lines = SOURCE.lines.map(&:rstrip)
 subject = lines.first.to_s
 
-category_match = subject.match(/\A(framework-development|workflow-state-change|application-development|other): (.+)\z/)
+category_match = subject.match(/\A(frw|wfs|app|oth): (.+)\z/)
 unless category_match
   abort <<~ERROR
     Invalid commit message.
     Required subject format:
       category: relevant normal message
 
-    Valid categories:
-      #{VALID_CATEGORIES.join(" | ")}
+    Valid 3-character categories:
+      frw (framework-development)
+      wfs (workflow-state-change)
+      app (application-development)
+      oth (other)
 
-    The commit body must use:
+    The commit body must contain exactly one paired block:
       <mymd>
       ## Summary
       ...
@@ -42,8 +52,10 @@ unless category_match
   ERROR
 end
 
-unless SOURCE.include?("<mymd>") && SOURCE.include?("</mymd>")
-  abort "Invalid commit message: missing <mymd> or </mymd> tags"
+open_count = SOURCE.scan("<mymd>").length
+close_count = SOURCE.scan("</mymd>").length
+unless open_count == 1 && close_count == 1
+  abort "Invalid commit message: the commit body must contain exactly one paired <mymd> block"
 end
 
 mymd_match = SOURCE.match(%r{<mymd>\s*(.*?)\s*</mymd>}m)

@@ -60,11 +60,11 @@ Natural-language requests such as the following are supported:
 
 - Every Git commit created for this workspace must use the format:
   `category: relevant normal message`
-- Valid categories are:
-  - `framework-development`
-  - `workflow-state-change`
-  - `application-development`
-  - `other`
+- Valid 3-character categories are:
+  - `frw` — framework development
+  - `wfs` — workflow state change
+  - `app` — application development
+  - `oth` — other
 - The commit body must contain exactly one paired Markdown block:
 
 ```text
