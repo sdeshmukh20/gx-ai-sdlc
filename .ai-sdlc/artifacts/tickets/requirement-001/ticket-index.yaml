@@ -1,0 +1,115 @@
+schema_version: 1
+requirement_id: requirement-001
+architecture_version: architecture-v2
+status: approved
+
+tickets:
+  - ticket_id: TICKET-001
+    title: GX Bank public dashboard message
+    requirement_id: requirement-001
+    architecture_version: architecture-v2
+    hierarchy_level: EPIC
+    labels: [DOCUMENTATION]
+    parent_ticket: null
+    epic_id: TICKET-001
+    status: BACKLOG
+    tdd_ids: [TDD-001, TDD-002, TDD-003, TDD-004]
+    dependencies: []
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/tickets/TICKET-001.md
+
+  - ticket_id: TICKET-002
+    title: Implement public dashboard message backend endpoint
+    requirement_id: requirement-001
+    architecture_version: architecture-v2
+    hierarchy_level: STORY
+    labels: [BE]
+    parent_ticket: TICKET-001
+    epic_id: TICKET-001
+    status: BACKLOG
+    tdd_ids: [TDD-001]
+    dependencies: []
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/tickets/TICKET-002.md
+
+  - ticket_id: TICKET-003
+    title: Render public dashboard message in GX Bank UI
+    requirement_id: requirement-001
+    architecture_version: architecture-v2
+    hierarchy_level: STORY
+    labels: [FE]
+    parent_ticket: TICKET-001
+    epic_id: TICKET-001
+    status: BACKLOG
+    tdd_ids: [TDD-003]
+    dependencies: []
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/tickets/TICKET-003.md
+
+  - ticket_id: TICKET-004
+    title: Configure public Gateway route and CORS
+    requirement_id: requirement-001
+    architecture_version: architecture-v2
+    hierarchy_level: STORY
+    labels: [GATEWAY]
+    parent_ticket: TICKET-001
+    epic_id: TICKET-001
+    status: BACKLOG
+    tdd_ids: [TDD-002]
+    dependencies:
+      - ticket_id: TICKET-002
+        relationship: BLOCKS
+        required_status: DEV_DONE
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/tickets/TICKET-004.md
+
+  - ticket_id: TICKET-005
+    title: Deploy public dashboard locally with Docker Compose
+    requirement_id: requirement-001
+    architecture_version: architecture-v2
+    hierarchy_level: STORY
+    labels: [INFRA]
+    parent_ticket: TICKET-001
+    epic_id: TICKET-001
+    status: BACKLOG
+    tdd_ids: [TDD-004]
+    dependencies:
+      - ticket_id: TICKET-002
+        relationship: BLOCKS
+        required_status: DEV_DONE
+      - ticket_id: TICKET-003
+        relationship: BLOCKS
+        required_status: DEV_DONE
+      - ticket_id: TICKET-004
+        relationship: BLOCKS
+        required_status: DEV_DONE
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/tickets/TICKET-005.md
+
+tdds:
+  - tdd_id: TDD-001
+    title: Public dashboard message backend implementation
+    status: approved
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/tdds/TDD-001.md
+    ticket_ids: [TICKET-002]
+    requirement_id: requirement-001
+    architecture_version: architecture-v2
+
+  - tdd_id: TDD-002
+    title: Public dashboard Gateway route
+    status: approved
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/tdds/TDD-002.md
+    ticket_ids: [TICKET-004]
+    requirement_id: requirement-001
+    architecture_version: architecture-v2
+
+  - tdd_id: TDD-003
+    title: Public dashboard frontend rendering
+    status: approved
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/tdds/TDD-003.md
+    ticket_ids: [TICKET-003]
+    requirement_id: requirement-001
+    architecture_version: architecture-v2
+
+  - tdd_id: TDD-004
+    title: Local Docker Compose dashboard topology
+    status: approved
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/tdds/TDD-004.md
+    ticket_ids: [TICKET-005]
+    requirement_id: requirement-001
+    architecture_version: architecture-v2

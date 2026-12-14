@@ -2,11 +2,11 @@ schema_version: 1
 
 workflow:
   id: ai-sdlc-local
-  status: reopened
+  status: approved
   current_phase: tickets
   active_agent: null
-  last_completed_phase: architecture
-  last_event_at: "2026-12-14T18:10:11Z"
+  last_completed_phase: tickets
+  last_event_at: "2026-12-14T18:47:47Z"
 
 phases:
   requirement:
@@ -43,19 +43,19 @@ phases:
     activated_at: "2026-12-14T10:51:19Z"
 
   tickets:
-    status: reopened
-    artifact: null
-    ticket_plan: null
-    ticket_index: null
-    tdd_index: null
-    artifact_version: 0
-    started_at: null
-    completed_at: null
-    approved_at: null
-    approved_by: null
-    reopened: true
-    downstream_review_required: true
-    blocking_reason: Ticket artifacts reopened for regeneration with the centralized approved-scope-only rules.
+    status: approved
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/ticket-plan.md
+    ticket_plan: .ai-sdlc/artifacts/tickets/requirement-001/ticket-plan.md
+    ticket_index: .ai-sdlc/artifacts/tickets/requirement-001/ticket-index.yaml
+    tdd_index: .ai-sdlc/artifacts/tickets/requirement-001/tdds/
+    artifact_version: 1
+    started_at: "2026-12-14T18:47:47Z"
+    completed_at: "2026-12-14T18:47:47Z"
+    approved_at: "2026-12-14T18:47:47Z"
+    approved_by: owner
+    reopened: false
+    downstream_review_required: false
+    blocking_reason: null
 
   development:
     status: review_required
@@ -67,7 +67,7 @@ phases:
     approved_by: null
     reopened: false
     downstream_review_required: true
-    blocking_reason: Ticket set reopened and must be reviewed after regeneration.
+    blocking_reason: Tickets approved; explicit owner instruction is required to start Development.
 
   deployment:
     status: review_required
@@ -151,3 +151,9 @@ approval_events:
     approved_at: "2026-12-14T10:51:19Z"
     architecture_version: 2
     source: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v2
+  - event: tickets-requirement-001-approved
+    requirement_id: requirement-001
+    phase: tickets
+    approved_by: owner
+    approved_at: "2026-12-14T18:47:47Z"
+    ticket_index: .ai-sdlc/artifacts/tickets/requirement-001/ticket-index.yaml
