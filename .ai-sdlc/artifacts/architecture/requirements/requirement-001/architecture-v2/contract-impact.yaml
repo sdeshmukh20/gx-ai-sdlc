@@ -1,0 +1,25 @@
+schema_version: 1
+requirement_id: requirement-001
+architecture_version: architecture-v2
+status: draft
+
+contract:
+  artifact: com.gx:gx-lib-api-account:1.0.0
+  jar_resource: openapi/gx-api-account.yaml
+  change_type: none
+
+new_operations: []
+changed_operations: []
+affected_shared_components: []
+
+impact_summary:
+  requires_contract_ticket: false
+  affected_repositories: []
+  affected_downstream_endpoints: []
+  compatibility: not_applicable
+  regression_scope: no_contract_change
+
+rationale:
+  - Requirement-001 does not add or change an API operation.
+  - The existing contract version remains authoritative.
+  - Future architecture versions must populate new_operations and changed_operations and identify shared component consumers.

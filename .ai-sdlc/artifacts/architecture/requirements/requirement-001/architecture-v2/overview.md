@@ -42,11 +42,19 @@ OpenTelemetry integration must not be committed as implemented until included in
 - Generated SDK: `src/api/generated/`
 - Exact contract versions are required.
 
+## Contract Impact
+
+- Canonical contract impact artifact: `contract-impact.yaml`
+- Contract change status: none
+- No new operations or changed operations are defined.
+- No reusable shared component or downstream endpoint reassessment is required.
+
 ## Component Map
 
 - Infrastructure: `infra.md`
 - Backend: `backend.md`
 - Frontend: `frontend.md`
+- Contract impact: `contract-impact.yaml`
 
 ## Approval
 

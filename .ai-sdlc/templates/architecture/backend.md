@@ -7,6 +7,12 @@
 
 ## Services
 
+## Contract Impact
+
+- Read canonical contract impact data from `contract-impact.yaml`.
+- Do not duplicate new or changed operation signatures in this document.
+- If the contract impact YAML identifies affected shared components or endpoints, record regression scope here.
+
 ## REST API Boundaries
 
 ## Spring Cloud Gateway

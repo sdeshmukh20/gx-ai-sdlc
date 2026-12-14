@@ -31,6 +31,7 @@ phases:
     infra: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v2/infra.md
     backend: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v2/backend.md
     frontend: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v2/frontend.md
+    contract_impact: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v2/contract-impact.yaml
     current_architecture: .ai-sdlc/artifacts/architecture/architecture-current.md
     started_at: "2026-12-13T16:39:22Z"
     completed_at: "2026-12-13T16:39:22Z"

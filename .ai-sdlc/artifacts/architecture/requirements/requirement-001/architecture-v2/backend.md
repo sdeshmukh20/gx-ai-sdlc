@@ -26,6 +26,7 @@
 - Model package: `com.gx.accountservice.model`
 - Controllers implement generated interfaces.
 - Generated sources are build output and are not committed.
+- Canonical contract impact: `contract-impact.yaml`; status is `none`, with no new or changed operations.
 
 ## REST API
 

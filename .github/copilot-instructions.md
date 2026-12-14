@@ -89,7 +89,7 @@ Natural-language requests such as the following are supported:
 - Architecture work may start only after the Requirement phase is explicitly approved.
 - Read `.ai-sdlc/config/constraints.yaml` and load only the relevant backend, frontend, and infrastructure constraint skills.
 - Use `.github/skills/architecture-versioning/SKILL.md` for requirement-specific architecture versions.
-- Store drafts under `.ai-sdlc/artifacts/architecture/requirements/requirement-NNN/architecture-vN/` with `overview.md`, `infra.md`, `backend.md`, and `frontend.md`.
+- Store drafts under `.ai-sdlc/artifacts/architecture/requirements/requirement-NNN/architecture-vN/` with `overview.md`, `infra.md`, `backend.md`, `frontend.md`, and `contract-impact.yaml`.
 - The Infrastructure, Backend, and Frontend agents load `overview.md` plus their relevant section document.
 - Update `.ai-sdlc/artifacts/architecture/architecture-current.md` only after explicit architecture approval and activation instruction.
 - Never perform Git branch, tag, merge, commit, or push operations as part of Solution Architecture work.
