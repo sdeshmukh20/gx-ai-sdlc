@@ -32,9 +32,8 @@ vite.config.ts
 
 ## Technology
 
+- Read runtime and package-manager values from `.ai-sdlc/config/constraints.yaml`.
 - TypeScript.
-- Node.js 20.11.1.
-- npm 10.2.4.
 - React.
 - Vite.
 - Playwright.

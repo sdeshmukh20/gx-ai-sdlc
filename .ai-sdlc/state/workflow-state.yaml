@@ -6,7 +6,7 @@ workflow:
   current_phase: architecture
   active_agent: null
   last_completed_phase: architecture
-  last_event_at: "2026-12-13T16:39:22Z"
+  last_event_at: "2026-12-14T07:09:32Z"
 
 phases:
   requirement:
@@ -133,3 +133,9 @@ approval_events:
     phase: requirement
     approved_by: owner
     approved_at: "2026-12-13T16:39:22Z"
+  - event: runtime-and-docker-base-approved
+    scope: project_constraints
+    requirement_id: null
+    approved_by: owner
+    approved_at: "2026-12-14T07:09:32Z"
+    source: .ai-sdlc/config/constraints.yaml

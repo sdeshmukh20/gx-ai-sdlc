@@ -24,10 +24,11 @@ These guidelines are promoted POC findings and approved AI-SDLC development stan
 - Backend and frontend communicate through REST/JSON and Spring Cloud Gateway.
 - Backend services do not access another backend service's database.
 - OpenAPI contracts are the shared API source of truth.
-- Java 21.0.8 remains the approved project runtime; Java 17 was a verified POC-only override and POC Docker base images must not replace approved runtimes.
-- Grafana and Prometheus container configuration is blocked until Docker registry certificate resolution and separate explicit architecture approval.
+- Read `.ai-sdlc/config/constraints.yaml` for approved Java and Docker runtime values.
+- POC findings may provide evidence but do not override the current constraint catalog.
 - Generated files are reproducible build outputs and must not be manually edited.
 - Cross-repository troubleshooting uses `request-id` and OpenTelemetry trace/span identifiers.
+- Follow the approved architecture for observability scope.
 
 ## Repository Guides
 

@@ -51,9 +51,8 @@ src/main/resources/application.yml
 
 ## Observability and Health
 
-- Spring Actuator health endpoint.
-- Trace forwarding through approved telemetry configuration.
-- Micrometer, Prometheus, Grafana, Tempo, and OTLP container configuration remain blocked until the associated infrastructure issue is resolved and explicitly approved.
+- Implement Spring Actuator health only.
+- Implement metrics or tracing only when included by the approved architecture and constraint catalog.
 
 ## Coding Style
 

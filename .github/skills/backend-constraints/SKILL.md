@@ -7,17 +7,13 @@ disable-model-invocation: false
 
 # Backend Constraints
 
-Read `.ai-sdlc/config/constraints.yaml` before backend decisions.
+- Read `.ai-sdlc/config/constraints.yaml` before backend decisions.
+- The approved Java runtime is defined only in the constraint catalog.
 
 ## Required Constraints
 
-- Java 21.0.8.
-- Spring Boot 3.5.x.
-- Spring Cloud 2025.0.1.
+- Read backend runtime and framework values from `.ai-sdlc/config/constraints.yaml`.
 - Spring Cloud Gateway.
-- Apache Maven 3.8.8.
-- MySQL 8.0.44.
-- Keycloak 26.0.5.
 - OIDC bearer-token authentication.
 - REST/JSON APIs.
 - REST API-only microservices.

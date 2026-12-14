@@ -48,20 +48,6 @@ execution_rules:
   approved_artifacts_are_immutable: true
   reopen_requires_authorization: true
 
-development_constraints:
-  backend:
-    java: "21.0.8"
-    spring_boot: "3.5.x"
-    spring_cloud: "2025.0.1"
-  frontend:
-    node_js: "20.11.1"
-    npm: "10.2.4"
-  infrastructure:
-    docker_engine: "29.1.1"
-    docker_cli: "29.1.1"
-    docker_compose: "2.39.2"
-    mysql: "8.0.44"
-    keycloak: "26.0.5"
 constraints:
   catalog: .ai-sdlc/config/constraints.yaml
 guidelines:

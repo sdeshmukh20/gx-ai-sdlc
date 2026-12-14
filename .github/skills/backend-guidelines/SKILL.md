@@ -80,10 +80,7 @@ Generated OpenAPI API interfaces and DTOs remain under `target/generated-sources
 
 ## Build Rules
 
-- Java 21.0.8 for approved development.
-- Spring Boot 3.5.x.
-- Spring Cloud 2025.0.1.
-- Maven 3.8.8.
+- Read runtime, framework, Maven, database, and identity values from `.ai-sdlc/config/constraints.yaml`.
 - Pin exact contract artifact versions.
 - Use OpenAPI Generator Maven plugin to generate API interfaces and DTOs.
 - Commit controllers and handwritten source only; not generated API sources.

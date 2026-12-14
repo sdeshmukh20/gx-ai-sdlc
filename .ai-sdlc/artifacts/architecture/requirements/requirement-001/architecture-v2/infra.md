@@ -16,10 +16,8 @@ Local Docker Compose deployment for `gx-bank-ui`, `gx-gateway`, and `gx-api-acco
 
 ## Runtime Constraint
 
-- Approved runtime: Java 21.0.8.
-- POC runtime override: Java 17.0.17 Zulu only for POC Docker validation.
-- POC base `pocimg-base-java:17-jre-curl` is not approved for implementation.
-- Java 21 container verification remains required before production or downstream implementation.
+- Read `.ai-sdlc/config/constraints.yaml` for the approved Java runtime and Java Docker base image.
+- The approved values supersede POC-only historical versions and require no separate container-image verification.
 
 ## Backend Host Exposure
 
@@ -31,20 +29,9 @@ Local Docker Compose deployment for `gx-bank-ui`, `gx-gateway`, and `gx-api-acco
 
 Use one application network for frontend, Gateway, and backend containers.
 
-## Observability Halt
+## Observability Scope
 
-Micrometer and Grafana POC work is halted because Docker registry certificate verification prevents approved observability image startup.
-
-Excluded until resolution:
-
-- Micrometer architecture implementation
-- Prometheus container
-- Grafana container
-- Tempo container
-- OTLP collector container
-- Grafana dashboards and datasources
-
-Backend and Gateway health endpoints remain required and testable independently of observability.
+Observability implementation is excluded by architecture-v2. POC verification evidence and the registry-certificate limitation are recorded in `.ai-sdlc/artifacts/poc/poc-findings.md`; no POC-only implementation is included in this architecture.
 
 ## Health and Startup
 
@@ -61,4 +48,4 @@ Backend and Gateway health endpoints remain required and testable independently 
 
 ## Open Questions
 
-- Java 21 container image/tag must be verified once registry certificate resolution permits.
+- None.

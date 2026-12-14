@@ -36,19 +36,16 @@ grafana/
 - Use a dedicated application network.
 - Use named volumes for persistent state.
 
-## Runtime Ports
+## Runtime and Ports
 
-- Frontend: 5173.
-- Gateway: 8080.
-- Backend: 8081 internal or approved host debugging.
-- Grafana: 3000, blocked until registry certificate resolution.
-- OTLP HTTP: 4318.
+- Read runtime, Docker image, database, and tool values from `.ai-sdlc/config/constraints.yaml`.
+- Read requirement-specific host ports and service topology from the approved architecture.
+- Do not duplicate runtime or port values in this guideline.
 
 ## Java Runtime
 
-- Java 21.0.8 is the approved implementation runtime.
-- Java 17 was verified as a POC-only runtime override.
-- `pocimg-base-java:17-jre-curl` must not enter approved architecture or implementation without explicit approval.
+- Read `.ai-sdlc/config/constraints.yaml` for the approved Java runtime and Docker base image.
+- POC runtime and Docker details are evidence only; the constraint catalog is authoritative.
 
 ## Configuration
 
@@ -56,12 +53,11 @@ grafana/
 - Never commit `.env`, secrets, private keys, or credentials.
 - Use environment variables for ports and service URLs.
 
-## Observability Decision
+## Observability
 
-- Docker registry certificate resolution blocks Prometheus and Grafana container startup.
-- Prometheus, Grafana, Tempo, and OTLP collector containers remain excluded until the infrastructure issue is resolved and explicitly approved.
-- Micrometer POC endpoints are not approved architecture requirements.
-- OpenTelemetry integration must not be committed as implemented until approved containers are verified.
+- Read observability scope from the approved architecture.
+- Use `.ai-sdlc/artifacts/poc/poc-findings.md` only for POC evidence.
+- Do not enable blocked or unapproved container components without explicit approval.
 
 ## Persistence
 

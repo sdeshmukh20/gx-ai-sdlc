@@ -52,9 +52,8 @@ Natural-language requests such as the following are supported:
 
 ## Project Constraints
 
-- Backend: Java 21.0.8, Spring Boot 3.5.x, Spring Cloud 2025.0.1, Spring Cloud Gateway, Maven 3.8.8, MySQL 8.0.44, Keycloak 26.0.5, OIDC bearer authentication.
-- Frontend: TypeScript, Node.js 20.11.1, npm 10.2.4, React, Vite, Playwright, OIDC Authorization Code Flow with PKCE.
-- Infrastructure: Docker Engine 29.1.1, Docker CLI 29.1.1, Docker Compose 2.39.2, MySQL, Keycloak, OpenTelemetry, Micrometer, and Grafana.
+- Project constraints are authoritative in `.ai-sdlc/config/constraints.yaml`.
+- Do not copy runtime, framework, database, or Docker versions into agent instructions or guideline documents.
 
 ## Commit Message Requirements
 
@@ -101,5 +100,4 @@ Natural-language requests such as the following are supported:
 - Load `.github/skills/developer-guidelines/SKILL.md` for shared GX repository rules.
 - Load only relevant repository guideline skills for the component being designed or implemented.
 - Load `.ai-sdlc/artifacts/poc/poc-findings.md` as approved POC evidence, not as a substitute for approved architecture.
-- Java 21.0.8 remains the implementation runtime; Java 17 and POC Docker images are POC-only.
-- Prometheus, Grafana, Tempo, and OTLP container configuration remain blocked until explicitly approved after infrastructure resolution.
+- Runtime and Docker image values are loaded only from `.ai-sdlc/config/constraints.yaml`.

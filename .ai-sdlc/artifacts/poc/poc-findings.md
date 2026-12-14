@@ -13,13 +13,13 @@
 - Public gateway route `GET /api/public/dashboard-message` returned HTTP 200.
 - Browser integration displayed `Hello, this is GX Bank` through the Gateway.
 
-## Approved Runtime Handling
+## Approved Runtime and Base Image
 
-- Java 21.0.8 remains the approved implementation runtime.
-- Java 17.0.17 Zulu was verified only as a POC runtime override.
-- `pocimg-base-java:17-jre-curl` is POC-only and must not become an implementation or Docker runtime substitute without explicit approval.
+- The owner approved the POC-tested Java runtime and Docker base image for production use.
+- `.ai-sdlc/config/constraints.yaml` is the only source for current runtime and base-image values.
+- POC findings provide verification evidence and must not be edited as the implementation constraint source.
 
-## Approved Architecture Decisions
+## Verified POC Design Findings
 
 - Spring Cloud Gateway owns CORS for browser traffic.
 - Backend controllers must not configure duplicate CORS headers.

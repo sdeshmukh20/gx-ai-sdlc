@@ -11,13 +11,11 @@
 
 - Backend repository: `gx-api-account`
 - Contract repository: `gx-lib-api-account`
-- Approved Java: 21.0.8
 - Spring Boot: 3.5.7
 - Spring Cloud: 2025.0.1
 - Maven: 3.8.8
+- Java runtime and Docker base image: read `.ai-sdlc/config/constraints.yaml`.
 - Backend port: 8081 internal; host exposure only for approved debugging
-
-Java 17 POC usage is temporary and excluded from final implementation.
 
 ## API Contract
 
@@ -60,7 +58,3 @@ Unknown route: HTTP 404.
 - JUnit 5 and Spring Test.
 - Public route, health, CORS, 404, and 503 contract tests.
 - `mvn test` before commit.
-
-## Observability Status
-
-Micrometer implementation is excluded until Docker registry certificate resolution and explicit architecture approval.

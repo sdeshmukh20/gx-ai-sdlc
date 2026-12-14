@@ -7,19 +7,13 @@ disable-model-invocation: false
 
 # Infrastructure Constraints
 
-Read `.ai-sdlc/config/constraints.yaml` before infrastructure decisions.
+Read `.ai-sdlc/config/constraints.yaml` before infrastructure decisions. The Java runtime and Java Docker base image are defined only in that catalog.
 
 ## Required Constraints
 
-- Docker Engine 29.1.1.
-- Docker CLI 29.1.1.
-- Docker Compose 2.39.2.
-- MySQL 8.0.44.
-- Keycloak 26.0.5.
+- Read Docker, database, identity, runtime, and image values from `.ai-sdlc/config/constraints.yaml`.
 - Local deployment with Docker Compose.
-- OpenTelemetry.
-- Micrometer.
-- Grafana is a project capability, but Prometheus/Grafana container deployment is currently blocked by Docker registry certificate resolution.
+- OpenTelemetry, Micrometer, and Grafana capabilities remain subject to approved architecture scope.
 
 ## Validation
 
