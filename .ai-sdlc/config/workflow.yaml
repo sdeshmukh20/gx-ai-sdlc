@@ -50,6 +50,8 @@ execution_rules:
 
 constraints:
   catalog: .ai-sdlc/config/constraints.yaml
+development:
+  catalog: .ai-sdlc/config/development.yaml
 guidelines:
   registry: .ai-sdlc/config/guideline-registry.yaml
 

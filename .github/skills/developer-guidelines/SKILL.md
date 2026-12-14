@@ -48,3 +48,11 @@ Each repository-specific guide owns its logging rules, correlation fields, log l
 - Frontend: `npm install && npm run build`
 - Frontend development: `npm run dev -- --port 5173`
 - Infrastructure: `docker compose up --build -d`
+
+## Development Workflow Authority
+
+Development ticket selection, specialist label ownership, Epic and Story branching, pull requests, local deployment timing, and approval gates are defined centrally in:
+
+- `.ai-sdlc/config/development.yaml`
+
+This guide owns repository names, shared REST principles, component guideline selection, build commands, and cross-repository troubleshooting. It must not duplicate the central development workflow rules.

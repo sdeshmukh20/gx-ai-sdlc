@@ -1,0 +1,151 @@
+schema_version: 1
+status: approved
+approved_by: owner
+approved_at: "2026-12-14T19:33:45Z"
+
+canonical_rule:
+  purpose: Central development-agent rules for ticket assignment, specialist ownership, Git branching, pull requests, local deployment, and approval gates.
+  duplicate_policy: Do not copy these rules into agents or skills. Agents and skills must reference this file; component-specific build and logging rules remain in the existing developer guideline skills.
+
+execution:
+  environment: local
+  active_agent_limit: 1
+  active_specialist_types: [BE, FE, INFRA, QA]
+  active_ticket_limit: 1
+  ticket_selection:
+    eligible_status: BACKLOG
+    blocking_dependency_status: satisfied
+    ticket_must_have_single_primary_component_label: true
+  lock_rule: Only one agent and one ticket may use the local environment at a time. BE, FE, INFRA, and QA agents must not run concurrently.
+  no_ticket_action: Stop and report that no eligible ticket is available.
+  dependency_authority: .ai-sdlc/artifacts/tickets/requirement-NNN/ticket-index.yaml
+  dependency_check: Resolve blocking dependencies from the requirement ticket-index.yaml before changing ticket status or starting work.
+  frontend_rule: An FE ticket may start only after every blocking backend ticket is deployed and usable in the local environment.
+  scheduling_rule: FE tickets may be assigned only after their blocking BE tickets are deployed locally and verified.
+
+agents:
+  BE:
+    repository_pattern: gx-api-*
+    guideline: .github/skills/backend-guidelines/SKILL.md
+  FE:
+    repository_pattern: gx-bank-ui
+    guideline: .github/skills/frontend-guidelines/SKILL.md
+  INFRA:
+    repository_pattern: gx-infra
+    guideline: .github/skills/infrastructure-guidelines/SKILL.md
+  GATEWAY:
+    repository_pattern: gx-gateway
+    guideline: .github/skills/gateway-guidelines/SKILL.md
+    owner: BE
+
+shared_guidelines:
+  registry: .ai-sdlc/config/guideline-registry.yaml
+  developer: .github/skills/developer-guidelines/SKILL.md
+  ticket_lifecycle: .ai-sdlc/config/ticket-lifecycle.yaml
+  lifecycle_skill: .github/skills/ticket-lifecycle/SKILL.md
+  dependencies_skill: .github/skills/ticket-dependencies/SKILL.md
+
+label_assignment:
+  rule: Assign a Story to exactly one specialist from its one primary component label.
+  allowed_primary_labels: [BE, FE, INFRA, GATEWAY]
+  GATEWAY_owner: BE
+  multiple_labels: Escalate if a Story cannot be assigned to exactly one specialist; do not split scope implicitly.
+
+branches:
+  epic:
+    source: main
+    pattern: "feature/TICKET-NNN-<epic-short-name>"
+    epic_short_name:
+      maximum_characters: 8
+      characters: lowercase-kebab-case
+  story:
+    source: epic-feature-branch
+    pattern: "story/TICKET-NNN-<story-short-name>"
+    story_short_name:
+      minimum_characters: 6
+      maximum_characters: 8
+      characters: lowercase-kebab-case
+  cleanliness:
+    stop_if_uncommitted_changes: true
+    stop_if_not_updated_from_source: true
+    update_method: fetch-and-verify-before-branch-creation
+  conflict:
+    stop_and_ask: true
+
+ticket_state:
+  start_sequence:
+    1: Create the Epic branch from main before Epic implementation work.
+    2: Create the Story branch from the Epic branch.
+    3: Move the Story to IN_PROGRESS only when the Story branch is ready and implementation begins.
+    4: Do not leave an IN_PROGRESS gap before the first code edit.
+  build_failure:
+    keep_status: IN_PROGRESS
+    action: Stop and report the failure; do not advance the ticket.
+  dev_done:
+    timing: after_local_deployment_verification_passes
+    canonical_status_source: .ai-sdlc/config/ticket-lifecycle.yaml
+    conflict_note: Ticket lifecycle currently permits the sequence IN_PROGRESS to DEV_DONE before DEPLOYED; local deployment timing is approved separately.
+
+pull_requests:
+  story:
+    source: Story branch
+    target: Epic feature branch
+    create: true
+    merge_owner: PR reviewer
+    developer_may_merge: false
+  epic:
+    source: Epic feature branch
+    target: main
+    timing: after_all_required_story_pull_requests_are_reviewed_and_merged
+    create: true
+    merge_owner: PR reviewer
+    developer_may_merge: false
+  conflict:
+    action: stop-and-ask
+
+local_deployment:
+  timing: after_the_story_pull_request_is_raised
+  owner: BE developer for BE tickets
+  scope: only_for_the_active_story-and-its_declared_dependencies
+  environment: Docker local
+  method:
+    build: Build the active backend repository image.
+    start: Start only the active backend container and required declared dependencies.
+    verify: Check the approved health endpoint and the ticket curl verification endpoint.
+    cleanup: Stop the component container only after evidence is recorded.
+  evidence_required:
+    - docker image build result
+    - container start result
+    - health check result
+    - endpoint verification result
+    - container cleanup result
+
+failure_handling:
+  missing_repository: stop-and-ask
+  missing_dependencies: stop-and-apply-ticket-dependency-rules
+  multiple_primary_component_labels: stop-and-escalate
+  merge_conflict: stop-and-ask
+  build_or_test_failure: stop-and-report
+  no_eligible_ticket: stop-and-report
+
+commit:
+  format: "category: relevant normal message"
+  categories: [frw, wfs, app, oth]
+  body_template: .ai-sdlc/config/workflow.yaml
+
+approval_gates:
+  commit: ask_before_commit
+  push: ask_before_push
+  pull_request: ask_before_pull_request
+  merge: PR reviewer; developer agent must not merge
+
+unresolved_decisions:
+  - id: TICKET-003-local-backend-dependency
+    finding: TICKET-003 currently has no dependency entry in ticket-index.yaml for TICKET-002.
+    recommendation: Add TICKET-002 as a BLOCKS dependency requiring local backend deployment evidence before TICKET-003 starts.
+    approved_ticket_artifact_change: false
+
+ticket_coordinator:
+  agent: Development Coordinator
+  responsibility: Choose one eligible ticket from ticket-index.yaml and assign it to exactly one specialist agent.
+  must_not_implement: true

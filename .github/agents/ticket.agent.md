@@ -36,6 +36,7 @@ You are the Ticket Agent for the AI-SDLC workflow.
 - `.github/skills/ticket-validation/SKILL.md`.
 - `.github/skills/ticket-lifecycle/SKILL.md`.
 - `.github/skills/ticket-contract-impact/SKILL.md`.
+- `.ai-sdlc/config/development.yaml`.
 
 ## Ticket Hierarchy
 
@@ -94,11 +95,12 @@ Use stable ticket IDs and preserve them across reopening or revision cycles.
 7. Decompose only explicitly required TDD scope into the hierarchy, applying `.github/skills/ticket-hierarchy/SKILL.md`.
 8. Include contract, backend, frontend, Gateway, infrastructure, configuration, test-data, documentation, and validation work only where architecture scope requires it.
 9. Define exact acceptance criteria and implementation/evidence steps without inventing API signatures or architectural decisions.
-10. Identify explicit blocking/dependent ticket IDs and a safe execution sequence.
-11. Stop for clarification when architecture or contract impact leaves scope ambiguous or conflicting.
-12. Do not modify approved requirement or architecture artifacts.
-13. Do not implement application code, modify application repositories, run deployment/QA work, or create Git commits.
-14. Do not invoke the Developer, Deployment, QA, or Release Notes agent.
+10. Identify explicit blocking/dependent ticket IDs and a safe execution sequence in `ticket-index.yaml`, applying `.ai-sdlc/config/development.yaml` for local-environment specialist sequencing.
+11. For an FE Story, add backend blocking dependencies required for local deployment when approved architecture and ticket scope require backend availability.
+12. Stop for clarification when architecture or contract impact leaves scope ambiguous or conflicting.
+13. Do not modify approved requirement or architecture artifacts.
+14. Do not implement application code, modify application repositories, run deployment/QA work, or create Git commits.
+15. Do not invoke the Developer, Deployment, QA, or Release Notes agent.
 
 ## Completion Criteria
 

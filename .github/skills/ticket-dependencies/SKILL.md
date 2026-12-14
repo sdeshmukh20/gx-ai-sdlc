@@ -24,6 +24,8 @@ Every blocking relationship must include:
 - Infrastructure tickets may depend on buildable backend, Gateway, and frontend outputs.
 - Test-data tickets depend on an available environment and required authentication/configuration.
 - QA execution depends on deployment and implementation evidence.
+- For local-environment sequencing and specialist-agent restrictions, read `.ai-sdlc/config/development.yaml`; do not maintain a duplicate copy of those rules here.
+- The requirement-specific `ticket-index.yaml` is the dependency authority for ticket planning and agent assignment.
 
 ## Validation
 

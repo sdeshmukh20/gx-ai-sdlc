@@ -126,3 +126,18 @@ Log one request completion event rather than duplicate start/end logs when possi
 Include `request-id`, `trace-id`, `span-id`, service name, method, path, status, duration, stable error code, contract artifact version, and exception class. Include downstream dependency and operation name for failures.
 
 Never log bearer tokens, passwords, secrets, cookies, authorization headers, full request/response bodies, or personal data. Add `request-id` to user-facing recovery messages when support lookup is required.
+
+## Local Docker Deployment
+
+For a BE ticket, use Docker local deployment rules from `.ai-sdlc/config/development.yaml`.
+
+The BE developer must:
+- Add or update a reproducible backend Dockerfile when the repository does not already provide one.
+- Build the backend image locally.
+- Start the backend container and only required declared dependencies.
+- Verify the approved health endpoint and the ticket `Endpoint Curl Verification` section.
+- Record build, health, endpoint, and cleanup evidence.
+- Stop the component container after evidence is recorded unless the active local workflow requires it for another blocked ticket.
+- Leave Compose topology and shared service orchestration to the INFRA ticket and `gx-infra` repository.
+
+Do not use direct host-run or ad hoc port mappings as a substitute for Docker evidence.
