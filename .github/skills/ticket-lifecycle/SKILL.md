@@ -87,3 +87,11 @@ Subtasks represent implementation or preparation units. They close when their sc
 - For `BE_API_SPEC`/`gx-lib-api-*`, deployment means the Story PR is merged and the exact Maven coordinate/version is build-ready or locally/remote available.
 - For BE, FE, and INFRA Tickets, deployment means the approved component/runtime prerequisite is usable locally and evidence is recorded.
 - No new lifecycle status is required for PR review or manual deployment confirmation.
+
+## Docker Image Deployment Gate
+
+- BE and Gateway Stories must include a repository-root Dockerfile.
+- Run Maven package before building the Docker image.
+- Use the exact Java base image from `.ai-sdlc/config/constraints.yaml`.
+- Docker image build is required before local component deployment confirmation.
+- `DEV_DONE` does not imply that Docker image build or deployment passed.

@@ -234,7 +234,7 @@ deployment_confirmation:
   status_transition: DEV_DONE_to_DEPLOYED
   ticket_must_have_deployment_evidence: true
   contract_library:
-    scope: gx-lib-api-* 
+    scope: gx-lib-api-*
     confirmation: artifact_coordinate_version_and_local_or_remote_availability_verified
   backend:
     scope: gx-api-* or GATEWAY
@@ -250,3 +250,24 @@ deployment_confirmation:
     - deployment_result
     - health_or_artifact_availability_result
     - cleanup_result_where_applicable
+
+docker_image_build:
+  applicable_primary_labels: [BE, GATEWAY]
+  applicable_repository_patterns: [gx-api-*, gx-gateway]
+  prerequisite: mvn_clean_package_success
+  dockerfile_required: true
+  dockerfile_location: repository_root
+  base_image_source: .ai-sdlc/config/constraints.yaml infrastructure.java_base_image
+  build_context: repository_root
+  build_method: docker build
+  artifact_copy: COPY target/*.jar /app/application.jar
+  tag_rule: gx-<repository-name>:<ticket-id>-<short-sha>
+  local_run_owner: BE developer for BE and GATEWAY scope
+  required_evidence:
+    - dockerfile_present
+    - maven_package_artifact
+    - docker_image_build_result
+    - container_start_result
+    - health_check_result
+    - endpoint_verification_result
+    - container_cleanup_result

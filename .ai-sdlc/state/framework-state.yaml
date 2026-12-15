@@ -115,6 +115,7 @@ steps:
       - .github/agents/infra-pr-reviewer.agent.md
       - .ai-sdlc/templates/development-summary.md
       - .ai-sdlc/config/development.yaml
+      - Docker image build rules for gx-api-* and gx-gateway
     started_at: "2026-12-15T13:19:09Z"
     completed_at: null
     approved_at: null

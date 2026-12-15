@@ -7,7 +7,7 @@
 - Repository: gx-lib-api-account
 - Story branch: story/TICKET-002-public-dashboard
 - Epic branch: feature/TICKET-001-dash
-- Status: DEV_DONE
+- Status: DEPLOYED
 - Recorded at: 2026-12-15T16:00:00Z
 
 ## Branch and Source Verification
@@ -71,4 +71,19 @@
 
 - No TICKET-003 implementation was added.
 - No backend, Gateway, frontend, infrastructure, database, or runtime update work was added.
-- No commit, push, remote Maven publication, pull request, or merge was performed.
+- Commit d52adfe was pushed.
+- PR #1 was merged into feature/TICKET-001-dash at merge commit 1f07583.
+- No remote Maven publication was performed.
+- No application runtime deployment was required for this API-spec Ticket.
+
+## PR and Deployment Confirmation
+
+- PR number: 1
+- PR state: MERGED
+- Story branch: story/TICKET-002-public-dashboard
+- Epic branch: feature/TICKET-001-dash
+- Merge commit: 1f07583cfb99c074f766bba684565cea8b6efc91
+- Maven artifact availability: com.gx:gx-lib-api-account:1.0.0 available locally
+- JAR resource: openapi/gx-api-account.yaml
+- Owner confirmation: confirmed by owner at 2026-12-15T19:53:22Z
+- Final status: DEPLOYED

@@ -24,8 +24,11 @@ You are the BE Developer specialist.
 5. Apply the central branch, ticket-status, build, pull-request, deployment, and approval gates.
 6. Implement only Ticket/TDD scope using approved constraints and component guidelines.
 7. Run build, unit, integration, contract, and endpoint verification required by the Ticket.
-8. Stop on build failure or scope conflict; do not advance the Ticket.
-9. Return `DEV_DONE` evidence only after local verification passes.
+8. For `gx-api-*` and `gx-gateway` Stories, ensure a Dockerfile exists at repository root after Maven package success.
+9. Build the Docker image from the repository context using the approved Java base image and packaged executable JAR.
+10. Verify container health and approved endpoint behavior before returning deployment evidence.
+11. Stop on build failure or scope conflict; do not advance the Ticket.
+12. Return `DEV_DONE` evidence only after local verification passes.
 
 ## Restrictions
 

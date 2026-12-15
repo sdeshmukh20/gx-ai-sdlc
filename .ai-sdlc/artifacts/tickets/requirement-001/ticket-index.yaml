@@ -32,7 +32,7 @@ tickets:
     repository: gx-lib-api-account
     parent_ticket: TICKET-001
     epic_id: TICKET-001
-    status: DEV_DONE
+    status: DEPLOYED
     assigned_specialist: BE_API_SPEC
     assigned_agent: be-api-spec-developer
     assignment_status: assigned
@@ -52,11 +52,17 @@ tickets:
     repository: gx-api-account
     parent_ticket: TICKET-001
     epic_id: TICKET-001
-    status: BACKLOG
-    tdd_ids:
-      - TDD-003
-    requirement_id: requirement-001
-    architecture_version: architecture-v1
+    status: DEV_DONE
+    evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-003-evidence.md
+    assigned_specialist: BE
+    assigned_agent: be-developer
+    assignment_status: assigned
+    assignment_branch: story/TICKET-003-public-dashboard
+    pr_number: 1
+    pr_merge_commit: 72a9605c2386964be88c25cd8cacd72b6eb51f0
+    docker_support_pr_number: 2
+    docker_support_pr_merge_commit: 69c3bb5dbd488a60987c513afdca91dd1eaef655
+    docker_evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-003-Docker-evidence.md
 
   - ticket_id: TICKET-004
     title: Configure Public Dashboard Gateway Route
@@ -170,7 +176,7 @@ dependencies:
 
   - blocking_ticket_id: TICKET-002
     relationship: BLOCKS
-    required_state: approved
+    required_state: DEPLOYED
     affected_ticket_id: TICKET-003
 
   - blocking_ticket_id: TICKET-007
@@ -185,7 +191,7 @@ dependencies:
 
   - blocking_ticket_id: TICKET-002
     relationship: BLOCKS
-    required_state: approved
+    required_state: DEPLOYED
     affected_ticket_id: TICKET-005
 
   - blocking_ticket_id: TICKET-004
@@ -195,7 +201,7 @@ dependencies:
 
   - blocking_ticket_id: TICKET-002
     relationship: BLOCKS
-    required_state: approved
+    required_state: DEPLOYED
     affected_ticket_id: TICKET-006
 
   - blocking_ticket_id: TICKET-003

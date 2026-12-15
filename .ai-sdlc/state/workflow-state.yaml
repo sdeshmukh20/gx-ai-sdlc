@@ -4,9 +4,9 @@ workflow:
   id: ai-sdlc-local
   status: development-in-progress
   current_phase: development
-  active_agent: be-api-spec-developer
+  active_agent: be-developer
   last_completed_phase: tickets
-  last_event_at: "2026-12-15T00:00:00Z"
+  last_event_at: "2026-12-16T01:36:00Z"
 
 phases:
   requirement:
@@ -67,10 +67,18 @@ phases:
     reopened: false
     downstream_review_required: false
     blocking_reason: null
-    assigned_ticket_id: TICKET-002
-    specialist_agent: BE_API_SPEC
+    assigned_ticket_id: TICKET-003
+    specialist_agent: BE
     ticket_status: DEV_DONE
-    evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-002-evidence.md
+    evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-003-evidence.md
+    deployment_evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-003-deployment-evidence.md
+    pr_number: 1
+    pr_merge_commit: 72a9605c2386964be88c25cd8cacd72b6eb51f0
+    docker_support_pr_number: 2
+    docker_support_pr_merge_commit: 69c3bb5dbd488a60987c513afdca91dd1eaef655
+    docker_evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-003-Docker-evidence.md
+    owner_deployment_confirmation_at: null
+    owner_deployment_confirmation_by: null
 
   deployment:
     status: not_started

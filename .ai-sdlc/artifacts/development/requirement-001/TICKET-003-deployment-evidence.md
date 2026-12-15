@@ -1,0 +1,27 @@
+# TICKET-003 Local Deployment Evidence
+
+- Timestamp: 2026-12-15T20:19:06Z
+- Ticket: TICKET-003
+- Repository: gx-api-account
+- Epic branch: feature/TICKET-001-dash
+- Story branch: story/TICKET-003-public-dashboard
+- Merge commit: 72a9605c2386964be88c25cd8cacd72b6eb51f0
+- Artifact: target/gx-api-account-1.0.0.jar
+- Runtime: Java 17.0.17 Zulu
+- Spring Boot: 3.5.7
+- Local origin: http://127.0.0.1:8080
+- Health endpoint: GET /actuator/health
+- Health status: 200
+- Health body: {"status":"UP"}
+- Public endpoint: GET /api/public/dashboard-message
+- Public status: 200
+- Public body: {"dashboardMessage":"Hello, this is GX Bank"}
+- Request-ID header: X-Request-ID: dashboard-deploy-003
+- Deployment method: executable JAR
+- Container/Dockerfile: Dockerfile added under story/TICKET-003-dockerfile
+- Docker image build: gx-api-account:ticket-003 built successfully
+- Docker support PR: 2 merged at 69c3bb5dbd488a60987c513afdca91dd1eaef655
+- Docker runtime verification: container health and public endpoint passed on host port 8081
+- Container cleanup: temporary verification container removed
+- Server state: running on port 8080
+- Ticket status after evidence: DEV_DONE pending owner deployment confirmation
