@@ -6,10 +6,11 @@
 - Parent ticket: TICKET-001
 - Epic: TICKET-001
 - Repository/target: gx-bank-ui
-- Status: BACKLOG
+- Status: DEPLOYED
 - Requirement ID: requirement-001
 - Architecture version: architecture-v1
 - TDD mapping: TDD-005
+- Evidence: `.ai-sdlc/artifacts/development/requirement-001/TICKET-005-evidence.md`
 
 ## Scope
 

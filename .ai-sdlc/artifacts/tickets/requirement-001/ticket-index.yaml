@@ -94,11 +94,14 @@ tickets:
     repository: gx-bank-ui
     parent_ticket: TICKET-001
     epic_id: TICKET-001
-    status: BACKLOG
-    tdd_ids:
-      - TDD-005
-    requirement_id: requirement-001
-    architecture_version: architecture-v1
+    status: DEPLOYED
+    assigned_specialist: FE
+    assigned_agent: fe-developer
+    assignment_status: completed
+    assignment_branch: story/TICKET-005-public-dash
+    pr_number: 1
+    pr_merge_commit: a846d4d751d481238b3977eaf1e18d57daee0d4b
+    evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-005-evidence.md
 
   - ticket_id: TICKET-006
     title: Deploy GX Dashboard Stack Locally

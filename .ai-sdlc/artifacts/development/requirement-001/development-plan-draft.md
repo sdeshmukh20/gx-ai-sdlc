@@ -3,11 +3,11 @@
 - Requirement ID: requirement-001
 - Architecture Version: architecture-v1
 - Status: deployed
-- Assigned Ticket: TICKET-004
-- Next Required Action: advance to TICKET-005 after owner review
-- Specialist Agent: BE
-- Owner Scope: GATEWAY
-- Repository/Target: gx-gateway
+- Assigned Ticket: TICKET-005
+- Next Required Action: start TICKET-006 local stack deployment
+- Specialist Agent: FE
+- Owner Scope: PUBLIC_DASHBOARD_FRONTEND
+- Repository/Target: gx-bank-ui
 
 ## Initial Implementation Sequence
 
@@ -89,7 +89,11 @@ All execution, branching, deployment, approval, and artifact-scope rules remain 
 
 ## Coordinator Assignment
 
-TICKET-003 is DEPLOYED and TICKET-002 and TICKET-007 are DEPLOYED, so TICKET-004 is dependency-eligible.
-Architecture-v1 is active, gx-gateway is registered as an eligible application repository, and TICKET-004 is BACKLOG with one GATEWAY primary component label.
-The Development Coordinator assigned TICKET-004 to the BE specialist with GATEWAY owner scope.
-The local environment has exactly one active specialist, BE, and exactly one active Ticket, TICKET-004, with no lock conflict.
+TICKET-002 is DEPLOYED and the exact `com.gx:gx-lib-api-account:1.0.0` contract is locally available.
+TICKET-004 is DEPLOYED and the Gateway route/health evidence is satisfied.
+Architecture-v1 is active, `gx-bank-ui` is registered as an eligible application repository, and TICKET-005 is BACKLOG with one FE primary component label.
+The dependency cycle is acyclic and both blocking dependencies are satisfied.
+The Development Coordinator assigned TICKET-005 to the FE specialist.
+The local environment has exactly one active specialist, FE, and exactly one active Ticket, TICKET-005, with no lock conflict.
+Story branch `story/TICKET-005-public-dash` and implementation preflight remain pending until Git source verification and branch creation are completed.
+Commit, push, and pull-request gates remain subject to separate owner approval.
