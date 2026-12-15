@@ -22,6 +22,7 @@ Read `.ai-sdlc/config/ticket-lifecycle.yaml` for hierarchy-specific statuses and
 - `CLOSED` requires inclusion in an approved Release Notes phase or owner-authorized closure event.
 - Reopening a closed or approved ticket returns it to the permitted reopening state and records downstream review requirements.
 - Never infer status from a prior conversation or an implementation statement.
+- Planning statuses and approval sequencing are governed by `.ai-sdlc/config/workflow.yaml`; lifecycle skill rules cover allowed delivery statuses and transitions after approval.
 - Status applicability is defined by `hierarchy_level` in `.ai-sdlc/config/ticket-lifecycle.yaml`.
 - Do not apply Story, Subtask, or Epic status transitions that are not permitted for that level.
 

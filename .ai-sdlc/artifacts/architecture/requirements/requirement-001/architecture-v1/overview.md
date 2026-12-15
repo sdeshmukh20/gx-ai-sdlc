@@ -2,7 +2,7 @@
 
 - Requirement ID: requirement-001
 - Architecture Version: architecture-v1
-- Status: draft
+- Status: approved
 
 ## Project Summary
 
@@ -22,12 +22,12 @@ The contract, endpoint, and compatibility data are canonical in `api-contract-im
 
 ## Requirements Traceability
 
-| Requirement ID | Architecture Decision | Document |
-| -------------- | --------------------- | -------- |
-| FR-001 | Anonymous public route and exact static message on the home page | backend.md, frontend.md |
-| FR-002 | REST/JSON delivery through OpenAPI contract and Spring Cloud Gateway | backend.md, frontend.md |
-| FR-003 | In-memory/static service response with no runtime update mechanism | backend.md |
-| NFR-001 | Public Gateway and backend route rules that do not require OIDC authentication | backend.md, infra.md |
+| Requirement ID | Architecture Decision                                                          | Document                |
+| -------------- | ------------------------------------------------------------------------------ | ----------------------- |
+| FR-001         | Anonymous public route and exact static message on the home page               | backend.md, frontend.md |
+| FR-002         | REST/JSON delivery through OpenAPI contract and Spring Cloud Gateway           | backend.md, frontend.md |
+| FR-003         | In-memory/static service response with no runtime update mechanism             | backend.md              |
+| NFR-001        | Public Gateway and backend route rules that do not require OIDC authentication | backend.md, infra.md    |
 
 ## Component Map
 
@@ -64,6 +64,6 @@ These values are taken only from the constraint catalog. Contract and implementa
 
 ## Approval
 
-- Status: pending
-- Approved by:
-- Approved at:
+- Status: approved
+- Approved by: owner
+- Approved at: "2026-12-15T11:59:36Z"

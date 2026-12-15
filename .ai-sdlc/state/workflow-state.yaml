@@ -2,11 +2,11 @@ schema_version: 1
 
 workflow:
   id: ai-sdlc-local
-  status: architecture-awaiting-approval
+  status: architecture-approved
   current_phase: architecture
   active_agent: null
-  last_completed_phase: requirement
-  last_event_at: "2026-12-15T08:50:06Z"
+  last_completed_phase: architecture
+  last_event_at: "2026-12-15T11:59:36Z"
 
 phases:
   requirement:
@@ -24,7 +24,7 @@ phases:
     blocking_reason: null
 
   architecture:
-    status: awaiting_approval
+    status: approved
     requirement_id: requirement-001
     artifact_version: 1
     overview: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v1/overview.md
@@ -35,11 +35,11 @@ phases:
     current_architecture: null
     started_at: "2026-12-15T08:50:06Z"
     completed_at: "2026-12-15T08:50:06Z"
-    approved_at: null
-    approved_by: null
+    approved_at: "2026-12-15T11:59:36Z"
+    approved_by: owner
     reopened: false
     downstream_review_required: false
-    blocking_reason: null
+    blocking_reason: Architecture approved but not yet explicitly activated.
     activated_at: null
 
   tickets:
@@ -151,3 +151,8 @@ approval_events:
     approved_by: owner
     approved_at: "2026-12-15T06:39:46Z"
     reason: Previous architecture and ticket artifacts were rolled back for regeneration from the approved requirement.
+  - event: architecture-v1-approved
+    requirement_id: requirement-001
+    phase: architecture
+    approved_by: owner
+    approved_at: "2026-12-15T11:59:36Z"

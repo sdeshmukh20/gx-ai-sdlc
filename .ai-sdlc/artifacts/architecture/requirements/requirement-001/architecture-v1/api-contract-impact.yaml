@@ -1,7 +1,7 @@
 schema_version: 1
 requirement_id: requirement-001
 architecture_version: architecture-v1
-status: draft
+status: approved
 
 contract:
   artifact: com.gx:gx-lib-api-account:1.0.0

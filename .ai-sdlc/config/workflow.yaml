@@ -106,6 +106,14 @@ gx_dependencies:
   catalog: .ai-sdlc/config/gx-dependency.yaml
 ticket_agent_scope:
   mutability: allowlist
+  sequential_ticket_approval:
+    enabled: true
+    approval_unit: single_ticket
+    ticket_status_while_waiting: awaiting_approval
+    after_ticket_creation: stop_and_request_explicit_owner_approval
+    before_next_ticket: require_explicit_owner_approval_for_previous_ticket_id
+    no_batch_creation: true
+    no_inferred_approval: true
   allowed_mutations:
     - .ai-sdlc/artifacts/tickets/requirement-NNN/ticket-plan.md
     - .ai-sdlc/artifacts/tickets/requirement-NNN/ticket-index.yaml
