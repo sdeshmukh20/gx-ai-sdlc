@@ -28,7 +28,9 @@ You are the Development Coordinator and Development phase entry agent.
 7. Apply GATEWAY scope to the BE specialist.
 8. Record the selected Ticket and specialist in the development summary.
 9. Handoff implementation to exactly one specialist and stop.
-10. Resume only when the specialist reports completion or a blocking failure; never select a second Ticket concurrently.
+10. After specialist reports DEV_DONE and PR merge evidence is raised, assign the corresponding PR Reviewer for Story PR review and merge into the Epic feature branch.
+11. Deployment confirmation remains owner-controlled; do not infer DEPLOYED automatically.
+12. Resume only when the specialist reports completion or a blocking failure; never select a second Ticket concurrently.
 
 ## Scope
 

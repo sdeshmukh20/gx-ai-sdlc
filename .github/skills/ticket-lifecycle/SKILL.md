@@ -14,6 +14,9 @@ Read `.ai-sdlc/config/ticket-lifecycle.yaml` for hierarchy-specific statuses and
 ## Transition Rules
 
 - Status changes must follow the lifecycle catalog.
+- PR review and Story PR merge occur while the Ticket remains in `DEV_DONE`.
+- A corresponding PR Reviewer may merge the Story PR into the Epic feature branch; specialists may not merge.
+- Owner deployment confirmation is required before `DEV_DONE → DEPLOYED`; local build success or PR merge alone is insufficient.
 - A Story cannot move directly from `DEV_DONE` to `QA`.
 - A Story must reach `DEPLOYED` before QA begins.
 - The QA agent can move a deployed Story to `QA` and then from `QA` to `QA_DONE` after evidence is complete.
@@ -71,3 +74,16 @@ Subtasks represent implementation or preparation units. They close when their sc
 - An Epic closes only after all required child Stories and direct Epic Subtasks are closed.
 - A Subtask can close independently of sibling Subtasks but does not close its parent Story by itself.
 - A Story reaches `CLOSED` only after its lifecycle and required child work are complete.
+
+## PR Review and Deployment Gates
+
+- `DEV_DONE` means implementation, build, tests, and Ticket-scoped verification pass.
+- `DEV_DONE` does not imply PR merge or deployment.
+- A specialist commits and pushes only after owner approval, raises the Story PR only after owner approval, and does not merge it.
+- The corresponding PR Reviewer approves and merges the Story PR into the Epic feature branch.
+- PR rejection or required changes returns the Story to `IN_PROGRESS`.
+- Deployment begins only after the Story PR is merged and `DEPLOYED` evidence is available.
+- The owner manually confirms deployment or artifact availability before `DEV_DONE → DEPLOYED`.
+- For `BE_API_SPEC`/`gx-lib-api-*`, deployment means the Story PR is merged and the exact Maven coordinate/version is build-ready or locally/remote available.
+- For BE, FE, and INFRA Tickets, deployment means the approved component/runtime prerequisite is usable locally and evidence is recorded.
+- No new lifecycle status is required for PR review or manual deployment confirmation.

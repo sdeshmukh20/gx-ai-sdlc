@@ -85,9 +85,10 @@ ticket_state:
     keep_status: IN_PROGRESS
     action: Stop and report the failure; do not advance the ticket.
   dev_done:
-    timing: after_local_deployment_verification_passes
+    timing: after_implementation_build_test_and_ticket_verification_pass
     canonical_status_source: .ai-sdlc/config/ticket-lifecycle.yaml
-    conflict_note: Ticket lifecycle currently permits the sequence IN_PROGRESS to DEV_DONE before DEPLOYED; local deployment timing is approved separately.
+    next_gate: story_pull_request_review_and_merge_into_epic_feature_branch
+    conflict_note: DEV_DONE never automatically implies DEPLOYED; deployment confirmation is a separate owner-approved action.
 
 pull_requests:
   story:
@@ -107,7 +108,7 @@ pull_requests:
     action: stop-and-ask
 
 local_deployment:
-  timing: after_the_story_pull_request_is_raised
+  timing: after_the_story_pull_request_is_approved_and_merged_and_before_owner_deployment_confirmation
   owner: BE developer for BE tickets
   scope: only_for_the_active_story-and-its_declared_dependencies
   environment: Docker local
@@ -166,6 +167,12 @@ agent_scope:
       - .ai-sdlc/artifacts/tickets/requirement-NNN/tickets/TICKET-NNN.md status_and_evidence_fields
       - .ai-sdlc/artifacts/tickets/requirement-NNN/ticket-index.yaml status_fields
       - .ai-sdlc/state/workflow-state.yaml phases.development
+  reviewer:
+    allowed_mutations:
+      - application_repository_pull_request_metadata
+      - application_repository_epic_feature_branch_merge
+      - .ai-sdlc/artifacts/development/requirement-NNN/**
+      - .ai-sdlc/artifacts/tickets/requirement-NNN/ticket-index.yaml pr_review_evidence_fields
   read_only:
     - .ai-sdlc/artifacts/requirements/**
     - .ai-sdlc/artifacts/architecture/**
@@ -189,3 +196,57 @@ phase_handoff:
     - record_development_summary
     - handoff_to_specialist
     - stop_on_phase_completion_or_failure
+
+branch_handoff:
+  epic_branch:
+    create_from: main
+    push_required: true
+  story_branch:
+    create_from: epic_feature_branch
+    push_required: true
+    raise_pr_to_epic_feature_branch: true
+  specialist_may_merge: false
+  review_agent_may_merge_story_pr: true
+  epic_feature_pr_to_main_owner: PR reviewer
+
+pr_review:
+  ticket_status_during_review: DEV_DONE
+  reviewers:
+    BE_API_SPEC: BE API Spec PR Reviewer
+    BE: BE PR Reviewer
+    GATEWAY: BE PR Reviewer
+    FE: FE PR Reviewer
+    INFRA: INFRA PR Reviewer
+  target: Epic feature branch
+  approved_action: merge_story_pr_into_epic_feature_branch
+  rejected_action: return_ticket_to_IN_PROGRESS
+  merge_owner: corresponding specialist review agent
+  epic_branch_never_merged_to_main_by_specialist: true
+  merge_evidence_required:
+    - pr_number
+    - merge_sha
+    - target_branch
+    - reviewer_identity
+
+deployment_confirmation:
+  authority: owner
+  timing: after_story_pr_is_merged
+  status_transition: DEV_DONE_to_DEPLOYED
+  ticket_must_have_deployment_evidence: true
+  contract_library:
+    scope: gx-lib-api-* 
+    confirmation: artifact_coordinate_version_and_local_or_remote_availability_verified
+  backend:
+    scope: gx-api-* or GATEWAY
+    confirmation: component_deployed_and_health_endpoint_and_approved_curl_verified
+  frontend:
+    scope: gx-bank-ui
+    confirmation: blocking_backend_deployment_verified_and_browser_build_or_local_run_confirmed
+  infrastructure:
+    scope: gx-infra
+    confirmation: Docker_network_dependencies_and_cleanup_evidence_verified
+  evidence_required:
+    - owner_confirmation_timestamp
+    - deployment_result
+    - health_or_artifact_availability_result
+    - cleanup_result_where_applicable

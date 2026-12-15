@@ -1,7 +1,7 @@
 ---
 name: FE Developer
 description: "Implements approved gx-bank-ui Story scope. Use for React, Vite, TypeScript, Playwright, and frontend contract SDK tickets."
-tools: [read, edit, search]
+tools: [read, edit, search, execute]
 user-invocable: true
 disable-model-invocation: false
 ---
@@ -18,11 +18,14 @@ You are the FE Developer specialist.
 ## Execution
 
 1. Verify repository eligibility, branch, and working-tree state.
-2. Apply central dependency gates; do not start until all blocking backend tickets are deployed and usable locally.
-3. Apply branch, ticket-status, build, pull-request, and approval gates.
-4. Implement only Ticket/TDD scope using approved constraints and frontend guidelines.
-5. Run SDK, build, component, and Playwright verification required by the Ticket.
-6. Stop on build failure or scope conflict; do not advance the Ticket.
+2. Create and push the Epic feature branch from `main` when it does not exist.
+3. Create and push the Story branch from the Epic feature branch.
+4. Move the Story to `IN_PROGRESS` only after the branch is ready and implementation begins.
+5. Apply central dependency gates; do not start until all blocking backend tickets are deployed and usable locally.
+6. Apply branch, ticket-status, build, pull-request, and approval gates.
+7. Implement only Ticket/TDD scope using approved constraints and frontend guidelines.
+8. Run SDK, build, component, and Playwright verification required by the Ticket.
+9. Stop on build failure or scope conflict; do not advance the Ticket.
 
 ## Restrictions
 

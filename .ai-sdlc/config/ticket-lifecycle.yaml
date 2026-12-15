@@ -95,6 +95,17 @@ hierarchy_status_transitions:
       - IN_PROGRESS
     CLOSED: []
 
+pr_review_and_deployment_gates:
+  pr_status: DEV_DONE
+  pr_target: Epic feature branch
+  specialist_may_merge: false
+  reviewer_may_merge_story_pr: true
+  pr_rejection_status: IN_PROGRESS
+  deployment_status_transition: DEV_DONE_to_DEPLOYED
+  deployment_confirmation_authority: owner
+  deployment_confirmation_required: true
+  new_status_required: false
+
 be_api_spec_label_repository_scope:
   repository_pattern: gx-lib-api-*
   applicable_labels:
