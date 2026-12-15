@@ -140,10 +140,10 @@ No additional ticket or TDD is created in this planning pass.
 
 ## Reopened Scope: TICKET-007
 
-- TICKET-007 is an INFRA Subtask under TICKET-001.
+- TICKET-007 is an INFRA Story under TICKET-001.
 - It verifies Docker Engine/Compose and creates the application network.
 - It starts only dependencies declared by TICKET-003.
-- TICKET-003 remains blocked until TICKET-007 is CLOSED.
+- TICKET-003 remains blocked until TICKET-007 is DEPLOYED.
 - TICKET-006 remains the full-stack local deployment Story.
 - No additional ticket or TDD is created beyond TICKET-007/TDD-007 in this pass.
 
@@ -151,10 +151,18 @@ No additional ticket or TDD is created in this planning pass.
 
 - ID: TICKET-007
 - Status after approval: BACKLOG
-- Prerequisite state: OPEN pending closure evidence
-- Required closure state: CLOSED
+- Prerequisite state: OPEN pending deployment evidence
+- Required state: DEPLOYED
 - Approved by: owner
 - Approved at: 2026-12-15T14:05:41Z
 - TDD: TDD-007
 
-TICKET-003 remains blocked until TICKET-007 is executed and CLOSED with Docker, network, dependency, and cleanup evidence.
+TICKET-003 remains blocked until TICKET-007 is executed and DEPLOYED with Docker, network, dependency, and cleanup evidence.
+
+## Complete Ticket Set Reapproval
+- Status: approved
+- Approved by: owner
+- Approved at: 2026-12-15T14:22:07Z
+- Tickets: TICKET-001 through TICKET-007
+- TDD mappings: TDD-001 through TDD-007
+- TICKET-007 remains BACKLOG pending DEPLOYED evidence

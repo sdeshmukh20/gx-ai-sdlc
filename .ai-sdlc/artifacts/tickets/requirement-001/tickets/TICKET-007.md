@@ -1,6 +1,6 @@
 # TICKET-007: Prepare Local Docker Prerequisites
 
-- Hierarchy level: SUBTASK
+- Hierarchy level: STORY
 - Labels: INFRA, VALIDATION
 - Primary label: INFRA
 - Parent ticket: TICKET-001
@@ -15,7 +15,7 @@
 
 Prepare the local Docker prerequisite environment needed before `gx-api-account` backend development, verification, or component deployment begins.
 
-The Subtask must:
+The Story must:
 
 - Verify Docker Engine and Docker Compose are running and available.
 - Create the dedicated GX application network if it does not exist.
@@ -42,7 +42,7 @@ The Subtask must:
 
 - Blocking dependencies: TICKET-002 only where contract availability is required before TICKET-003 starts.
 - TICKET-007 enables TICKET-003.
-- Required TICKET-007 state before TICKET-003: CLOSED.
+- Required TICKET-007 state before TICKET-003: DEPLOYED.
 - Dependency cycle: none.
 
 ## Implementation Tasks
@@ -61,7 +61,7 @@ The Subtask must:
 - Required dependencies for TICKET-003 are started and healthy or reachable.
 - No unapproved backend, Gateway, frontend, database, or observability service is started silently.
 - No application implementation or full-stack topology is introduced.
-- TICKET-007 can be CLOSED with evidence, enabling TICKET-003.
+- TICKET-007 can reach DEPLOYED with evidence, enabling TICKET-003.
 
 ## Verification Evidence
 
@@ -76,8 +76,8 @@ The Subtask must:
 - Docker prerequisites are running and reusable by TICKET-003.
 - Declared dependencies are healthy or reachable.
 - No full-stack Compose topology or application container is introduced.
-- TICKET-007 is closed only after evidence is recorded.
-- TICKET-003 remains blocked until TICKET-007 is CLOSED.
+- TICKET-007 is deployed only after evidence is recorded.
+- TICKET-003 remains blocked until TICKET-007 is DEPLOYED.
 
 ## Traceability
 

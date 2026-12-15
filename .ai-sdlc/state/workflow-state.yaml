@@ -2,11 +2,11 @@ schema_version: 1
 
 workflow:
   id: ai-sdlc-local
-  status: tickets-reopened
-  current_phase: tickets
-  active_agent: ticket-agent
-  last_completed_phase: architecture
-  last_event_at: "2026-12-15T14:05:41Z"
+  status: development-in-progress
+  current_phase: development
+  active_agent: infra-developer
+  last_completed_phase: tickets
+  last_event_at: "2026-12-15T00:00:00Z"
 
 phases:
   requirement:
@@ -43,30 +43,32 @@ phases:
     activated_at: "2026-12-15T12:30:11Z"
 
   tickets:
-    status: reopened
+    status: approved
     artifact: .ai-sdlc/artifacts/tickets/requirement-001/ticket-plan.md
     ticket_plan: .ai-sdlc/artifacts/tickets/requirement-001/ticket-plan.md
     ticket_index: .ai-sdlc/artifacts/tickets/requirement-001/ticket-index.yaml
     tdd_index: null
     awaiting_ticket_id: null
-    approved_ticket_id: TICKET-007
-    approved_at: "2026-12-15T14:05:41Z"
+    approved_ticket_id: null
+    approved_at: "2026-12-15T14:22:07Z"
     approved_by: owner
-    reopened: true
-    downstream_review_required: true
-    blocking_reason: TICKET-007 approved but not CLOSED; TICKET-003 remains blocked.
+    reopened: false
+    downstream_review_required: false
+    blocking_reason: null
 
   development:
-    status: not_started
-    artifact: null
-    artifact_version: 0
-    started_at: null
+    status: in_progress
+    artifact: .ai-sdlc/artifacts/development/requirement-001/development-plan-draft.md
+    artifact_version: 1
+    started_at: "2026-12-15T00:00:00Z"
     completed_at: null
     approved_at: null
     approved_by: null
     reopened: false
     downstream_review_required: false
-    blocking_reason: Architecture and tickets must be regenerated.
+    blocking_reason: null
+    assigned_ticket_id: TICKET-007
+    specialist_agent: infra-developer
 
   deployment:
     status: not_started
@@ -172,7 +174,7 @@ approval_events:
     phase: tickets
     approved_by: owner
     approved_at: "2026-12-15T13:58:10Z"
-    reason: Add INFRA prerequisite subtask TICKET-007 before TICKET-003 backend development and deployment.
+    reason: Add INFRA prerequisite Story TICKET-007 before TICKET-003 backend development and deployment.
   - event: ticket-007-approved
     requirement_id: requirement-001
     phase: tickets
@@ -180,4 +182,17 @@ approval_events:
     approved_at: "2026-12-15T14:05:41Z"
     ticket_id: TICKET-007
     lifecycle_status_after_approval: BACKLOG
-    prerequisite_state: OPEN_PENDING_CLOSURE_EVIDENCE
+    prerequisite_state: OPEN_PENDING_DEPLOYED_EVIDENCE
+  - event: requirement-001-reopened-ticket-set-approved
+    requirement_id: requirement-001
+    phase: tickets
+    approved_by: owner
+    approved_at: "2026-12-15T14:22:07Z"
+    ticket_ids:
+      - TICKET-001
+      - TICKET-002
+      - TICKET-003
+      - TICKET-004
+      - TICKET-005
+      - TICKET-006
+      - TICKET-007

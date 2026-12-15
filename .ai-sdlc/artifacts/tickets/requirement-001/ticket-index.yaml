@@ -1,7 +1,7 @@
 schema_version: 1
 requirement_id: requirement-001
 architecture_version: architecture-v1
-status: reopened awaiting_set_approval
+status: approved
 sequential_ticket_approval:
   enabled: true
   approval_unit: complete_ticket_set
@@ -107,7 +107,7 @@ tickets:
 
   - ticket_id: TICKET-007
     title: Prepare Local Docker Prerequisites
-    hierarchy_level: SUBTASK
+    hierarchy_level: STORY
     labels:
       - INFRA
       - VALIDATION
@@ -116,6 +116,10 @@ tickets:
     parent_ticket: TICKET-001
     epic_id: TICKET-001
     status: BACKLOG
+    assigned_specialist: INFRA
+    assigned_agent: infra-developer
+    assignment_status: assigned
+    assigned_at: "2026-12-15T00:00:00Z"
     tdd_ids:
       - TDD-007
     requirement_id: requirement-001
@@ -170,7 +174,7 @@ dependencies:
 
   - blocking_ticket_id: TICKET-007
     relationship: BLOCKS
-    required_state: CLOSED
+    required_state: DEPLOYED
     affected_ticket_id: TICKET-003
 
   - blocking_ticket_id: TICKET-003
@@ -210,7 +214,7 @@ dependencies:
 
   - blocking_ticket_id: TICKET-007
     relationship: BLOCKS
-    required_state: awaiting_approval
+    required_state: DEPLOYED
     affected_ticket_id: TICKET-006
 
 cycle_check:

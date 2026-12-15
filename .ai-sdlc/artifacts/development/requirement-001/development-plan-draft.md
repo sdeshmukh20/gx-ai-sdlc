@@ -2,40 +2,56 @@
 
 - Requirement ID: requirement-001
 - Architecture Version: architecture-v1
-- Status: draft
+- Status: assignment-ready
+- Assigned Ticket: TICKET-007
+- Specialist Agent: INFRA
+- Repository/Target: gx-infra
 - Ticket Set: `.ai-sdlc/artifacts/tickets/requirement-001/`
 - Git commits: none
 
 ## Initial Implementation Sequence
 
-1. Complete `TICKET-002` in `gx-lib-api-account`.
+1. Complete `TICKET-007` prerequisite infrastructure in `gx-infra`.
+   - Verify Docker Engine `29.1.1` and Docker Compose `2.39.2` availability.
+   - Create or verify the dedicated GX application network.
+   - Start only dependencies declared by `TICKET-003` and architecture-v1.
+   - Verify dependency health or reachability.
+   - Leave the backend application container stopped or absent.
+   - Record Docker, network, dependency, and cleanup evidence.
+   - Reach `DEPLOYED` before `TICKET-003` begins.
+
+2. Complete `TICKET-002` in `gx-lib-api-account`.
    - Publish `com.gx:gx-lib-api-account:1.0.0`.
    - Define `getDashboardMessage` for `GET /api/public/dashboard-message`.
    - Define `DashboardMessage.dashboardMessage` and exact text `Hello, this is GX Bank`.
    - Validate OpenAPI syntax and Java/TypeScript SDK generation.
 
-2. Complete `TICKET-003` in `gx-api-account` after `TICKET-002` is approved and contract artifact is available.
+3. Complete `TICKET-003` in `gx-api-account` after `TICKET-002` is approved and contract artifact is available and `TICKET-007` reaches `DEPLOYED`.
    - Consume the exact `1.0.0` contract artifact.
    - Implement the generated public dashboard operation.
    - Return HTTP `200 application/json` with the exact static message.
    - Preserve `X-Request-ID` and add public-route tests.
 
-3. Complete `TICKET-004` in `gx-gateway` after `TICKET-003` reaches `DEV_DONE`.
+4. Complete `TICKET-004` in `gx-gateway` after `TICKET-003` reaches `DEV_DONE`.
    - Route `GET /api/public/dashboard-message` to `gx-api-account`.
    - Preserve public anonymous access.
    - Enable approved local CORS and request-ID forwarding.
 
-4. Complete `TICKET-005` in `gx-bank-ui` after the contract gate and Gateway deployment gate are satisfied.
+5. Complete `TICKET-005` in `gx-bank-ui` after the contract gate and Gateway deployment gate are satisfied.
    - Generate the TypeScript-Axios SDK from `1.0.0`.
    - Call the public operation through `VITE_GATEWAY_BASE_URL`.
    - Render exact text on `/` with loading and unavailable states.
    - Add component and Playwright browser tests.
 
-5. Complete `TICKET-006` in `gx-infra` after component Stories reach their declared states.
+6. Complete `TICKET-006` in `gx-infra` after component Stories reach their declared states.
    - Orchestrate frontend, Gateway, and backend in Docker Compose.
    - Publish only frontend and Gateway host ports.
    - Keep backend internal and define health-based startup dependencies.
    - Verify the public dashboard flow and cleanup evidence.
+
+## Coordinator Assignment
+
+TICKET-007 is the single eligible BACKLOG Story for Development Coordinator handoff. Its blocking dependencies are satisfied: no unresolved dependency is declared for TICKET-007. TICKET-003 remains blocked by TICKET-007 because TICKET-007 must reach DEPLOYED before TICKET-003 may start.
 
 ## Repository Boundaries
 
@@ -43,7 +59,7 @@
 - `gx-api-account`: public REST behavior and tests are assigned to `TICKET-003`.
 - `gx-gateway`: public route, CORS, correlation, and health behavior are assigned to `TICKET-004`.
 - `gx-bank-ui`: React/Vite home-page integration and browser tests are assigned to `TICKET-005`.
-- `gx-infra`: local Docker Compose topology and health startup are assigned to `TICKET-006`.
+- `gx-infra`: Docker/Compose, application-network, and declared dependency prerequisites are assigned to `TICKET-007`; the local full-stack Compose topology is assigned to `TICKET-006`.
 
 ## Validation Draft
 
@@ -53,6 +69,7 @@
 - Frontend: `npm install && npm run build` plus component and Playwright tests.
 - Infrastructure: `docker compose up --build -d`, health verification, public curl verification, and cleanup.
 - Public verification: anonymous `GET /api/public/dashboard-message` returns exact approved message.
+- Infrastructure prerequisite: verify Docker Engine/Compose versions, application-network reuse, declared dependency health, backend-container absence, and cleanup evidence for `TICKET-007`.
 
 ## Explicit Exclusions
 
