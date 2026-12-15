@@ -44,8 +44,10 @@ agent_artifact_loading:
     - api_contract_impact
     - relevant component sections
   development:
-    - relevant component section
-    - api_contract_impact when contract operations or shared components change
+    - relevant ticket and TDD
+    - relevant component architecture section
+    - development.yaml
+    - development-summary.md template
   deployment:
     - overview
     - infra

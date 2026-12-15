@@ -147,3 +147,42 @@ ticket_coordinator:
 repository_scope: .ai-sdlc/config/workflow.yaml#repository_scope
 
 gx_dependencies: .ai-sdlc/config/gx-dependency.yaml
+
+agent_scope:
+  mutability: allowlist
+  coordinator:
+    allowed_mutations:
+      - .ai-sdlc/state/workflow-state.yaml phases.development
+      - .ai-sdlc/artifacts/development/requirement-NNN/development-plan-draft.md
+      - .ai-sdlc/artifacts/tickets/requirement-NNN/ticket-index.yaml status_and_assignment_fields
+  specialist:
+    allowed_mutations:
+      - application_repository_worktree
+      - application_repository_pull_request_metadata
+      - .ai-sdlc/artifacts/development/requirement-NNN/**
+      - .ai-sdlc/artifacts/tickets/requirement-NNN/tickets/TICKET-NNN.md status_and_evidence_fields
+      - .ai-sdlc/artifacts/tickets/requirement-NNN/ticket-index.yaml status_fields
+      - .ai-sdlc/state/workflow-state.yaml phases.development
+  read_only:
+    - .ai-sdlc/artifacts/requirements/**
+    - .ai-sdlc/artifacts/architecture/**
+    - .ai-sdlc/artifacts/tickets/**/ticket-plan.md
+    - .ai-sdlc/artifacts/tickets/**/tdds/**
+    - .ai-sdlc/config/**
+    - .ai-sdlc/state/framework-state.yaml
+    - .github/**
+  rule: "Development agents may mutate only their role-specific allowlist. All approved requirements, architecture, ticket scope, TDD scope, framework configuration, and guideline files are read-only."
+
+phase_handoff:
+  controller: Development Coordinator
+  coordinator: Development Coordinator
+  coordinator_responsibilities:
+    - verify_development_phase_readiness
+    - load_central_development_configuration
+    - verify_ticket_phase_and_architecture
+    - select_one_eligible_ticket
+    - verify_dependencies_and_environment_lock
+    - assign_one_specialist
+    - record_development_summary
+    - handoff_to_specialist
+    - stop_on_phase_completion_or_failure

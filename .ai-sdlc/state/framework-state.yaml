@@ -101,17 +101,16 @@ steps:
     approved_by: null
 
   step_7:
-    name: Implement Developer Agent
-    status: not_started
+    name: Implement Development Coordinator and Specialist Agents
+    status: in_progress
     artifact:
-      - .github/agents/developer.agent.md
       - .github/agents/development-coordinator.agent.md
       - .github/agents/be-developer.agent.md
       - .github/agents/fe-developer.agent.md
       - .github/agents/infra-developer.agent.md
       - .ai-sdlc/templates/development-summary.md
       - .ai-sdlc/config/development.yaml
-    started_at: null
+    started_at: "2026-12-15T13:19:09Z"
     completed_at: null
     approved_at: null
     approved_by: null
