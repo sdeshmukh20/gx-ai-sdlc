@@ -1,8 +1,8 @@
 # TICKET-001: GX Bank Public Dashboard Contract
 
 - Hierarchy level: EPIC
-- Labels: CONTRACT, VALIDATION
-- Primary label: CONTRACT
+- Labels: BE_API_SPEC, VALIDATION
+- Primary label: BE_API_SPEC
 - Parent ticket: None (root Epic)
 - Repository/target: gx-lib-api-account
 - Status: approved

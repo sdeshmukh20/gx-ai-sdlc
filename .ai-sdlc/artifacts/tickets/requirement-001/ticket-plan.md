@@ -10,7 +10,7 @@
 - ID: TICKET-001
 - Title: GX Bank Public Dashboard Contract
 - Hierarchy: EPIC
-- Label: CONTRACT
+- Label: BE_API_SPEC
 - Secondary label: VALIDATION
 - Repository/target: gx-lib-api-account
 - Status: approved
@@ -26,7 +26,7 @@
 - ID: TICKET-002
 - Title: Publish Public Dashboard OpenAPI Contract
 - Hierarchy: STORY
-- Label: CONTRACT
+- Label: BE_API_SPEC
 - Secondary label: VALIDATION
 - Parent: TICKET-001
 - Repository/target: gx-lib-api-account
@@ -44,7 +44,7 @@
 - Title: Implement Public Dashboard Backend Operation
 - Hierarchy: STORY
 - Label: BE
-- Secondary labels: CONTRACT, VALIDATION
+- Secondary labels: VALIDATION
 - Parent: TICKET-001
 - Repository/target: gx-api-account
 - Status: approved
@@ -62,7 +62,7 @@
 - Title: Configure Public Dashboard Gateway Route
 - Hierarchy: STORY
 - Label: GATEWAY
-- Secondary labels: CONTRACT, VALIDATION
+- Secondary labels: VALIDATION
 - Parent: TICKET-001
 - Repository/target: gx-gateway
 - Status: approved
@@ -80,7 +80,7 @@
 - Title: Implement Public Dashboard Frontend
 - Hierarchy: STORY
 - Label: FE
-- Secondary labels: CONTRACT, VALIDATION
+- Secondary labels: VALIDATION
 - Parent: TICKET-001
 - Repository/target: gx-bank-ui
 - Status: approved

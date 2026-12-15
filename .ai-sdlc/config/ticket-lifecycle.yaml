@@ -22,7 +22,7 @@ rules:
     - FE
     - GATEWAY
     - INFRA
-    - CONTRACT
+    - BE_API_SPEC
     - CONFIG
     - TEST-DATA
     - DOCUMENTATION
@@ -94,3 +94,10 @@ hierarchy_status_transitions:
       - CLOSED
       - IN_PROGRESS
     CLOSED: []
+
+be_api_spec_label_repository_scope:
+    repository_pattern: gx-lib-api-* 
+    applicable_labels:
+      - BE_API_SPEC
+    consumer_repository_rule: BE_API_SPEC is permitted only on gx-lib-api-* owner Tickets
+    mismatch_action: stop_and_clarify

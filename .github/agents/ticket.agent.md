@@ -128,8 +128,10 @@ Use stable ticket IDs and preserve them across reopening or revision cycles.
 ## Hierarchy and Labels
 
 - `hierarchy_level` is `EPIC`, `STORY`, or `SUBTASK`.
-- `labels` classify work: `BE`, `FE`, `GATEWAY`, `INFRA`, `CONTRACT`, `CONFIG`, `TEST-DATA`, `DOCUMENTATION`, or `VALIDATION`.
-- An infrastructure, backend, frontend, test-data, or documentation Story or Subtask may belong under any relevant Epic.
+- `labels` classify work: `BE`, `FE`, `GATEWAY`, `INFRA`, `BE_API_SPEC`, `CONFIG`, `TEST-DATA`, `DOCUMENTATION`, or `VALIDATION`.
+- Apply `BE_API_SPEC` only to tickets targeting `gx-lib-api-*` repositories or the API specification library ownership scope.
+- Remove `BE_API_SPEC` from backend, frontend, Gateway, infrastructure, and validation consumer tickets; retain their primary component label and `VALIDATION` where applicable.
+- If repository and label conflict, stop and record a blocking clarification rather than inferring the repository or label.
 
 ## Status Evidence Rules
 

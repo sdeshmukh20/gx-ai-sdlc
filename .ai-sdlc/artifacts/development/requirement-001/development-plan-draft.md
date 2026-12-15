@@ -2,12 +2,11 @@
 
 - Requirement ID: requirement-001
 - Architecture Version: architecture-v1
-- Status: assignment-ready
-- Assigned Ticket: TICKET-007
-- Specialist Agent: INFRA
-- Repository/Target: gx-infra
-- Ticket Set: `.ai-sdlc/artifacts/tickets/requirement-001/`
-- Git commits: none
+- Status: waiting-for-contract-specialist-framework
+- Assigned Ticket: null
+- Next Required Action: TICKET-002
+- Specialist Agent: null
+- Repository/Target: null
 
 ## Initial Implementation Sequence
 
@@ -49,10 +48,6 @@
    - Keep backend internal and define health-based startup dependencies.
    - Verify the public dashboard flow and cleanup evidence.
 
-## Coordinator Assignment
-
-TICKET-007 is the single eligible BACKLOG Story for Development Coordinator handoff. Its blocking dependencies are satisfied: no unresolved dependency is declared for TICKET-007. TICKET-003 remains blocked by TICKET-007 because TICKET-007 must reach DEPLOYED before TICKET-003 may start.
-
 ## Repository Boundaries
 
 - `gx-lib-api-account`: contract publication and validation work is assigned to `TICKET-002`.
@@ -90,3 +85,11 @@ The uniform Development structure is available:
 - Central summary template `.ai-sdlc/templates/development-summary.md`
 
 All execution, branching, deployment, approval, and artifact-scope rules remain centralized in `.ai-sdlc/config/development.yaml`. Application implementation must wait until the Development workflow is explicitly started and the first eligible Ticket is assigned.
+
+## Coordinator Assignment
+
+TICKET-003 is not eligible or active until TICKET-002 contract implementation evidence exists for `com.gx:gx-lib-api-account:1.0.0` and TICKET-002 reaches the required satisfied state.
+
+TICKET-002 is the next required action. Its primary label is `BE_API_SPEC`, and `.ai-sdlc/config/development.yaml` provides no uniform BE_API_SPEC specialist agent. Assignment is therefore escalated to framework clarification; no specialist has been assigned and scope is not split implicitly.
+
+TICKET-003 assignment fields have been removed. TICKET-003 remains `BACKLOG` and must not enter implementation while TICKET-002 lacks contract artifact implementation evidence.

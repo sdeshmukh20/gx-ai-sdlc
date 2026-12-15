@@ -1,7 +1,7 @@
 # TICKET-005: Implement Public Dashboard Frontend
 
 - Hierarchy level: STORY
-- Labels: FE, CONTRACT, VALIDATION
+- Labels: FE, VALIDATION
 - Primary label: FE
 - Parent ticket: TICKET-001
 - Epic: TICKET-001

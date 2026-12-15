@@ -1,7 +1,7 @@
 # TICKET-003: Implement Public Dashboard Backend Operation
 
 - Hierarchy level: STORY
-- Labels: BE, CONTRACT, VALIDATION
+- Labels: BE, VALIDATION
 - Primary label: BE
 - Parent ticket: TICKET-001
 - Epic: TICKET-001

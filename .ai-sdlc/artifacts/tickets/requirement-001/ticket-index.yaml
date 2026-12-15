@@ -12,9 +12,9 @@ tickets:
     title: GX Bank Public Dashboard Contract
     hierarchy_level: EPIC
     labels:
-      - CONTRACT
+      - BE_API_SPEC
       - VALIDATION
-    primary_label: CONTRACT
+    primary_label: BE_API_SPEC
     repository: gx-lib-api-account
     status: approved
     tdd_ids:
@@ -26,13 +26,13 @@ tickets:
     title: Publish Public Dashboard OpenAPI Contract
     hierarchy_level: STORY
     labels:
-      - CONTRACT
+      - BE_API_SPEC
       - VALIDATION
-    primary_label: CONTRACT
+    primary_label: BE_API_SPEC
     repository: gx-lib-api-account
     parent_ticket: TICKET-001
     epic_id: TICKET-001
-    status: approved
+    status: BACKLOG
     tdd_ids:
       - TDD-002
     requirement_id: requirement-001
@@ -43,13 +43,12 @@ tickets:
     hierarchy_level: STORY
     labels:
       - BE
-      - CONTRACT
       - VALIDATION
     primary_label: BE
     repository: gx-api-account
     parent_ticket: TICKET-001
     epic_id: TICKET-001
-    status: approved
+    status: BACKLOG
     tdd_ids:
       - TDD-003
     requirement_id: requirement-001
@@ -60,7 +59,6 @@ tickets:
     hierarchy_level: STORY
     labels:
       - GATEWAY
-      - CONTRACT
       - VALIDATION
     primary_label: GATEWAY
     repository: gx-gateway
@@ -77,7 +75,6 @@ tickets:
     hierarchy_level: STORY
     labels:
       - FE
-      - CONTRACT
       - VALIDATION
     primary_label: FE
     repository: gx-bank-ui

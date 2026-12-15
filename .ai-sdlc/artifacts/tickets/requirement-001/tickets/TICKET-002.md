@@ -1,8 +1,8 @@
 # TICKET-002: Publish Public Dashboard OpenAPI Contract
 
 - Hierarchy level: STORY
-- Labels: CONTRACT, VALIDATION
-- Primary label: CONTRACT
+- Labels: BE_API_SPEC, VALIDATION
+- Primary label: BE_API_SPEC
 - Parent ticket: TICKET-001
 - Epic: TICKET-001
 - Repository/target: gx-lib-api-account

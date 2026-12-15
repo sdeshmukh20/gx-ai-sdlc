@@ -41,7 +41,7 @@ A Subtask may be created directly under an Epic when the work is a single verifi
   - `FE`
   - `GATEWAY`
   - `INFRA`
-  - `CONTRACT`
+  - `BE_API_SPEC`
   - `CONFIG`
   - `TEST-DATA`
   - `DOCUMENTATION`
@@ -55,3 +55,9 @@ A Subtask may be created directly under an Epic when the work is a single verifi
 - Every Story references exactly one Epic and relevant component architecture.
 - Every Subtask references exactly one parent (Story or Epic) and one repository or configuration target.
 - Child tickets inherit parent scope and cannot introduce out-of-scope work.
+
+## BE_API_SPEC Label Rules
+
+- The `BE_API_SPEC` label is applicable only to `gx-lib-api-*` repositories and Tickets whose implementation scope owns the API specification library.
+- Backend, frontend, Gateway, infrastructure, and validation consumer Tickets must not carry the `BE_API_SPEC` label merely because they consume or validate an API specification artifact.
+- If a Ticket uses `BE_API_SPEC` for another repository, stop and raise a blocking clarification; do not silently relabel or split scope.

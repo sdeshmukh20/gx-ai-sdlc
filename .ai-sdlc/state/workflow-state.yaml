@@ -67,10 +67,10 @@ phases:
     reopened: false
     downstream_review_required: false
     blocking_reason: null
-    assigned_ticket_id: TICKET-007
-    specialist_agent: infra-developer
-    ticket_status: DEPLOYED
-    evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-007-evidence.md
+    assigned_ticket_id: null
+    specialist_agent: null
+    ticket_status: BACKLOG
+    evidence: null
 
   deployment:
     status: not_started

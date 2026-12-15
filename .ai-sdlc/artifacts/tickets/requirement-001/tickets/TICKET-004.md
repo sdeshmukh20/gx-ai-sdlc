@@ -1,7 +1,7 @@
 # TICKET-004: Configure Public Dashboard Gateway Route
 
 - Hierarchy level: STORY
-- Labels: GATEWAY, CONTRACT, VALIDATION
+- Labels: GATEWAY, VALIDATION
 - Primary label: GATEWAY
 - Parent ticket: TICKET-001
 - Epic: TICKET-001
