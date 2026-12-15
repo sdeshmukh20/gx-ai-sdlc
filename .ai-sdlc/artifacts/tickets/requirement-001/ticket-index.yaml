@@ -1,0 +1,187 @@
+schema_version: 1
+requirement_id: requirement-001
+architecture_version: architecture-v1
+status: approved
+sequential_ticket_approval:
+  enabled: true
+  approval_unit: complete_ticket_set
+  no_batch_creation: true
+
+tickets:
+  - ticket_id: TICKET-001
+    title: GX Bank Public Dashboard Contract
+    hierarchy_level: EPIC
+    labels:
+      - CONTRACT
+      - VALIDATION
+    primary_label: CONTRACT
+    repository: gx-lib-api-account
+    status: approved
+    tdd_ids:
+      - TDD-001
+    requirement_id: requirement-001
+    architecture_version: architecture-v1
+
+  - ticket_id: TICKET-002
+    title: Publish Public Dashboard OpenAPI Contract
+    hierarchy_level: STORY
+    labels:
+      - CONTRACT
+      - VALIDATION
+    primary_label: CONTRACT
+    repository: gx-lib-api-account
+    parent_ticket: TICKET-001
+    epic_id: TICKET-001
+    status: approved
+    tdd_ids:
+      - TDD-002
+    requirement_id: requirement-001
+    architecture_version: architecture-v1
+
+  - ticket_id: TICKET-003
+    title: Implement Public Dashboard Backend Operation
+    hierarchy_level: STORY
+    labels:
+      - BE
+      - CONTRACT
+      - VALIDATION
+    primary_label: BE
+    repository: gx-api-account
+    parent_ticket: TICKET-001
+    epic_id: TICKET-001
+    status: approved
+    tdd_ids:
+      - TDD-003
+    requirement_id: requirement-001
+    architecture_version: architecture-v1
+
+  - ticket_id: TICKET-004
+    title: Configure Public Dashboard Gateway Route
+    hierarchy_level: STORY
+    labels:
+      - GATEWAY
+      - CONTRACT
+      - VALIDATION
+    primary_label: GATEWAY
+    repository: gx-gateway
+    parent_ticket: TICKET-001
+    epic_id: TICKET-001
+    status: approved
+    tdd_ids:
+      - TDD-004
+    requirement_id: requirement-001
+    architecture_version: architecture-v1
+
+  - ticket_id: TICKET-005
+    title: Implement Public Dashboard Frontend
+    hierarchy_level: STORY
+    labels:
+      - FE
+      - CONTRACT
+      - VALIDATION
+    primary_label: FE
+    repository: gx-bank-ui
+    parent_ticket: TICKET-001
+    epic_id: TICKET-001
+    status: approved
+    tdd_ids:
+      - TDD-005
+    requirement_id: requirement-001
+    architecture_version: architecture-v1
+
+  - ticket_id: TICKET-006
+    title: Deploy GX Dashboard Stack Locally
+    hierarchy_level: STORY
+    labels:
+      - INFRA
+      - VALIDATION
+    primary_label: INFRA
+    repository: gx-infra
+    parent_ticket: TICKET-001
+    epic_id: TICKET-001
+    status: approved
+    tdd_ids:
+      - TDD-006
+    requirement_id: requirement-001
+    architecture_version: architecture-v1
+
+tdds:
+  - tdd_id: TDD-001
+    status: approved
+    ticket_ids:
+      - TICKET-001
+
+  - tdd_id: TDD-002
+    status: approved
+    ticket_ids:
+      - TICKET-002
+
+  - tdd_id: TDD-003
+    status: approved
+    ticket_ids:
+      - TICKET-003
+
+  - tdd_id: TDD-004
+    status: approved
+    ticket_ids:
+      - TICKET-004
+
+  - tdd_id: TDD-005
+    status: approved
+    ticket_ids:
+      - TICKET-005
+
+  - tdd_id: TDD-006
+    status: approved
+    ticket_ids:
+      - TICKET-006
+
+dependencies:
+  - blocking_ticket_id: TICKET-001
+    relationship: ENABLES
+    required_state: approved
+    affected_ticket_id: TICKET-002
+
+  - blocking_ticket_id: TICKET-002
+    relationship: BLOCKS
+    required_state: approved
+    affected_ticket_id: TICKET-003
+
+  - blocking_ticket_id: TICKET-003
+    relationship: BLOCKS
+    required_state: DEV_DONE
+    affected_ticket_id: TICKET-004
+
+  - blocking_ticket_id: TICKET-002
+    relationship: BLOCKS
+    required_state: approved
+    affected_ticket_id: TICKET-005
+
+  - blocking_ticket_id: TICKET-004
+    relationship: BLOCKS
+    required_state: DEPLOYED
+    affected_ticket_id: TICKET-005
+
+  - blocking_ticket_id: TICKET-002
+    relationship: BLOCKS
+    required_state: approved
+    affected_ticket_id: TICKET-006
+
+  - blocking_ticket_id: TICKET-003
+    relationship: BLOCKS
+    required_state: DEV_DONE
+    affected_ticket_id: TICKET-006
+
+  - blocking_ticket_id: TICKET-004
+    relationship: BLOCKS
+    required_state: DEV_DONE
+    affected_ticket_id: TICKET-006
+
+  - blocking_ticket_id: TICKET-005
+    relationship: BLOCKS
+    required_state: DEV_DONE
+    affected_ticket_id: TICKET-006
+
+cycle_check:
+  result: acyclic
+  unresolved_dependencies: []

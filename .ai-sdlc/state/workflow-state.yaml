@@ -2,11 +2,11 @@ schema_version: 1
 
 workflow:
   id: ai-sdlc-local
-  status: architecture-approved
-  current_phase: architecture
+  status: tickets-approved
+  current_phase: tickets
   active_agent: null
-  last_completed_phase: architecture
-  last_event_at: "2026-12-15T11:59:36Z"
+  last_completed_phase: tickets
+  last_event_at: "2026-12-15T13:09:04Z"
 
 phases:
   requirement:
@@ -32,7 +32,7 @@ phases:
     backend: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v1/backend.md
     frontend: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v1/frontend.md
     api_contract_impact: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v1/api-contract-impact.yaml
-    current_architecture: null
+    current_architecture: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v1
     started_at: "2026-12-15T08:50:06Z"
     completed_at: "2026-12-15T08:50:06Z"
     approved_at: "2026-12-15T11:59:36Z"
@@ -40,22 +40,23 @@ phases:
     reopened: false
     downstream_review_required: false
     blocking_reason: Architecture approved but not yet explicitly activated.
-    activated_at: null
+    activated_at: "2026-12-15T12:30:11Z"
 
   tickets:
-    status: not_started
-    artifact: null
-    ticket_plan: null
-    ticket_index: null
+    status: approved
+    artifact: .ai-sdlc/artifacts/tickets/requirement-001/ticket-plan.md
+    ticket_plan: .ai-sdlc/artifacts/tickets/requirement-001/ticket-plan.md
+    ticket_index: .ai-sdlc/artifacts/tickets/requirement-001/ticket-index.yaml
     tdd_index: null
-    artifact_version: 0
-    started_at: null
-    completed_at: null
-    approved_at: null
-    approved_by: null
+    awaiting_ticket_id: null
+    artifact_version: 1
+    completed_at: "2026-12-15T13:09:04Z"
+    approved_ticket_id: null
+    approved_at: "2026-12-15T13:09:04Z"
+    approved_by: owner
     reopened: false
     downstream_review_required: false
-    blocking_reason: Architecture must be regenerated and approved before tickets restart.
+    blocking_reason: null
 
   development:
     status: not_started
@@ -156,3 +157,15 @@ approval_events:
     phase: architecture
     approved_by: owner
     approved_at: "2026-12-15T11:59:36Z"
+  - event: ticket-001-approved
+    requirement_id: requirement-001
+    phase: tickets
+    approved_by: owner
+    approved_at: "2026-12-15T12:36:09Z"
+    ticket_id: TICKET-001
+    status: in_progress
+  - event: requirement-001-ticket-set-approved
+    requirement_id: requirement-001
+    phase: tickets
+    approved_by: owner
+    approved_at: "2026-12-15T13:09:04Z"
