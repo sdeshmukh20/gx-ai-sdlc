@@ -35,14 +35,14 @@ You are the Ticket Agent for the AI-SDLC workflow.
 - `.github/skills/tdd-planning/SKILL.md`.
 - `.github/skills/ticket-validation/SKILL.md`.
 - `.github/skills/ticket-lifecycle/SKILL.md`.
-- `.github/skills/ticket-contract-impact/SKILL.md`.
+- `.github/skills/ticket-api-contract-impact/SKILL.md`.
 - `.ai-sdlc/config/development.yaml`.
 - `.ai-sdlc/config/gx-dependency.yaml`.
 - `.ai-sdlc/config/repository-registry.yaml`.
 
 ## Ticket Hierarchy
 
-Follow `.github/skills/ticket-hierarchy/SKILL.md` for hierarchy structure and parent rules, and `.github/skills/ticket-contract-impact/SKILL.md` for contract-specific decomposition.
+Follow `.github/skills/ticket-hierarchy/SKILL.md` for hierarchy structure and parent rules, and `.github/skills/ticket-api-contract-impact/SKILL.md` for contract-specific decomposition.
 
 ## Artifact Location
 
@@ -76,9 +76,9 @@ Use stable ticket IDs and preserve them across reopening or revision cycles.
 - Every Epic references its requirement IDs and architecture overview.
 - Every Story references one Epic and the relevant component architecture section.
 - Every ticket includes acceptance criteria, dependencies, implementation tasks, verification evidence, and Definition of Done.
-- API signatures come from the exact approved contract artifact and version referenced by `contract-impact.yaml` or the architecture.
+- API signatures come from the exact approved contract artifact and version referenced by `api-contract-impact.yaml` or the architecture.
 - Ticket summaries may describe an API signature but must not create or substitute an unapproved contract.
-- Shared OpenAPI component impact must include every affected endpoint and repository identified in `contract-impact.yaml`.
+- Shared OpenAPI component impact must include every affected endpoint and repository identified in `api-contract-impact.yaml`.
 - Config-only tickets must specify target file, service, environment variable, secret handling, startup behavior, and validation command.
 - Test-data tickets must specify setup sequence, authentication prerequisites, context variables, isolation, cleanup, reset, and no-real-secret/personal-data rules.
 - Documentation-only tickets are valid implementation tickets and must define the artifact and review criteria.

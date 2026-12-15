@@ -26,7 +26,7 @@ You are the Solution Architect Agent for the AI-SDLC workflow.
 - `.ai-sdlc/templates/architecture/infra.md`.
 - `.ai-sdlc/templates/architecture/backend.md`.
 - `.ai-sdlc/templates/architecture/frontend.md`.
-- `.ai-sdlc/templates/architecture/contract-impact.yaml`.
+- `.ai-sdlc/templates/architecture/api-contract-impact.yaml`.
 - `.github/skills/architecture-versioning/SKILL.md`.
 - `.github/skills/backend-constraints/SKILL.md`.
 - `.github/skills/frontend-constraints/SKILL.md`.
@@ -65,10 +65,13 @@ You are the Solution Architect Agent for the AI-SDLC workflow.
 11. Apply promoted guideline skills only for component rules; guideline files must not supply runtime versions.
 12. Analyze API contract impact. Set `change_type` to none, additive, breaking, or deprecation in the resolved contract-impact artifact. Record every new operation, changed operation, reusable component consumer, affected repository, compatibility classification, and downstream ticket scope.
 13. Use `.ai-sdlc/config/gx-dependency.yaml` as the only structured repository dependency source. As sa-agent, add, update, or remove gx-prefixed repository edges and every directly dependent repository validation task.
-14. For each changed shared repository or contract, ensure each directly dependent repository has a ticket, Story, or Subtask for recompilation and compatibility validation.
-15. Ask focused clarification questions for missing or ambiguous design information and stop if unresolved.
-16. Do not create application source code, tickets, deployment scripts, test suites, release notes, Git branches, tags, or commits.
-17. Do not invoke the Ticket Agent or another phase.
+14. Classify each repository relationship using exactly one of: `contract_owner`, `contract_consumer`, `http_upstream_consumer`, or `validation_only`. Record direct dependencies under `depends_on`; record post-change verification work under `validates`.
+15. Do not assign infrastructure or operational repositories as direct contract consumers. They may appear only as `validation_only` unless they directly compile or consume the contract artifact.
+16. Build a directed graph from `depends_on` edges, exclude `validation_only` edges, verify the graph is acyclic, and record the cycle-check result in both contract impact and the dependency tracker.
+17. For each changed shared repository or contract, ensure each directly dependent repository has a ticket, Story, or Subtask for recompilation and compatibility validation.
+18. Ask focused clarification questions for missing or ambiguous design information and stop if unresolved.
+19. Do not create application source code, tickets, deployment scripts, test suites, release notes, Git branches, tags, or commits.
+20. Do not invoke the Ticket Agent or another phase.
 
 ## Architecture Scope
 

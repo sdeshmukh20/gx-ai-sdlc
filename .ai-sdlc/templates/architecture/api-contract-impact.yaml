@@ -21,3 +21,16 @@ impact_summary:
 
 rationale:
   - Describe why the contract is unchanged or summarize the approved impact analysis.
+
+repository_dependencies:
+  categories:
+    - contract_owner
+    - contract_consumer
+    - http_upstream_consumer
+    - validation_only
+  repositories: {}
+
+cycle_check:
+  algorithm: directed_dependency_graph
+  result: acyclic
+  validation_only_edges_excluded: true

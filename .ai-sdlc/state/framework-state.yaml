@@ -71,7 +71,7 @@ steps:
       - .ai-sdlc/templates/architecture/infra.md
       - .ai-sdlc/templates/architecture/backend.md
       - .ai-sdlc/templates/architecture/frontend.md
-      - .ai-sdlc/templates/architecture/contract-impact.yaml
+      - .ai-sdlc/templates/architecture/api-contract-impact.yaml
       - .ai-sdlc/artifacts/architecture/architecture-current.md
       - .ai-sdlc/artifacts/architecture/requirements/README.md
       - .ai-sdlc/config/gx-dependency.yaml
@@ -94,7 +94,7 @@ steps:
       - .github/skills/tdd-planning/SKILL.md
       - .github/skills/ticket-validation/SKILL.md
       - .github/skills/ticket-lifecycle/SKILL.md
-      - .github/skills/ticket-contract-impact/SKILL.md
+      - .github/skills/ticket-api-contract-impact/SKILL.md
     started_at: "2026-12-14T10:58:19Z"
     completed_at: null
     approved_at: null

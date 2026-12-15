@@ -1,5 +1,5 @@
 schema_version: 1
-status: approved
+status: draft
 owner_agent: sa-agent
 single_source_of_truth: true
 
@@ -20,4 +20,43 @@ rules:
     - Markdown must not maintain structured repository dependency mappings.
     - This YAML file is authoritative for repository dependency and validation ownership.
 
-requirements: {}
+requirements:
+  requirement-001:
+    architecture_version: architecture-v1
+    status: draft
+    dependency_categories:
+      - contract_owner
+      - contract_consumer
+      - http_upstream_consumer
+      - validation_only
+    repositories:
+      gx-lib-api-account:
+        role: contract_owner
+        depends_on: []
+      gx-api-account:
+        role: contract_consumer
+        depends_on:
+          - repository: gx-lib-api-account
+            category: contract_consumer
+      gx-gateway:
+        role: http_upstream_consumer
+        depends_on:
+          - repository: gx-api-account
+            category: http_upstream_consumer
+      gx-bank-ui:
+        role: contract_consumer
+        depends_on:
+          - repository: gx-lib-api-account
+            category: contract_consumer
+          - repository: gx-gateway
+            category: http_upstream_consumer
+      gx-infra:
+        role: validation_only
+        depends_on: []
+        validates:
+          - gx-api-account
+          - gx-gateway
+          - gx-bank-ui
+    cycle_check:
+      result: acyclic
+      validation_only_edges_excluded: true

@@ -2,11 +2,11 @@ schema_version: 1
 
 workflow:
   id: ai-sdlc-local
-  status: requirement-approved
-  current_phase: requirement
+  status: architecture-awaiting-approval
+  current_phase: architecture
   active_agent: null
   last_completed_phase: requirement
-  last_event_at: "2026-12-15T08:28:33Z"
+  last_event_at: "2026-12-15T08:50:06Z"
 
 phases:
   requirement:
@@ -24,17 +24,17 @@ phases:
     blocking_reason: null
 
   architecture:
-    status: not_started
+    status: awaiting_approval
     requirement_id: requirement-001
-    artifact_version: 0
-    overview: null
-    infra: null
-    backend: null
-    frontend: null
-    contract_impact: null
+    artifact_version: 1
+    overview: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v1/overview.md
+    infra: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v1/infra.md
+    backend: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v1/backend.md
+    frontend: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v1/frontend.md
+    api_contract_impact: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v1/api-contract-impact.yaml
     current_architecture: null
-    started_at: null
-    completed_at: null
+    started_at: "2026-12-15T08:50:06Z"
+    completed_at: "2026-12-15T08:50:06Z"
     approved_at: null
     approved_by: null
     reopened: false
@@ -54,7 +54,7 @@ phases:
     approved_at: null
     approved_by: null
     reopened: false
-    downstream_review_required: true
+    downstream_review_required: false
     blocking_reason: Architecture must be regenerated and approved before tickets restart.
 
   development:
@@ -66,7 +66,7 @@ phases:
     approved_at: null
     approved_by: null
     reopened: false
-    downstream_review_required: true
+    downstream_review_required: false
     blocking_reason: Architecture and tickets must be regenerated.
 
   deployment:
@@ -78,7 +78,7 @@ phases:
     approved_at: null
     approved_by: null
     reopened: false
-    downstream_review_required: true
+    downstream_review_required: false
     blocking_reason: Architecture and tickets must be regenerated.
 
   qa:
@@ -90,7 +90,7 @@ phases:
     approved_at: null
     approved_by: null
     reopened: false
-    downstream_review_required: true
+    downstream_review_required: false
     blocking_reason: Architecture and tickets must be regenerated.
 
   release_notes:
@@ -102,7 +102,7 @@ phases:
     approved_at: null
     approved_by: null
     reopened: false
-    downstream_review_required: true
+    downstream_review_required: false
     blocking_reason: Architecture and tickets must be regenerated.
 
 clarifications:
@@ -131,6 +131,7 @@ clarifications:
     question: Dynamic update or static until redeployment?
     status: resolved
     resolution: Static until redeployment
+
 failure_events: []
 approval_events:
   - event: requirement-001-approved

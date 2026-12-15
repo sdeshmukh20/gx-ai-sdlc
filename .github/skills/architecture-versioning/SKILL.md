@@ -19,7 +19,7 @@ disable-model-invocation: false
             ├── infra.md
             ├── backend.md
             ├── frontend.md
-            └── contract-impact.yaml
+            └── api-contract-impact.yaml
 ```
 
 ## Rules
@@ -31,8 +31,8 @@ disable-model-invocation: false
   - `infra.md`: Docker, Compose, databases, Keycloak, networking, and observability.
   - `backend.md`: services, APIs, Gateway, OIDC bearer security, and database ownership.
   - `frontend.md`: React/Vite structure, PKCE, Gateway integration, and Playwright testing.
-  - `contract-impact.yaml`: canonical machine-readable API contract change analysis. Record no change, new operations, changed operations, shared components, compatibility, and affected repositories/endpoints.
-- `contract-impact.yaml` is the single source for contract-impact data. Architecture Markdown documents reference it and must not duplicate operation signatures or affected-endpoint lists.
+  - `api-contract-impact.yaml`: canonical machine-readable API contract change analysis. Record no change, new operations, changed operations, shared components, compatibility, and affected repositories/endpoints.
+- `api-contract-impact.yaml` is the single source for contract-impact data. Architecture Markdown documents reference it and must not duplicate operation signatures or affected-endpoint lists.
 - For every new or changed operation, identify operation ID, method, path, artifact version, affected repositories, compatibility, and required ticket scope.
 - For every changed reusable OpenAPI component, identify every operation that consumes it and every out-of-scope endpoint or repository that requires reassessment.
 - Never overwrite an approved architecture version.
@@ -50,16 +50,20 @@ disable-model-invocation: false
 5. Do not silently edit downstream artifacts.
 6. Request explicit reapproval of the new architecture version.
 
-## Contract Impact Template
+## API Contract Impact Template
 
-- Start `contract-impact.yaml` from `.ai-sdlc/templates/architecture/contract-impact.yaml`.
+- Start `api-contract-impact.yaml` from `.ai-sdlc/templates/architecture/api-contract-impact.yaml`.
 
 ## Repository Dependency Rule
 
-- The sa-agent owns `.ai-sdlc/config/gx-dependency.yaml`.
-- The tracker is the single source of truth for inter-repository dependencies among gx-prefixed application repositories.
-- Architecture Markdown may explain dependency rationale but must not duplicate structured repository dependency mappings.
-- When a solution changes or introduces a repository dependency, update the tracker and ensure each directly dependent repository has a ticket or validation Subtask.
+- The sa-agent owns `.ai-sdlc/config/gx-dependency.yaml` and the `repository_dependencies` section of contract impact.
+- Use definite relationship categories: `contract_owner`, `contract_consumer`, `http_upstream_consumer`, or `validation_only`.
+- Put implementation dependencies under `depends_on` and post-change verification under `validates`.
+- Infrastructure repositories are `validation_only` unless they directly compile or consume a contract artifact.
+- Build the directed graph only from `depends_on` edges; do not include `validates` edges in cycle detection.
+- The dependency graph must be acyclic. Record `cycle_check.result: acyclic` in the contract impact and dependency tracker.
+- The tracker is the single source of truth for repository dependencies.
+- Contract impact must identify direct contract consumers separately from validation-only repositories.
 
 ## Repository Source Verification
 

@@ -1,0 +1,126 @@
+schema_version: 1
+requirement_id: requirement-001
+architecture_version: architecture-v1
+status: draft
+
+contract:
+  artifact: com.gx:gx-lib-api-account:1.0.0
+  jar_resource: openapi/gx-api-account.yaml
+  change_type: additive
+
+new_operations:
+  - operation_id: getDashboardMessage
+    method: GET
+    path: /api/public/dashboard-message
+    artifact_version: 1.0.0
+    authentication: anonymous
+    response:
+      status: 200
+      content_type: application/json
+      schema: DashboardMessage
+      property: dashboardMessage
+      value: "Hello, this is GX Bank"
+    affected_repositories:
+      - gx-lib-api-account
+      - gx-api-account
+      - gx-gateway
+      - gx-bank-ui
+    compatibility: additive
+    required_ticket_scope: contract_library_backend_gateway_frontend_validation
+
+changed_operations: []
+affected_shared_components:
+  - component: DashboardMessage
+    operations:
+      - getDashboardMessage
+    out_of_scope_repositories: []
+
+impact_summary:
+  requires_contract_ticket: true
+  affected_repositories:
+    - gx-lib-api-account
+    - gx-api-account
+    - gx-gateway
+    - gx-bank-ui
+  validation_only_repositories:
+    - gx-infra
+  affected_downstream_endpoints:
+    - /api/public/dashboard-message
+  compatibility: additive
+  regression_scope: public_anonymous_dashboard_message
+
+rationale:
+  - Requirement-001 adds a public operation to the account contract library, so contract and implementation consumers require additive compatibility work.
+  - The operation remains public and unauthenticated in every environment.
+  - The response is static until redeployment and introduces no persistence or runtime update mechanism.
+
+repository_dependencies:
+  categories:
+    - contract_owner
+    - contract_consumer
+    - http_upstream_consumer
+    - validation_only
+
+  repositories:
+    gx-lib-api-account:
+      role: contract_owner
+      depends_on: []
+      validates:
+        - repository: gx-api-account
+          category: validation_only
+          scope: generated_java_contract_compliance
+        - repository: gx-bank-ui
+          category: validation_only
+          scope: generated_sdk_contract_compliance
+
+    gx-api-account:
+      role: contract_consumer
+      depends_on:
+        - repository: gx-lib-api-account
+          category: contract_consumer
+          scope: consume_generated_java_api_and_dtos
+      validates:
+        - repository: gx-gateway
+          category: validation_only
+          scope: public_route_and_anonymous_upstream_contract
+
+    gx-gateway:
+      role: http_upstream_consumer
+      depends_on:
+        - repository: gx-api-account
+          category: http_upstream_consumer
+          scope: route_get_dashboard_message_to_public_backend_operation
+      validates:
+        - repository: gx-bank-ui
+          category: validation_only
+          scope: browser_gateway_cors_request_id_and_public_access
+
+    gx-bank-ui:
+      role: contract_consumer
+      depends_on:
+        - repository: gx-lib-api-account
+          category: contract_consumer
+          scope: generate_typescript_sdk_and_compile_message_schema
+        - repository: gx-gateway
+          category: http_upstream_consumer
+          scope: call_public_dashboard_operation_through_gateway
+      validates: []
+
+    gx-infra:
+      role: validation_only
+      depends_on: []
+      validates:
+        - repository: gx-api-account
+          category: validation_only
+          scope: compose_health_and_internal_backend_reachability
+        - repository: gx-gateway
+          category: validation_only
+          scope: compose_gateway_route_health_and_cors
+        - repository: gx-bank-ui
+          category: validation_only
+          scope: compose_frontend_build_public_home_route_and_browser_flow
+
+cycle_check:
+  algorithm: directed_dependency_graph
+  result: acyclic
+  validation_only_edges_excluded: true

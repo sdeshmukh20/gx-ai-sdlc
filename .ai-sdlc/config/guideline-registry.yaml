@@ -30,7 +30,7 @@ architecture_artifacts:
     infrastructure: infra
     backend: backend
     frontend: frontend
-    contract_impact: contract_impact
+    api_contract_impact: api_contract_impact
 
 agent_artifact_loading:
   architecture:
@@ -38,21 +38,21 @@ agent_artifact_loading:
     - infra
     - backend
     - frontend
-    - contract_impact
+    - api_contract_impact
   tickets:
     - overview
-    - contract_impact
+    - api_contract_impact
     - relevant component sections
   development:
     - relevant component section
-    - contract_impact when contract operations or shared components change
+    - api_contract_impact when contract operations or shared components change
   deployment:
     - overview
     - infra
   qa:
     - overview
     - relevant component sections
-    - contract_impact
+    - api_contract_impact
   release_notes:
     - overview
     - approved implementation and QA summaries
@@ -63,4 +63,4 @@ ticket_skills:
   tdd_planning: .github/skills/tdd-planning/SKILL.md
   validation: .github/skills/ticket-validation/SKILL.md
   lifecycle: .github/skills/ticket-lifecycle/SKILL.md
-  contract_impact: .github/skills/ticket-contract-impact/SKILL.md
+  api_contract_impact: .github/skills/ticket-api-contract-impact/SKILL.md

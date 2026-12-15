@@ -1,15 +1,15 @@
 ---
-name: ticket-contract-impact
-description: "Apply contract-impact analysis to GX tickets. Use for new or changed operations, shared OpenAPI components, affected endpoints/repositories, compatibility, and contract tickets."
+name: ticket-api-contract-impact
+description: "Apply API contract-impact analysis to GX tickets. Use for new or changed operations, shared OpenAPI components, affected endpoints/repositories, compatibility, and contract tickets."
 user-invocable: false
 disable-model-invocation: false
 ---
 
-# Ticket Contract Impact
+# Ticket API Contract Impact
 
 ## Canonical Source
 
-Read the active architecture `contract-impact.yaml` resolved through workflow state.
+Read the active architecture `api-contract-impact.yaml` resolved through workflow state.
 
 ## Impact Types
 
