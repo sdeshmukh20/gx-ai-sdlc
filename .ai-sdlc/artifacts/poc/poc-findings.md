@@ -10,8 +10,6 @@
 - Spring Cloud 2025.0.1 Gateway dependency built successfully.
 - OpenAPI Generator 7.16.0 generated Java interfaces and DTOs.
 - OpenAPI Generator CLI 7.14.0 generated the TypeScript-Axios SDK.
-- Public gateway route `GET /api/public/dashboard-message` returned HTTP 200.
-- Browser integration displayed `Hello, this is GX Bank` through the Gateway.
 
 ## Approved Runtime and Base Image
 
