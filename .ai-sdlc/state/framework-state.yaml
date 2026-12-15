@@ -50,9 +50,6 @@ steps:
     name: Test Requirement Agent with a sample requirement
     status: approved
     artifact:
-      - .ai-sdlc/tests/requirement-agent/sample-functional-requirement-original.txt
-      - .ai-sdlc/tests/requirement-agent/sample-functional-requirement-draft.md
-      - .ai-sdlc/tests/requirement-agent/test-report.md
       - .ai-sdlc/artifacts/requirements/requirement-001-original.txt
       - .ai-sdlc/artifacts/requirements/requirement-001-draft.md
     started_at: "2026-12-13T15:17:59Z"

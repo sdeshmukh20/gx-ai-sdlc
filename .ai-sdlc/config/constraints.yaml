@@ -44,3 +44,19 @@ architectural_principles:
   service_owned_databases: true
   no_cross_service_database_access: true
   local_deployment_docker_compose: true
+
+authority:
+  catalog_role: single_source_of_truth
+  precedence: highest_over_every_input_and_tool
+
+  rule:
+    - This constraints.yaml catalog is the highest-precedence source for every runtime, framework, database, identity, package-manager, tool, Docker, and dependency constraint.
+    - All agents and tools must read this catalog before making constraint decisions.
+    - Exact catalog values override requirement drafts, test fixtures, prior artifacts, repository state, Git history, POC files, prior chat context, generated defaults, package defaults, tool suggestions, and general knowledge.
+    - Add or change a constraint only through an owner-approved update to this catalog. Do not maintain duplicate version lists elsewhere.
+    - Do not infer, widen, normalize, upgrade, downgrade, substitute, or convert an approved constraint.
+    - If an input or tool produces a conflicting value, stop the active phase and record a blocking clarification or failure event. Do not create or approve the conflicting artifact.
+
+  artifact_validation:
+    required: true
+    method: Compare every constraint-bearing architecture, ticket, implementation, Compose, dependency, and build artifact against the catalog values. Any mismatch is blocking.

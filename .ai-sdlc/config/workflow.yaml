@@ -50,6 +50,9 @@ execution_rules:
 
 constraints:
   catalog: .ai-sdlc/config/constraints.yaml
+  authority_policy: catalog.authority
+  exact_versions_only: true
+  conflict_action: block_and_record_failure_or_clarification
 development:
   catalog: .ai-sdlc/config/development.yaml
 guidelines:

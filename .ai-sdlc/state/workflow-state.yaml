@@ -4,9 +4,9 @@ workflow:
   id: ai-sdlc-local
   status: reopened
   current_phase: architecture
-  active_agent: null
+  active_agent: solution-architect
   last_completed_phase: requirement
-  last_event_at: "2026-12-15T06:39:46Z"
+  last_event_at: "2026-12-15T08:06:07Z"
 
 phases:
   requirement:
@@ -24,22 +24,22 @@ phases:
     blocking_reason: null
 
   architecture:
-    status: not_started
+    status: draft
     requirement_id: requirement-001
-    artifact_version: 0
-    overview: null
-    infra: null
-    backend: null
-    frontend: null
-    contract_impact: null
+    artifact_version: 1
+    overview: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v1/overview.md
+    infra: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v1/infra.md
+    backend: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v1/backend.md
+    frontend: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v1/frontend.md
+    contract_impact: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v1/contract-impact.yaml
     current_architecture: null
-    started_at: null
+    started_at: "2026-12-15T08:06:07Z"
     completed_at: null
     approved_at: null
     approved_by: null
     reopened: true
     downstream_review_required: true
-    blocking_reason: Rolled back to SA draft generation from approved requirement-001.
+    blocking_reason: Architecture draft is awaiting owner review and approval.
     activated_at: null
 
   tickets:

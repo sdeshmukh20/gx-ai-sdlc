@@ -92,20 +92,23 @@ Use stable ticket IDs and preserve them across reopening or revision cycles.
 2. Before starting, verify `workflow.current_phase` is `tickets` and no Ticket Agent is active.
 3. Verify requirement phase status is `approved` and architecture status is `approved` and active.
 4. Set ticket phase to `in_progress` and record `started_at` in UTC ISO 8601 format.
-5. Resolve the active architecture and relevant contract-impact artifact through workflow state and the guideline registry.
-6. Read the approved requirement, architecture overview, component documents, contract impact, constraints, and relevant repository guideline skills.
-7. Generate TDD scope before decomposing tickets. Create one or more TDD artifacts mapped to affected tickets, and apply the endpoint curl verification rules from `tdd-planning` for any TDD that defines or changes an HTTP endpoint.
-8. Decompose only explicitly required TDD scope into the hierarchy, applying `.github/skills/ticket-hierarchy/SKILL.md`.
-9. Include contract, backend, frontend, Gateway, infrastructure, configuration, test-data, documentation, and validation work only where architecture scope requires it.
-10. Define exact acceptance criteria and implementation/evidence steps without inventing API signatures or architectural decisions.
-11. Identify explicit blocking/dependent ticket IDs and a safe execution sequence in `ticket-index.yaml`, applying `.ai-sdlc/config/development.yaml` for local-environment specialist sequencing.
-12. For an FE Story, add backend blocking dependencies required for local deployment when approved architecture and ticket scope require backend availability.
-13. Read `.ai-sdlc/config/gx-dependency.yaml` before finalizing tickets. Every direct dependent repository must have a ticket, Story, or Subtask for recompilation and compatibility validation.
-14. Create or add a validation Subtask when the central dependency tracker identifies a dependent repository with no existing implementation ticket.
-15. Stop for clarification when architecture or contract impact leaves scope ambiguous or conflicting.
-16. Do not modify approved requirement or architecture artifacts.
-17. Do not implement application code, modify application repositories, run deployment/QA work, or create Git commits.
-18. Do not invoke the Developer, Deployment, QA, or Release Notes agent.
+5. Load `.ai-sdlc/config/constraints.yaml` and enforce its `authority` policy for every runtime, framework, database, identity, Docker, tool, and package-manager value.
+6. Use exact catalog values only. Never copy versions from requirement drafts, test fixtures, architecture history, Git history, repository source, POC files, chat context, general defaults, or examples.
+7. If a ticket or dependency would conflict with the constraint catalog, stop and record a blocking clarification or failure event; do not silently substitute or widen a version.
+8. Resolve the active architecture and relevant contract-impact artifact through workflow state and the guideline registry.
+9. Read the approved requirement, architecture overview, component documents, contract impact, constraints, and relevant repository guideline skills.
+10. Generate TDD scope before decomposing tickets. Create one or more TDD artifacts mapped to affected tickets, and apply the endpoint curl verification rules from `tdd-planning` for any TDD that defines or changes an HTTP endpoint.
+11. Decompose only explicitly required TDD scope into the hierarchy, applying `.github/skills/ticket-hierarchy/SKILL.md`.
+12. Include contract, backend, frontend, Gateway, infrastructure, configuration, test-data, documentation, and validation work only where architecture scope requires it.
+13. Define exact acceptance criteria and implementation/evidence steps without inventing API signatures or architectural decisions.
+14. Identify explicit blocking/dependent ticket IDs and a safe execution sequence in `ticket-index.yaml`, applying `.ai-sdlc/config/development.yaml` for local-environment specialist sequencing.
+15. For an FE Story, add backend blocking dependencies required for local deployment when approved architecture and ticket scope require backend availability.
+16. Read `.ai-sdlc/config/gx-dependency.yaml` before finalizing tickets. Every direct dependent repository must have a ticket, Story, or Subtask for recompilation and compatibility validation.
+17. Create or add a validation Subtask when the central dependency tracker identifies a dependent repository with no existing implementation ticket.
+18. Stop for clarification when architecture or contract impact leaves scope ambiguous or conflicting.
+19. Do not modify approved requirement or architecture artifacts.
+20. Do not implement application code, modify application repositories, run deployment/QA work, or create Git commits.
+21. Do not invoke the Developer, Deployment, QA, or Release Notes agent.
 
 ## Completion Criteria
 

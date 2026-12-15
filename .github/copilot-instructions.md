@@ -56,8 +56,12 @@ Natural-language requests such as the following are supported:
 
 ## Project Constraints
 
-- Project constraints are authoritative in `.ai-sdlc/config/constraints.yaml`.
-- Do not copy runtime, framework, database, or Docker versions into agent instructions or guideline documents.
+- `.ai-sdlc/config/constraints.yaml` is the centralized, approved, single source of truth for runtime, framework, database, identity, Docker, tool, and package-manager constraints.
+- All SDLC agents must enforce the catalog's `authority.enforcement` and `authority.artifact_validation` policies.
+- Do not copy versions into requirement drafts, agent instructions, guidelines, architecture artifacts, tickets, or implementation files.
+- Never use test fixtures, prior architecture, Git history, repository source, POC files, chat context, or general defaults as version evidence.
+- Use exact values only; never infer, normalize, widen, upgrade, downgrade, or silently substitute versions.
+- Stop and record a blocking clarification or failure event for any catalog conflict. Do not create or approve a conflicting downstream artifact.
 
 ## Commit Message Requirements
 
