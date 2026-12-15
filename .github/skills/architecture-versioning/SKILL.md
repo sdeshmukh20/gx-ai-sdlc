@@ -60,3 +60,12 @@ disable-model-invocation: false
 - The tracker is the single source of truth for inter-repository dependencies among gx-prefixed application repositories.
 - Architecture Markdown may explain dependency rationale but must not duplicate structured repository dependency mappings.
 - When a solution changes or introduces a repository dependency, update the tracker and ensure each directly dependent repository has a ticket or validation Subtask.
+
+## Repository Source Verification
+
+- The SA agent must reference source code only from applicable GX repositories (`gx-*`) checked out on the `main` branch.
+- Before code review, verify the branch and working tree with read-only Git commands.
+- A branch mismatch is a blocking condition. Ask the owner to check out `main`; do not switch branches, create branches, merge, or reset repository state.
+- A dirty working tree is a blocking condition. Report staged, unstaged, and untracked entries with `git status --porcelain` and ask for owner direction.
+- The SA agent must not commit, stash, discard, revert, or make any other decision concerning uncommitted changes.
+- Excluded repositories outside application SDLC scope must not be used as application source references unless the owner explicitly requests framework or workspace maintenance.

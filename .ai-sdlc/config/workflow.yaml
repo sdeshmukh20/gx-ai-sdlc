@@ -78,7 +78,7 @@ repository_scope:
   excluded_repositories:
     - gx-ai-sdlc
     - gx-tick-talk
-  rule: These repositories contain AI-SDLC framework rules or workspace tooling only and are outside the application scope of Requirement, Architecture, Ticket, Development, Deployment, QA, and Release Notes agents.
+  rule: These repositories contain AI-SDLC framework rules or workspace tooling only and are outside the application SDLC scope.
   forbidden_actions:
     - code_changes
     - branch_creation
@@ -86,5 +86,18 @@ repository_scope:
     - application_dependencies
     - application_implementation
   owner_prompt_override: No agent may operate these repositories unless the owner explicitly requests direct framework or workspace work outside the SDLC application scope.
+  source_reference_policy:
+    owner_agent: sa-agent
+    applicable_repository_pattern: gx-*
+    required_branch: main
+    verification: "Use read-only Git commands to verify the checked-out branch and working-tree status before the sa-agent reads repository code."
+    prohibited_agent_actions:
+      - checkout_or_switch_branches
+      - commit_changes
+      - stash_changes
+      - discard_changes
+      - modify_uncommitted_changes
+    branch_mismatch_action: stop_and_ask_owner_to_checkout_main
+    dirty_worktree_action: highlight_changes_and_stop_without_deciding
 gx_dependencies:
   catalog: .ai-sdlc/config/gx-dependency.yaml
