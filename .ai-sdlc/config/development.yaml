@@ -139,12 +139,6 @@ approval_gates:
   pull_request: ask_before_pull_request
   merge: PR reviewer; developer agent must not merge
 
-unresolved_decisions:
-  - id: TICKET-003-local-backend-dependency
-    finding: TICKET-003 currently has no dependency entry in ticket-index.yaml for TICKET-002.
-    recommendation: Add TICKET-002 as a BLOCKS dependency requiring local backend deployment evidence before TICKET-003 starts.
-    approved_ticket_artifact_change: false
-
 ticket_coordinator:
   agent: Development Coordinator
   responsibility: Choose one eligible ticket from ticket-index.yaml and assign it to exactly one specialist agent.
