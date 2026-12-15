@@ -149,3 +149,5 @@ ticket_coordinator:
   agent: Development Coordinator
   responsibility: Choose one eligible ticket from ticket-index.yaml and assign it to exactly one specialist agent.
   must_not_implement: true
+
+repository_scope: .ai-sdlc/config/workflow.yaml#repository_scope

@@ -2,6 +2,10 @@
 
 ## Workflow Authority
 
+- Repository scope is centralized in `.ai-sdlc/config/workflow.yaml` under `repository_scope`.
+- All SDLC agents must read and enforce `repository_scope` before processing a repository or creating an application artifact.
+- Excluded repositories may be operated only for direct owner-requested framework or workspace maintenance outside the application SDLC scope.
+- No agent may create application branches, dependencies, tickets, or code changes in excluded repositories.
 - The application workflow is tracked only in `.ai-sdlc/state/workflow-state.yaml`.
 - Framework implementation is tracked only in `.ai-sdlc/state/framework-state.yaml`.
 - Workflow configuration is defined in `.ai-sdlc/config/workflow.yaml`.

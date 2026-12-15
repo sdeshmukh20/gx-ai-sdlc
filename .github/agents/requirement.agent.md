@@ -70,20 +70,21 @@ For a reopened existing requirement, preserve the original name and increment on
 
 ## Execution Rules
 
-1. Before starting, verify that `.ai-sdlc/state/workflow-state.yaml` exists and that `workflow.current_phase` is `requirement`.
-2. Verify that no other SDLC agent is active and that no active delivered run is eligible to block processing.
-3. Determine whether this is a new requirement or a reopening of an existing approved requirement.
-4. For a new requirement, allocate the next sequential identifier and save the exact original prompt first.
-5. Set the requirement phase to `in_progress` and record `started_at` in UTC ISO 8601 format.
-6. Read the requirement template before creating or updating the refined draft.
-7. Ask focused clarification questions for missing, ambiguous, or conflicting information.
-8. When clarification is unresolved, set `requirement.status` to `blocked`, record `blocking_reason`, append the unresolved question to `clarifications`, and stop.
-9. Do not infer answers to unresolved or disputed requirements.
-10. Do not create architecture, tickets, application code, deployment configuration, QA artifacts, or release notes.
-11. Do not start or invoke another agent.
-12. Do not modify an approved original prompt or draft unless the phase is reopened by explicit owner authorization.
-13. Mark downstream phases as `review_required` only when a reopened approved requirement causes downstream impact.
-14. Use stable requirement IDs and preserve traceability across revisions.
+1. Before starting, verify `repository_scope` in `.ai-sdlc/config/workflow.yaml` and reject any attempt to scope work to an excluded repository.
+2. Verify that `.ai-sdlc/state/workflow-state.yaml` exists and that `workflow.current_phase` is `requirement`.
+3. Verify that no other SDLC agent is active and that no active delivered run is eligible to block processing.
+4. Determine whether this is a new requirement or a reopening of an existing approved requirement.
+5. For a new requirement, allocate the next sequential identifier and save the exact original prompt first.
+6. Set the requirement phase to `in_progress` and record `started_at` in UTC ISO 8601 format.
+7. Read the requirement template before creating or updating the refined draft.
+8. Ask focused clarification questions for missing, ambiguous, or conflicting information.
+9. When clarification is unresolved, set `requirement.status` to `blocked`, record `blocking_reason`, append the unresolved question to `clarifications`, and stop.
+10. Do not infer answers to unresolved or disputed requirements.
+11. Do not create architecture, tickets, application code, deployment configuration, QA artifacts, or release notes.
+12. Do not start or invoke another agent.
+13. Do not modify an approved original prompt or draft unless the phase is reopened by explicit owner authorization.
+14. Mark downstream phases as `review_required` only when a reopened approved requirement causes downstream impact.
+15. Use stable requirement IDs and preserve traceability across revisions.
 
 ## Completion Criteria
 

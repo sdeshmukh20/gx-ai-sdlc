@@ -74,3 +74,15 @@ enforcement: local_commit_msg_hook
 remote_events: none
 ticket_lifecycle:
   catalog: .ai-sdlc/config/ticket-lifecycle.yaml
+repository_scope:
+  excluded_repositories:
+    - gx-ai-sdlc
+    - gx-tick-talk
+  rule: These repositories contain AI-SDLC framework rules or workspace tooling only and are outside the application scope of Requirement, Architecture, Ticket, Development, Deployment, QA, and Release Notes agents.
+  forbidden_actions:
+    - code_changes
+    - branch_creation
+    - ticket_processing
+    - application_dependencies
+    - application_implementation
+  owner_prompt_override: No agent may operate these repositories unless the owner explicitly requests direct framework or workspace work outside the SDLC application scope.

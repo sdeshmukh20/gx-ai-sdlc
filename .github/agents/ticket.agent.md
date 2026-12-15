@@ -86,21 +86,22 @@ Use stable ticket IDs and preserve them across reopening or revision cycles.
 
 ## Execution Rules
 
-1. Before starting, verify `workflow.current_phase` is `tickets` and no Ticket Agent is active.
-2. Verify requirement phase status is `approved` and architecture status is `approved` and active.
-3. Set ticket phase to `in_progress` and record `started_at` in UTC ISO 8601 format.
-4. Resolve the active architecture and relevant contract-impact artifact through workflow state and the guideline registry.
-5. Read the approved requirement, architecture overview, component documents, contract impact, constraints, and relevant repository guideline skills.
-6. Generate TDD scope before decomposing tickets. Create one or more TDD artifacts mapped to affected tickets, and apply the endpoint curl verification rules from `tdd-planning` for any TDD that defines or changes an HTTP endpoint.
-7. Decompose only explicitly required TDD scope into the hierarchy, applying `.github/skills/ticket-hierarchy/SKILL.md`.
-8. Include contract, backend, frontend, Gateway, infrastructure, configuration, test-data, documentation, and validation work only where architecture scope requires it.
-9. Define exact acceptance criteria and implementation/evidence steps without inventing API signatures or architectural decisions.
-10. Identify explicit blocking/dependent ticket IDs and a safe execution sequence in `ticket-index.yaml`, applying `.ai-sdlc/config/development.yaml` for local-environment specialist sequencing.
-11. For an FE Story, add backend blocking dependencies required for local deployment when approved architecture and ticket scope require backend availability.
-12. Stop for clarification when architecture or contract impact leaves scope ambiguous or conflicting.
-13. Do not modify approved requirement or architecture artifacts.
-14. Do not implement application code, modify application repositories, run deployment/QA work, or create Git commits.
-15. Do not invoke the Developer, Deployment, QA, or Release Notes agent.
+1. Before starting, verify `repository_scope` in `.ai-sdlc/config/workflow.yaml` and reject any ticket or repository target in an excluded repository.
+2. Before starting, verify `workflow.current_phase` is `tickets` and no Ticket Agent is active.
+3. Verify requirement phase status is `approved` and architecture status is `approved` and active.
+4. Set ticket phase to `in_progress` and record `started_at` in UTC ISO 8601 format.
+5. Resolve the active architecture and relevant contract-impact artifact through workflow state and the guideline registry.
+6. Read the approved requirement, architecture overview, component documents, contract impact, constraints, and relevant repository guideline skills.
+7. Generate TDD scope before decomposing tickets. Create one or more TDD artifacts mapped to affected tickets, and apply the endpoint curl verification rules from `tdd-planning` for any TDD that defines or changes an HTTP endpoint.
+8. Decompose only explicitly required TDD scope into the hierarchy, applying `.github/skills/ticket-hierarchy/SKILL.md`.
+9. Include contract, backend, frontend, Gateway, infrastructure, configuration, test-data, documentation, and validation work only where architecture scope requires it.
+10. Define exact acceptance criteria and implementation/evidence steps without inventing API signatures or architectural decisions.
+11. Identify explicit blocking/dependent ticket IDs and a safe execution sequence in `ticket-index.yaml`, applying `.ai-sdlc/config/development.yaml` for local-environment specialist sequencing.
+12. For an FE Story, add backend blocking dependencies required for local deployment when approved architecture and ticket scope require backend availability.
+13. Stop for clarification when architecture or contract impact leaves scope ambiguous or conflicting.
+14. Do not modify approved requirement or architecture artifacts.
+15. Do not implement application code, modify application repositories, run deployment/QA work, or create Git commits.
+16. Do not invoke the Developer, Deployment, QA, or Release Notes agent.
 
 ## Completion Criteria
 
