@@ -10,9 +10,7 @@
 ## Runtime and Repository
 
 - Repository: `gx-bank-ui`
-- Runtime: browser-only
-- TypeScript, Node.js 20.11.1, npm 10.2.4
-- React, Vite, Playwright
+- Runtime and build values: read `.ai-sdlc/config/constraints.yaml`.
 - Nginx static serving
 - Host port: 5173
 
@@ -20,7 +18,7 @@
 
 - Contract artifact: `com.gx:gx-lib-api-account:1.0.0`
 - JAR resource: `openapi/gx-api-account.yaml`
-- Frontend generator: OpenAPI Generator CLI 7.14.0
+- Frontend generator: read `.ai-sdlc/config/constraints.yaml`.
 - Generated SDK: `src/api/generated/`
 - Do not commit generated SDK sources.
 - Fail builds when contract resolution or SDK compilation fails.

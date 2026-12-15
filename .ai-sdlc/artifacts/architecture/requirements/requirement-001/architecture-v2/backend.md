@@ -11,17 +11,14 @@
 
 - Backend repository: `gx-api-account`
 - Contract repository: `gx-lib-api-account`
-- Spring Boot: 3.5.7
-- Spring Cloud: 2025.0.1
-- Maven: 3.8.8
-- Java runtime and Docker base image: read `.ai-sdlc/config/constraints.yaml`.
+- Runtime and build values: read `.ai-sdlc/config/constraints.yaml`.
 - Backend port: 8081 internal; host exposure only for approved debugging
 
 ## API Contract
 
 - Artifact: `com.gx:gx-lib-api-account:1.0.0`
 - JAR resource: `openapi/gx-api-account.yaml`
-- Java generator: OpenAPI Generator Maven Plugin 7.16.0
+- Java generator: read `.ai-sdlc/config/constraints.yaml`.
 - API package: `com.gx.accountservice.api`
 - Model package: `com.gx.accountservice.model`
 - Controllers implement generated interfaces.

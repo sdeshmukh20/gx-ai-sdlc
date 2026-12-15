@@ -1,13 +1,13 @@
 ---
 name: developer-guidelines
-description: "Apply promoted GX POC development guidelines. Use for repository naming, shared REST and Gateway principles, build commands, cross-repository troubleshooting, and component guideline selection."
+description: "Apply approved GX development guidelines. Use for repository naming, shared REST and Gateway principles, build commands, cross-repository troubleshooting, and component guideline selection."
 user-invocable: false
 disable-model-invocation: false
 ---
 
 # GX Developer Guidelines
 
-These guidelines are promoted POC findings and approved AI-SDLC development standards.
+These guidelines are approved AI-SDLC development standards for GX repositories.
 
 ## Repository Naming
 
@@ -24,8 +24,7 @@ These guidelines are promoted POC findings and approved AI-SDLC development stan
 - Backend and frontend communicate through REST/JSON and Spring Cloud Gateway.
 - Backend services do not access another backend service's database.
 - OpenAPI contracts are the shared API source of truth.
-- Read `.ai-sdlc/config/constraints.yaml` for approved Java and Docker runtime values.
-- POC findings may provide evidence but do not override the current constraint catalog.
+- Read `.ai-sdlc/config/constraints.yaml` for approved runtime and Docker values.
 - Generated files are reproducible build outputs and must not be manually edited.
 - Cross-repository troubleshooting uses `request-id` and OpenTelemetry trace/span identifiers.
 - Follow the approved architecture for observability scope.

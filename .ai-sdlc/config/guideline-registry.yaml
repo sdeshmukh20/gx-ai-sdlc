@@ -16,17 +16,12 @@ repositories:
   gx-infra:
     - .github/skills/infrastructure-guidelines/SKILL.md
 
-approved_evidence:
-  - .ai-sdlc/artifacts/poc/poc-findings.md
-
 authority_order:
   - workflow_state
   - approved_requirement
   - approved_architecture
   - project_constraints
   - guideline_skills
-  - approved_poc_evidence
-  - poc_repository_code
 
 architecture_artifacts:
   resolution: workflow-state architecture section

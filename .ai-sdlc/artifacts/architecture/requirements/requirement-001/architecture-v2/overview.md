@@ -30,15 +30,14 @@ Build `gx-bank-ui`, a browser-visible GX Bank home-page dashboard that anonymous
 
 For architecture-v2, Micrometer, Grafana, Prometheus, Tempo, and OTLP collector implementation are excluded.
 
-OpenTelemetry integration must not be committed as implemented until included in an approved architecture version. POC evidence and the registry-certificate limitation are recorded in `.ai-sdlc/artifacts/poc/poc-findings.md`.
+OpenTelemetry integration must not be committed as implemented until included in an approved architecture version. The registry-certificate limitation remains excluded until explicitly resolved.
 
 ## API Contract
 
 - Artifact: `com.gx:gx-lib-api-account:1.0.0`
 - JAR resource: `openapi/gx-api-account.yaml`
 - Publishing: GitHub Packages
-- Backend generator: OpenAPI Generator Maven Plugin `7.16.0`
-- Frontend generator: OpenAPI Generator CLI `7.14.0`
+- Generator versions: read `.ai-sdlc/config/constraints.yaml`.
 - Generated SDK: `src/api/generated/`
 - Exact contract versions are required.
 

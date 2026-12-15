@@ -14,7 +14,7 @@ Applies to `gx-lib-api-*` repositories.
 - Repository: `gx-lib-api-<name>`.
 - Maven artifact: `gx-lib-api-<name>`.
 - Maven coordinates: `com.gx:gx-lib-api-<name>:<exact-version>`.
-- Initial POC account contract: `com.gx:gx-lib-api-account:1.0.0`.
+- Initial account contract: `com.gx:gx-lib-api-account:1.0.0`.
 
 ## Project Structure
 
@@ -57,7 +57,7 @@ src/test/resources/
 
 ## Publishing
 
-- Publish to the approved Maven repository, initially GitHub Packages for POC.
+- Publish to the approved Maven repository configured for the GX workspace.
 - Store credentials only in environment variables or build secrets.
 - Never commit Maven credentials.
 

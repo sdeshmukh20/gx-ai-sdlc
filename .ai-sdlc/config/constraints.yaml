@@ -7,13 +7,14 @@ approval:
 backend:
   java: "17.0.17"
   java_distribution: "Zulu"
-  spring_boot: "3.5.x"
+  spring_boot: "3.5.7"
   spring_cloud: "2025.0.1"
   spring_cloud_gateway: true
   maven: "3.8.8"
   database: "MySQL 8.0.44"
   keycloak: "26.0.5"
   authentication: "OIDC bearer-token"
+  openapi_generator_java: "7.16.0"
 
 frontend:
   language: "TypeScript"
@@ -23,6 +24,7 @@ frontend:
   build_tool: "Vite"
   browser_testing: "Playwright"
   authentication: "OIDC Authorization Code Flow with PKCE"
+  openapi_generator_cli: "7.14.0"
 
 infrastructure:
   docker_engine: "29.1.1"

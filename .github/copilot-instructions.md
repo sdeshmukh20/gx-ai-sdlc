@@ -97,15 +97,9 @@ Natural-language requests such as the following are supported:
 - Update `.ai-sdlc/artifacts/architecture/architecture-current.md` only after explicit architecture approval and activation instruction.
 - Never perform Git branch, tag, merge, commit, or push operations as part of Solution Architecture work.
 
-## Promoted POC Guidelines
+## Guidance Authority
 
 - Read `.ai-sdlc/config/guideline-registry.yaml` to resolve shared and repository-specific development guidelines.
 - Load `.github/skills/developer-guidelines/SKILL.md` for shared GX repository rules.
-- Load only relevant repository guideline skills for the component being designed or implemented.
-- Load `.ai-sdlc/artifacts/poc/poc-findings.md` as approved POC evidence, not as a substitute for approved architecture.
+- Load only relevant repository guideline skills for the component being implemented.
 - Runtime and Docker image values are loaded only from `.ai-sdlc/config/constraints.yaml`.
-
-## Dependency Management
-
-- Inter-repository dependencies are centralized in `.ai-sdlc/config/gx-dependency.yaml` and maintained by the sa-agent.
-- All SDLC agents must read the dependency tracker instead of maintaining separate repository dependency mappings.

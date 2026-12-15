@@ -17,7 +17,7 @@ Local Docker Compose deployment for `gx-bank-ui`, `gx-gateway`, and `gx-api-acco
 ## Runtime Constraint
 
 - Read `.ai-sdlc/config/constraints.yaml` for the approved Java runtime and Java Docker base image.
-- The approved values supersede POC-only historical versions and require no separate container-image verification.
+- The approved values in constraints.yaml are authoritative and require no separate historical verification.
 
 ## Backend Host Exposure
 
@@ -31,7 +31,7 @@ Use one application network for frontend, Gateway, and backend containers.
 
 ## Observability Scope
 
-Observability implementation is excluded by architecture-v2. POC verification evidence and the registry-certificate limitation are recorded in `.ai-sdlc/artifacts/poc/poc-findings.md`; no POC-only implementation is included in this architecture.
+Observability implementation is excluded by architecture-v2. The Docker registry certificate limitation remains recorded in this architecture scope and no excluded container is implemented.
 
 ## Health and Startup
 

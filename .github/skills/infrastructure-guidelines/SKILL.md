@@ -45,7 +45,7 @@ grafana/
 ## Java Runtime
 
 - Read `.ai-sdlc/config/constraints.yaml` for the approved Java runtime and Docker base image.
-- POC runtime and Docker details are evidence only; the constraint catalog is authoritative.
+- The constraint catalog is the only authority for runtime and Docker base image values.
 
 ## Configuration
 
@@ -55,8 +55,7 @@ grafana/
 
 ## Observability
 
-- Read observability scope from the approved architecture.
-- Use `.ai-sdlc/artifacts/poc/poc-findings.md` only for POC evidence.
+- Use approved architecture scope for observability decisions.
 - Do not enable blocked or unapproved container components without explicit approval.
 
 ## Persistence

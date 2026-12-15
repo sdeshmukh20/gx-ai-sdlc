@@ -41,7 +41,7 @@ src/main/resources/application.yml
 - Gateway owns CORS for browser traffic.
 - Do not configure duplicate CORS annotations in backend controllers.
 - Allow environment-specific frontend origins.
-- Public POC allows `GET` and `OPTIONS`.
+- Public routes allow `GET` and `OPTIONS` only when approved by architecture.
 
 ## Security
 
