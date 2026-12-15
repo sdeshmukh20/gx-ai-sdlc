@@ -4,9 +4,9 @@ workflow:
   id: ai-sdlc-local
   status: development-in-progress
   current_phase: development
-  active_agent: fe-developer
+  active_agent: infra-developer
   last_completed_phase: tickets
-  last_event_at: "2026-12-16T00:00:00Z"
+  last_event_at: "2026-12-16T22:10:00Z"
 
 phases:
   requirement:
@@ -67,10 +67,10 @@ phases:
     reopened: false
     downstream_review_required: false
     blocking_reason: null
-    assigned_ticket_id: TICKET-005
-    specialist_agent: FE
+    assigned_ticket_id: TICKET-006
+    specialist_agent: INFRA
     ticket_status: DEPLOYED
-    evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-005-evidence.md
+    evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-006-evidence.md
 
   deployment:
     status: deployed
@@ -135,7 +135,25 @@ clarifications:
     status: resolved
     resolution: Static until redeployment
 
-failure_events: []
+failure_events:
+  - event: ticket-006-build-blocked
+    requirement_id: requirement-001
+    ticket_id: TICKET-006
+    phase: development
+    occurred_at: "2026-12-16T21:45:00Z"
+    status: IN_PROGRESS
+    reason: Docker Engine could not verify Docker Hub TLS certificate while pulling node:20.11.1-bookworm-slim
+    evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-006-evidence.md
+    resolution: Owner or environment approval is required to restore Docker Desktop registry trust or authorize an exact approved runtime source
+  - event: ticket-006-engine-version-blocked
+    requirement_id: requirement-001
+    ticket_id: TICKET-006
+    phase: development
+    occurred_at: "2026-12-16T22:10:00Z"
+    status: IN_PROGRESS
+    reason: Docker Desktop restart restored Docker Hub TLS trust but Docker Engine changed from 27.4.0 to 29.4.3, conflicting with the exact constraints catalog.
+    evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-006-evidence.md
+    resolution: Resolved by restoring Docker context colima with Engine 27.4.0; context constraint is now explicitly approved and cataloged.
 approval_events:
   - event: requirement-001-approved
     requirement_id: requirement-001
@@ -225,3 +243,31 @@ approval_events:
     pr_number: 1
     pr_merge_commit: a846d4d751d481238b3977eaf1e18d57daee0d4b
     evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-005-evidence.md
+  - event: ticket-006-blocked
+    requirement_id: requirement-001
+    phase: development
+    approved_by: owner
+    approved_at: "2026-12-16T21:45:00Z"
+    ticket_id: TICKET-006
+    status: in_progress
+    reason: Build blocked due to dependency on INFRA changes in TICKET-007
+  - event: docker-context-colima-approved
+    requirement_id: requirement-001
+    phase: constraints
+    approved_by: owner
+    approved_at: "2026-12-16T22:30:00Z"
+    docker_context: colima
+    docker_engine: "27.4.0"
+    docker_cli: "29.1.1"
+    docker_compose: "2.39.2"
+    reason: Preserve exact Docker Engine 27.4.0 and existing Colima image cache
+  - event: ticket-006-deployed
+    requirement_id: requirement-001
+    phase: deployment
+    approved_by: owner
+    approved_at: "2026-12-16T22:05:00Z"
+    ticket_id: TICKET-006
+    status: deployed
+    pr_number: 1
+    pr_merge_commit: fbdb4a34e60b3148f4fe23d78df6fae3b54a5bd4
+    evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-006-evidence.md

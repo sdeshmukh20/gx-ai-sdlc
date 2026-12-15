@@ -16,7 +16,7 @@ Deploy the five selected GX repositories for local execution: `gx-lib-api-accoun
 - Publish only frontend and Gateway host ports. Do not publish the backend service port directly.
 - Build Java applications using `pocimg-base-java:17-jre-curl`.
 
-The approved Docker constraint values are Docker Engine `27.4.0`, Docker CLI `29.1.1`, Docker Compose `2.39.2`, Java base image `pocimg-base-java:17-jre-curl`, and MySQL `8.0.44`.
+The approved Docker constraint values are Docker context `colima`, Docker Engine `27.4.0`, Docker CLI `29.1.1`, Docker Compose `2.39.2`, Java base image `pocimg-base-java:17-jre-curl`, and MySQL `8.0.44`.
 
 ## Networks
 

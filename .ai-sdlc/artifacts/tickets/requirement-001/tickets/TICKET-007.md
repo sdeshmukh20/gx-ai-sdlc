@@ -34,7 +34,7 @@ The Story must:
 ## Prerequisites
 
 - Architecture-v1 approved and activated.
-- Docker Engine `27.4.0`, Docker CLI `29.1.1`, and Docker Compose `2.39.2` constraints apply.
+- Docker context `colima`, Docker Engine `27.4.0`, Docker CLI `29.1.1`, and Docker Compose `2.39.2` constraints apply.
 - TICKET-003 is the first component deployment consumer.
 - No MySQL, Keycloak, or observability dependency is required unless TICKET-003 TDD declares it.
 

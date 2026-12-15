@@ -6,7 +6,7 @@
 - Parent ticket: TICKET-001
 - Epic: TICKET-001
 - Repository/target: gx-infra
-- Status: BACKLOG
+- Status: DEPLOYED
 - Requirement ID: requirement-001
 - Architecture version: architecture-v1
 - TDD mapping: TDD-006
@@ -41,7 +41,7 @@ The infrastructure work must:
 - TICKET-003 at `DEV_DONE`.
 - TICKET-004 at `DEV_DONE`.
 - TICKET-005 at `DEV_DONE`.
-- Docker Engine `27.4.0`, Docker CLI `29.1.1`, Docker Compose `2.39.2`, and Java base image `pocimg-base-java:17-jre-curl` constraints apply.
+- Docker context `colima`, Docker Engine `27.4.0`, Docker CLI `29.1.1`, Docker Compose `2.39.2`, and Java base image `pocimg-base-java:17-jre-curl` constraints apply.
 
 ## Dependencies
 

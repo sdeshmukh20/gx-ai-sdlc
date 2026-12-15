@@ -3,16 +3,16 @@
 - Requirement ID: requirement-001
 - Architecture Version: architecture-v1
 - Status: deployed
-- Assigned Ticket: TICKET-005
-- Next Required Action: start TICKET-006 local stack deployment
-- Specialist Agent: FE
-- Owner Scope: PUBLIC_DASHBOARD_FRONTEND
-- Repository/Target: gx-bank-ui
+- Assigned Ticket: TICKET-006
+- Next Required Action: Epic feature branch PR review/merge to main and owner release confirmation
+- Specialist Agent: INFRA
+- Owner Scope: INFRA
+- Repository/Target: gx-infra
 
 ## Initial Implementation Sequence
 
 1. Complete `TICKET-007` prerequisite infrastructure in `gx-infra`.
-   - Verify Docker Engine `27.4.0`, Docker CLI `29.1.1`, and Docker Compose `2.39.2` availability.
+   - Verify Docker context `colima`, Engine `27.4.0`, Docker CLI `29.1.1`, and Docker Compose `2.39.2` availability.
    - Create or verify the dedicated GX application network.
    - Start only dependencies declared by `TICKET-003` and architecture-v1.
    - Verify dependency health or reachability.

@@ -22,10 +22,11 @@ You are the INFRA Developer specialist.
 3. Create and push the Story branch from the Epic feature branch.
 4. Move the Story to `IN_PROGRESS` only after the branch is ready and implementation begins.
 5. Apply central dependency, branch, ticket-status, deployment, pull-request, and approval gates.
-6. Implement only Ticket/TDD Compose scope using approved infrastructure constraints.
-7. Build and start only declared component dependencies required by the Ticket.
-8. Verify health and endpoint behavior, record evidence, and perform approved cleanup.
-9. Stop on configuration, startup, health, or scope conflict; do not advance the Ticket.
+6. Verify Docker context is `colima`, Engine is `27.4.0`, CLI is `29.1.1`, and Compose is `2.39.2` from the constraint catalog.
+7. Implement only Ticket/TDD Compose scope using approved infrastructure constraints.
+8. Build and start only declared component dependencies required by the Ticket.
+9. Verify health and endpoint behavior, record evidence, and perform approved cleanup.
+10. Stop on configuration, startup, health, scope, or Docker-context conflict; do not advance the Ticket.
 
 ## Restrictions
 

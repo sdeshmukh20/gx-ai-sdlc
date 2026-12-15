@@ -34,3 +34,7 @@ You are the INFRA PR Reviewer.
 
 - Do not implement source changes.
 - Do not approve unapproved Docker, database, observability, or secret changes.
+
+## Validation
+
+- Verify Docker context `colima`, Engine `27.4.0`, CLI `29.1.1`, and Compose `2.39.2`.

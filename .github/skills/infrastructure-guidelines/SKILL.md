@@ -95,3 +95,8 @@ timestamp=<ISO-8601> level=<LEVEL> service=<compose-service> container-id=<id> r
 - `ERROR`: container crash, required configuration missing, health failure, network failure, exporter failure, or persistent observability outage.
 
 Never log `.env` values, private keys, credentials, tokens, or secrets. Grafana, Prometheus, Tempo, and OTLP troubleshooting must include service name, container state, endpoint, status, and correlation IDs where available.
+
+## Docker Context
+
+- Docker operations must use the approved `docker_context` from the constraint catalog.
+- The Colima context uses Engine `27.4.0`; Docker Desktop contexts or other engines are not substitutes.
