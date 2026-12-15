@@ -104,3 +104,19 @@ repository_scope:
     dirty_worktree_action: highlight_changes_and_stop_without_deciding
 gx_dependencies:
   catalog: .ai-sdlc/config/gx-dependency.yaml
+ticket_agent_scope:
+  mutability: allowlist
+  allowed_mutations:
+    - .ai-sdlc/artifacts/tickets/requirement-NNN/ticket-plan.md
+    - .ai-sdlc/artifacts/tickets/requirement-NNN/ticket-index.yaml
+    - .ai-sdlc/artifacts/tickets/requirement-NNN/tickets/TICKET-NNN.md
+    - .ai-sdlc/artifacts/tickets/requirement-NNN/tdds/TDD-NNN.md
+    - .ai-sdlc/state/workflow-state.yaml phases.tickets
+  read_only:
+    - .ai-sdlc/artifacts/requirements/**
+    - .ai-sdlc/artifacts/architecture/**
+    - .ai-sdlc/config/**
+    - .ai-sdlc/state/framework-state.yaml
+    - .github/**
+    - application_repositories/**
+  rule: "The Ticket Agent may mutate only entries listed under ticket_agent_scope.allowed_mutations. Any file or folder outside this allowlist is read-only unless a phase-specific owner approval explicitly authorizes it."

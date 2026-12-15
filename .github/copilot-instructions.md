@@ -12,6 +12,11 @@
 - Read the applicable state file before starting work.
 - Never infer approval from a prior conversation or a general statement.
 
+## Agent Artifact Scope
+
+- `.ai-sdlc/config/workflow.yaml` centrally defines mutation allowlists and read-only boundaries for agents.
+- The Ticket Agent may mutate only `ticket_agent_scope.allowed_mutations`; everything else is read-only unless a phase-specific owner approval explicitly expands the scope.
+
 ## Sequential Execution
 
 - Only one SDLC agent may execute at a time.

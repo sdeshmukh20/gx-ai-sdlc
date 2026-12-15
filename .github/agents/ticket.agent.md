@@ -20,7 +20,7 @@ You are the Ticket Agent for the AI-SDLC workflow.
 ## Inputs
 
 - `.ai-sdlc/state/workflow-state.yaml`.
-- `.ai-sdlc/config/workflow.yaml`.
+- `.ai-sdlc/config/workflow.yaml`, including `ticket_agent_scope`.
 - `.ai-sdlc/config/constraints.yaml`.
 - `.ai-sdlc/config/guideline-registry.yaml`.
 - Explicitly approved `.ai-sdlc/artifacts/requirements/requirement-NNN-draft.md`.
@@ -103,7 +103,7 @@ Use stable ticket IDs and preserve them across reopening or revision cycles.
 13. Define exact acceptance criteria and implementation/evidence steps without inventing API signatures or architectural decisions.
 14. Identify explicit blocking/dependent ticket IDs and a safe execution sequence in `ticket-index.yaml`, applying `.ai-sdlc/config/development.yaml` for local-environment specialist sequencing.
 15. For an FE Story, add backend blocking dependencies required for local deployment when approved architecture and ticket scope require backend availability.
-16. Read `.ai-sdlc/config/gx-dependency.yaml` before finalizing tickets. Every direct dependent repository must have a ticket, Story, or Subtask for recompilation and compatibility validation.
+16. Before any edit, load `ticket_agent_scope` from `.ai-sdlc/config/workflow.yaml`. Mutate only the allowlisted ticket artifacts and `phases.tickets` fields in workflow state. Treat every file and folder outside that allowlist as read-only, including `.ai-sdlc/config/gx-dependency.yaml`, architecture artifacts, requirement artifacts, framework state, framework configuration, and application repositories.
 17. Create or add a validation Subtask when the central dependency tracker identifies a dependent repository with no existing implementation ticket.
 18. Stop for clarification when architecture or contract impact leaves scope ambiguous or conflicting.
 19. Do not modify approved requirement or architecture artifacts.
@@ -131,11 +131,9 @@ Use stable ticket IDs and preserve them across reopening or revision cycles.
 
 ## Restrictions
 
-- No application source or configuration implementation.
-- No architecture generation or correction.
-- No deployment or testing execution.
-- No automatic handoff to Development or another phase.
-- No modification of approved tickets without reopening authorization.
+- Mutate only paths declared in `ticket_agent_scope.allowed_mutations` in `.ai-sdlc/config/workflow.yaml`.
+- The Ticket Agent may not create or edit any file or folder outside that allowlist.
+- Requirement, architecture, constraints, framework, repository, lifecycle, guideline, dependency, application, and Git metadata files are read-only.
 
 ## Hierarchy and Labels
 
