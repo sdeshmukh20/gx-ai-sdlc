@@ -38,6 +38,7 @@ You are the Ticket Agent for the AI-SDLC workflow.
 - `.github/skills/ticket-contract-impact/SKILL.md`.
 - `.ai-sdlc/config/development.yaml`.
 - `.ai-sdlc/config/gx-dependency.yaml`.
+- `.ai-sdlc/config/repository-registry.yaml`.
 
 ## Ticket Hierarchy
 
@@ -87,7 +88,7 @@ Use stable ticket IDs and preserve them across reopening or revision cycles.
 
 ## Execution Rules
 
-1. Before starting, verify `repository_scope` in `.ai-sdlc/config/workflow.yaml` and reject any ticket or repository target in an excluded repository.
+1. Before starting, verify `repository_scope` in `.ai-sdlc/config/workflow.yaml`, resolve repository targets and exclusions from `.ai-sdlc/config/repository-registry.yaml`, and reject any ticket or repository target in an excluded repository.
 2. Before starting, verify `workflow.current_phase` is `tickets` and no Ticket Agent is active.
 3. Verify requirement phase status is `approved` and architecture status is `approved` and active.
 4. Set ticket phase to `in_progress` and record `started_at` in UTC ISO 8601 format.

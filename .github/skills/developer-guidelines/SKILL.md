@@ -55,3 +55,10 @@ Development ticket selection, specialist label ownership, Epic and Story branchi
 - `.ai-sdlc/config/development.yaml`
 
 This guide owns repository names, shared REST principles, component guideline selection, build commands, and cross-repository troubleshooting. It must not duplicate the central development workflow rules.
+
+## Repository Location and Exclusions
+
+- Resolve repository names and absolute paths from `.ai-sdlc/config/repository-registry.yaml`.
+- The application source root is `/Users/sdeshmukh/DEV/HEX-TASK/gx-ai-sdlc-workspace/code_base`.
+- `gx-ai-sdlc` is the framework repository and `gx-tick-talk` is workspace tooling; both are excluded from application development.
+- Reject repository names in the registry exclusions before branch, ticket, dependency, build, or implementation operations.

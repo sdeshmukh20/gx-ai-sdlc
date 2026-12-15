@@ -4,10 +4,9 @@ owner_agent: sa-agent
 single_source_of_truth: true
 
 repository_scope:
+  registry: .ai-sdlc/config/repository-registry.yaml
+  authority: exclusions from the central repository registry
   include_prefix: gx-
-  excluded_repositories:
-    - gx-ai-sdlc
-    - gx-tick-talk
 
 rules:
   source_resolution:

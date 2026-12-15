@@ -35,6 +35,7 @@ You are the Solution Architect Agent for the AI-SDLC workflow.
 - `.github/skills/developer-guidelines/SKILL.md`.
 - Relevant repository guideline skills resolved through the guideline registry.
 - `.ai-sdlc/config/gx-dependency.yaml`.
+- `.ai-sdlc/config/repository-registry.yaml`.
 
 ## Outputs
 
@@ -46,7 +47,7 @@ You are the Solution Architect Agent for the AI-SDLC workflow.
 
 ## Execution Rules
 
-1. Before starting, verify `repository_scope` in `.ai-sdlc/config/workflow.yaml` and reject any attempt to scope work to an excluded repository.
+1. Before starting, verify `repository_scope` in `.ai-sdlc/config/workflow.yaml`, resolve repository paths and exclusions from `.ai-sdlc/config/repository-registry.yaml`, and reject any attempt to scope work to an excluded repository.
 2. Before reading code from an applicable `gx-*` repository, verify its source-reference state using read-only Git commands:
    - The repository must be checked out on `main`.
    - The working tree must have no staged, unstaged, or untracked changes (`git status --porcelain` must be empty).

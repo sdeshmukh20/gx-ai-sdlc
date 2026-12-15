@@ -33,3 +33,5 @@ This is separate from the application SDLC because framework components may be i
 - Application workflow: initialized, awaiting the Requirement Agent implementation
 - Framework implementation: Steps 1 and 2 awaiting owner approval
 - No application code exists yet
+
+- Repository registry: `.ai-sdlc/config/repository-registry.yaml`

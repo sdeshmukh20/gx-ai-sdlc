@@ -1,0 +1,62 @@
+schema_version: 1
+status: approved
+
+workspace:
+  root: /Users/sdeshmukh/DEV/HEX-TASK/gx-ai-sdlc-workspace
+  ai_sdlc_repository:
+    name: gx-ai-sdlc
+    path: /Users/sdeshmukh/DEV/HEX-TASK/gx-ai-sdlc-workspace/gx-ai-sdlc
+  code_base:
+    path: /Users/sdeshmukh/DEV/HEX-TASK/gx-ai-sdlc-workspace/code_base
+
+resolution:
+  application_repository_root: ../code_base
+  absolute_path_policy: Use the absolute path below for local operations.
+  relative_path_policy: Relative paths are resolved from ai_sdlc_repository/path.
+
+exclusions:
+  rule: Excluded repositories are framework or workspace tooling repositories, not application source-code repositories.
+  owner_prompt_override: Direct framework or workspace work requires an explicit owner request outside the application SDLC.
+  repositories:
+    - name: gx-ai-sdlc
+      path: /Users/sdeshmukh/DEV/HEX-TASK/gx-ai-sdlc-workspace/gx-ai-sdlc
+      role: ai-sdlc-framework
+      forbidden_actions:
+        - application_code_changes
+        - application_branch_creation
+        - ticket_processing
+        - application_dependencies
+        - application_implementation
+    - name: gx-tick-talk
+      path: /Users/sdeshmukh/DEV/HEX-TASK/gx-ai-sdlc-workspace/code_base/gx-tick-talk
+      role: readonly-workspace-ticket-browser
+      forbidden_actions:
+        - application_code_changes
+        - application_branch_creation
+        - ticket_processing
+        - application_dependencies
+        - application_implementation
+
+application_repositories:
+  gx-lib-api-account:
+    path: /Users/sdeshmukh/DEV/HEX-TASK/gx-ai-sdlc-workspace/code_base/gx-lib-api-account
+    type: contract-library
+  gx-api-account:
+    path: /Users/sdeshmukh/DEV/HEX-TASK/gx-ai-sdlc-workspace/code_base/gx-api-account
+    type: backend-rest-service
+  gx-gateway:
+    path: /Users/sdeshmukh/DEV/HEX-TASK/gx-ai-sdlc-workspace/code_base/gx-gateway
+    type: gateway
+  gx-bank-ui:
+    path: /Users/sdeshmukh/DEV/HEX-TASK/gx-ai-sdlc-workspace/code_base/gx-bank-ui
+    type: frontend
+  gx-infra:
+    path: /Users/sdeshmukh/DEV/HEX-TASK/gx-ai-sdlc-workspace/code_base/gx-infra
+    type: infrastructure
+
+source_resolution:
+  - Resolve the repository name from the ticket Repository/Target or approved architecture.
+  - Reject repository names listed under exclusions before branch, ticket, dependency, or code operations.
+  - Resolve application repositories only through application_repositories.
+  - Before source access, verify applicable repositories are on main and the working tree is clean.
+  - Never infer or scan an excluded repository as application source code.

@@ -70,7 +70,7 @@ For a reopened existing requirement, preserve the original name and increment on
 
 ## Execution Rules
 
-1. Before starting, verify `repository_scope` in `.ai-sdlc/config/workflow.yaml` and reject any attempt to scope work to an excluded repository.
+1. Before starting, verify `repository_scope` in `.ai-sdlc/config/workflow.yaml`, resolve exclusions from `.ai-sdlc/config/repository-registry.yaml`, and reject any attempt to scope work to an excluded repository.
 2. Verify that `.ai-sdlc/state/workflow-state.yaml` exists and that `workflow.current_phase` is `requirement`.
 3. Verify that no other SDLC agent is active and that no active delivered run is eligible to block processing.
 4. Determine whether this is a new requirement or a reopening of an existing approved requirement.

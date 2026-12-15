@@ -103,3 +103,7 @@ Natural-language requests such as the following are supported:
 - Load `.github/skills/developer-guidelines/SKILL.md` for shared GX repository rules.
 - Load only relevant repository guideline skills for the component being implemented.
 - Runtime and Docker image values are loaded only from `.ai-sdlc/config/constraints.yaml`.
+
+## Repository Paths and Exclusions
+
+- Repository paths and source/exclusion classification are centralized in `.ai-sdlc/config/repository-registry.yaml`; `.ai-sdlc/config/workflow.yaml` is the workflow authority that points to it.

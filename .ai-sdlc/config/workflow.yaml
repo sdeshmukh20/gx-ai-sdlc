@@ -74,23 +74,23 @@ enforcement: local_commit_msg_hook
 remote_events: none
 ticket_lifecycle:
   catalog: .ai-sdlc/config/ticket-lifecycle.yaml
+repository_registry:
+  catalog: .ai-sdlc/config/repository-registry.yaml
 repository_scope:
-  excluded_repositories:
-    - gx-ai-sdlc
-    - gx-tick-talk
-  rule: These repositories contain AI-SDLC framework rules or workspace tooling only and are outside the application SDLC scope.
+  authoritative_registry: .ai-sdlc/config/repository-registry.yaml
+  rule: Exclusions are resolved from repository_registry/exclusions. Excluded repositories are framework or workspace tooling only and are outside the application SDLC scope.
   forbidden_actions:
     - code_changes
     - branch_creation
     - ticket_processing
     - application_dependencies
     - application_implementation
-  owner_prompt_override: No agent may operate these repositories unless the owner explicitly requests direct framework or workspace work outside the SDLC application scope.
+  owner_prompt_override: No agent may operate an excluded repository unless the owner explicitly requests direct framework or workspace work outside the SDLC application scope.
   source_reference_policy:
     owner_agent: sa-agent
     applicable_repository_pattern: gx-*
     required_branch: main
-    verification: "Use read-only Git commands to verify the checked-out branch and working-tree status before the sa-agent reads repository code."
+    verification: "Resolve the repository path through repository_registry, then use read-only Git commands to verify the checked-out branch and working-tree status before the sa-agent reads repository code."
     prohibited_agent_actions:
       - checkout_or_switch_branches
       - commit_changes
