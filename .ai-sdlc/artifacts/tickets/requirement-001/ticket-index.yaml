@@ -1,7 +1,7 @@
 schema_version: 1
 requirement_id: requirement-001
 architecture_version: architecture-v1
-status: approved
+status: reopened awaiting_set_approval
 sequential_ticket_approval:
   enabled: true
   approval_unit: complete_ticket_set
@@ -105,6 +105,22 @@ tickets:
     requirement_id: requirement-001
     architecture_version: architecture-v1
 
+  - ticket_id: TICKET-007
+    title: Prepare Local Docker Prerequisites
+    hierarchy_level: SUBTASK
+    labels:
+      - INFRA
+      - VALIDATION
+    primary_label: INFRA
+    repository: gx-infra
+    parent_ticket: TICKET-001
+    epic_id: TICKET-001
+    status: BACKLOG
+    tdd_ids:
+      - TDD-007
+    requirement_id: requirement-001
+    architecture_version: architecture-v1
+
 tdds:
   - tdd_id: TDD-001
     status: approved
@@ -136,6 +152,11 @@ tdds:
     ticket_ids:
       - TICKET-006
 
+  - tdd_id: TDD-007
+    status: approved
+    ticket_ids:
+      - TICKET-007
+
 dependencies:
   - blocking_ticket_id: TICKET-001
     relationship: ENABLES
@@ -145,6 +166,11 @@ dependencies:
   - blocking_ticket_id: TICKET-002
     relationship: BLOCKS
     required_state: approved
+    affected_ticket_id: TICKET-003
+
+  - blocking_ticket_id: TICKET-007
+    relationship: BLOCKS
+    required_state: CLOSED
     affected_ticket_id: TICKET-003
 
   - blocking_ticket_id: TICKET-003
@@ -180,6 +206,11 @@ dependencies:
   - blocking_ticket_id: TICKET-005
     relationship: BLOCKS
     required_state: DEV_DONE
+    affected_ticket_id: TICKET-006
+
+  - blocking_ticket_id: TICKET-007
+    relationship: BLOCKS
+    required_state: awaiting_approval
     affected_ticket_id: TICKET-006
 
 cycle_check:

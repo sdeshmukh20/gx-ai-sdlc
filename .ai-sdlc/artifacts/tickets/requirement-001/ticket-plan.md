@@ -137,3 +137,24 @@ TICKET-006 owns local Compose deployment for contract, frontend, Gateway, and ba
 Browser integration testing waits for TICKET-004 deployment; contract SDK development waits for TICKET-002 approval and artifact availability.
 
 No additional ticket or TDD is created in this planning pass.
+
+## Reopened Scope: TICKET-007
+
+- TICKET-007 is an INFRA Subtask under TICKET-001.
+- It verifies Docker Engine/Compose and creates the application network.
+- It starts only dependencies declared by TICKET-003.
+- TICKET-003 remains blocked until TICKET-007 is CLOSED.
+- TICKET-006 remains the full-stack local deployment Story.
+- No additional ticket or TDD is created beyond TICKET-007/TDD-007 in this pass.
+
+## TICKET-007 Approval
+
+- ID: TICKET-007
+- Status after approval: BACKLOG
+- Prerequisite state: OPEN pending closure evidence
+- Required closure state: CLOSED
+- Approved by: owner
+- Approved at: 2026-12-15T14:05:41Z
+- TDD: TDD-007
+
+TICKET-003 remains blocked until TICKET-007 is executed and CLOSED with Docker, network, dependency, and cleanup evidence.

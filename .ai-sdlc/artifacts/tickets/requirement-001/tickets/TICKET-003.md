@@ -40,6 +40,7 @@ The implementation must:
 - Contract artifact `com.gx:gx-lib-api-account:1.0.0` available and validated.
 - Architecture-v1 approved and activated.
 - Java `17.0.17` Zulu, Spring Boot `3.5.7`, Spring Cloud `2025.0.1`, Maven `3.8.8`, and OpenAPI Generator Java `7.16.0` constraints apply.
+- TICKET-007: Local Docker prerequisites must be CLOSED.
 
 ## Dependencies
 
@@ -48,6 +49,9 @@ The implementation must:
 - Required TICKET-002 state: approved and contract artifact available
 - Parent Epic: TICKET-001
 - Dependency cycle: none.
+- Blocking ticket: TICKET-007
+- Relationship: BLOCKS
+- Required TICKET-007 state: CLOSED
 
 ## Implementation Tasks
 
