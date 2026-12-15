@@ -6,7 +6,7 @@
 - Parent ticket: TICKET-001
 - Epic: TICKET-001
 - Repository/target: gx-infra
-- Status: BACKLOG
+- Status: DEPLOYED
 - Requirement ID: requirement-001
 - Architecture version: architecture-v1
 - TDD mapping: TDD-007
@@ -34,7 +34,7 @@ The Story must:
 ## Prerequisites
 
 - Architecture-v1 approved and activated.
-- Docker Engine `29.1.1` and Docker Compose `2.39.2` constraints apply.
+- Docker Engine `27.4.0`, Docker CLI `29.1.1`, and Docker Compose `2.39.2` constraints apply.
 - TICKET-003 is the first component deployment consumer.
 - No MySQL, Keycloak, or observability dependency is required unless TICKET-003 TDD declares it.
 

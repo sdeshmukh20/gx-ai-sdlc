@@ -6,7 +6,7 @@ workflow:
   current_phase: development
   active_agent: infra-developer
   last_completed_phase: tickets
-  last_event_at: "2026-12-15T00:00:00Z"
+  last_event_at: "2026-12-15T14:42:27Z"
 
 phases:
   requirement:
@@ -69,6 +69,8 @@ phases:
     blocking_reason: null
     assigned_ticket_id: TICKET-007
     specialist_agent: infra-developer
+    ticket_status: DEPLOYED
+    evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-007-evidence.md
 
   deployment:
     status: not_started

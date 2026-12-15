@@ -115,7 +115,7 @@ tickets:
     repository: gx-infra
     parent_ticket: TICKET-001
     epic_id: TICKET-001
-    status: BACKLOG
+    status: DEPLOYED
     assigned_specialist: INFRA
     assigned_agent: infra-developer
     assignment_status: assigned

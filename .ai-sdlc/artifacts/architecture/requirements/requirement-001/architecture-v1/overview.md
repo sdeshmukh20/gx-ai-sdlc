@@ -45,7 +45,7 @@ The contract, endpoint, and compatibility data are canonical in `api-contract-im
 - Node.js: `20.11.1`; npm: `10.2.4`.
 - React with Vite and TypeScript; Playwright for browser testing.
 - OpenAPI Generator Java: `7.16.0`; OpenAPI Generator CLI: `7.14.0`.
-- Docker Engine/CLI: `29.1.1`; Docker Compose: `2.39.2`.
+- Docker Engine: `27.4.0`; Docker CLI: `29.1.1`; Docker Compose: `2.39.2`.
 - Database: MySQL `8.0.44`; identity: Keycloak `26.0.5`.
 - Java base image: `pocimg-base-java:17-jre-curl`.
 

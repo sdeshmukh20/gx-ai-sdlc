@@ -12,7 +12,7 @@
 ## Initial Implementation Sequence
 
 1. Complete `TICKET-007` prerequisite infrastructure in `gx-infra`.
-   - Verify Docker Engine `29.1.1` and Docker Compose `2.39.2` availability.
+   - Verify Docker Engine `27.4.0`, Docker CLI `29.1.1`, and Docker Compose `2.39.2` availability.
    - Create or verify the dedicated GX application network.
    - Start only dependencies declared by `TICKET-003` and architecture-v1.
    - Verify dependency health or reachability.

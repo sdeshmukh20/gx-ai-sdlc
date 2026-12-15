@@ -27,7 +27,7 @@ frontend:
   openapi_generator_cli: "7.14.0"
 
 infrastructure:
-  docker_engine: "29.1.1"
+  docker_engine: "27.4.0"
   docker_cli: "29.1.1"
   docker_compose: "2.39.2"
   java_base_image: "pocimg-base-java:17-jre-curl"
