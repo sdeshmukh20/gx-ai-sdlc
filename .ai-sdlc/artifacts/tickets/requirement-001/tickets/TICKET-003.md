@@ -6,7 +6,7 @@
 - Parent ticket: TICKET-001
 - Epic: TICKET-001
 - Repository/target: gx-api-account
-- Status: DEV_DONE
+- Status: DEPLOYED
 - Requirement ID: requirement-001
 - Architecture version: architecture-v1
 - TDD mapping: TDD-003

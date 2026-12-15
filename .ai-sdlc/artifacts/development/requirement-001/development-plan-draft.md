@@ -2,10 +2,10 @@
 
 - Requirement ID: requirement-001
 - Architecture Version: architecture-v1
-- Status: assigned
-- Assigned Ticket: TICKET-003
-- Next Required Action: Handoff to BE specialist
-- Specialist Agent: BE
+- Status: assignment-ready
+- Assigned Ticket: null
+- Next Required Action: TICKET-004
+- Specialist Agent: GATEWAY
 - Repository/Target: gx-api-account
 
 ## Initial Implementation Sequence

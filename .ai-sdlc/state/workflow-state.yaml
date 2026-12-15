@@ -69,7 +69,7 @@ phases:
     blocking_reason: null
     assigned_ticket_id: TICKET-003
     specialist_agent: BE
-    ticket_status: DEV_DONE
+    ticket_status: DEPLOYED
     evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-003-evidence.md
     deployment_evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-003-deployment-evidence.md
     pr_number: 1
@@ -77,8 +77,8 @@ phases:
     docker_support_pr_number: 2
     docker_support_pr_merge_commit: 69c3bb5dbd488a60987c513afdca91dd1eaef655
     docker_evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-003-Docker-evidence.md
-    owner_deployment_confirmation_at: null
-    owner_deployment_confirmation_by: null
+    owner_deployment_confirmation_at: "2026-12-15T20:36:54Z"
+    owner_deployment_confirmation_by: owner
 
   deployment:
     status: not_started
