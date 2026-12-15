@@ -53,3 +53,10 @@ disable-model-invocation: false
 ## Contract Impact Template
 
 - Start `contract-impact.yaml` from `.ai-sdlc/templates/architecture/contract-impact.yaml`.
+
+## Repository Dependency Rule
+
+- The sa-agent owns `.ai-sdlc/config/gx-dependency.yaml`.
+- The tracker is the single source of truth for inter-repository dependencies among gx-prefixed application repositories.
+- Architecture Markdown may explain dependency rationale but must not duplicate structured repository dependency mappings.
+- When a solution changes or introduces a repository dependency, update the tracker and ensure each directly dependent repository has a ticket or validation Subtask.

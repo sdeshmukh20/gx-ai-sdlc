@@ -104,3 +104,8 @@ Natural-language requests such as the following are supported:
 - Load only relevant repository guideline skills for the component being designed or implemented.
 - Load `.ai-sdlc/artifacts/poc/poc-findings.md` as approved POC evidence, not as a substitute for approved architecture.
 - Runtime and Docker image values are loaded only from `.ai-sdlc/config/constraints.yaml`.
+
+## Dependency Management
+
+- Inter-repository dependencies are centralized in `.ai-sdlc/config/gx-dependency.yaml` and maintained by the sa-agent.
+- All SDLC agents must read the dependency tracker instead of maintaining separate repository dependency mappings.

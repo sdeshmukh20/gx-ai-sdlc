@@ -86,3 +86,5 @@ repository_scope:
     - application_dependencies
     - application_implementation
   owner_prompt_override: No agent may operate these repositories unless the owner explicitly requests direct framework or workspace work outside the SDLC application scope.
+gx_dependencies:
+  catalog: .ai-sdlc/config/gx-dependency.yaml

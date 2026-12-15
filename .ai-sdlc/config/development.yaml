@@ -151,3 +151,5 @@ ticket_coordinator:
   must_not_implement: true
 
 repository_scope: .ai-sdlc/config/workflow.yaml#repository_scope
+
+gx_dependencies: .ai-sdlc/config/gx-dependency.yaml

@@ -1,0 +1,78 @@
+schema_version: 1
+status: approved
+owner_agent: sa-agent
+single_source_of_truth: true
+
+repository_scope:
+  include_prefix: gx-
+  excluded_repositories:
+    - gx-ai-sdlc
+    - gx-tick-talk
+
+rules:
+  source_resolution:
+    - The sa-agent owns this tracker.
+    - Every solution draft must update this tracker before Architecture approval.
+    - When a repository changes, list every directly dependent repository.
+    - Each dependent repository must have a ticket Story or Subtask for compile and compatibility validation.
+    - Missing dependent work must be added as a Subtask rather than left implicit.
+  duplicate_policy:
+    - Architecture and ticket Markdown may explain dependency rationale.
+    - Markdown must not maintain structured repository dependency mappings.
+    - This YAML file is authoritative for repository dependency and validation ownership.
+
+requirements:
+  requirement-001:
+    architecture_version: architecture-v2
+    status: approved
+    repositories:
+      gx-lib-api-account:
+        role: shared-api-contract
+        contract:
+          maven_artifact: com.gx:gx-lib-api-account:1.0.0
+          resource: openapi/gx-api-account.yaml
+        directly_dependent_repositories:
+          - repository: gx-api-account
+            validation: compile_generated_java_and_contract_tests
+            ticket_id: TICKET-002
+            ticket_required: true
+          - repository: gx-bank-ui
+            validation: generate_sdk_compile_and_browser_validation
+            ticket_id: TICKET-003
+            ticket_required: true
+
+      gx-api-account:
+        role: backend-rest-service
+        directly_dependent_repositories:
+          - repository: gx-gateway
+            validation: compile_route_and_backend_integration
+            ticket_id: TICKET-004
+            ticket_required: true
+          - repository: gx-infra
+            validation: compose_health_and_backend_deployment_validation
+            ticket_id: TICKET-005
+            ticket_required: true
+
+      gx-gateway:
+        role: browser-facing-gateway
+        directly_dependent_repositories:
+          - repository: gx-bank-ui
+            validation: browser_gateway_integration_and_cors_validation
+            ticket_id: TICKET-003
+            ticket_required: true
+          - repository: gx-infra
+            validation: compose_gateway_route_and_health_validation
+            ticket_id: TICKET-005
+            ticket_required: true
+
+      gx-bank-ui:
+        role: browser-frontend
+        directly_dependent_repositories:
+          - repository: gx-infra
+            validation: compose_frontend_build_and_browser_validation
+            ticket_id: TICKET-005
+            ticket_required: true
+
+      gx-infra:
+        role: local-compose-infrastructure
+        directly_dependent_repositories: []

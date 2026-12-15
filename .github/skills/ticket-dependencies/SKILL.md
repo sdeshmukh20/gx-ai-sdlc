@@ -26,6 +26,8 @@ Every blocking relationship must include:
 - QA execution depends on deployment and implementation evidence.
 - For local-environment sequencing and specialist-agent restrictions, read `.ai-sdlc/config/development.yaml`; do not maintain a duplicate copy of those rules here.
 - The requirement-specific `ticket-index.yaml` is the dependency authority for ticket planning and agent assignment.
+- Repository dependency mappings are authoritative in `.ai-sdlc/config/gx-dependency.yaml`, owned and maintained by the sa-agent.
+- The Ticket Agent must create or map recompilation and compatibility validation work for every directly dependent repository.
 
 ## Validation
 
