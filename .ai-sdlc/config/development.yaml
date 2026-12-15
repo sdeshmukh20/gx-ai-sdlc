@@ -10,13 +10,13 @@ canonical_rule:
 execution:
   environment: local
   active_agent_limit: 1
-  active_specialist_types: [BE, FE, INFRA, QA]
+  active_specialist_types: [BE_API_SPEC, BE, FE, INFRA, QA]
   active_ticket_limit: 1
   ticket_selection:
     eligible_status: BACKLOG
     blocking_dependency_status: satisfied
     ticket_must_have_single_primary_component_label: true
-  lock_rule: Only one agent and one ticket may use the local environment at a time. BE, FE, INFRA, and QA agents must not run concurrently.
+  lock_rule: Only one agent and one ticket may use the local environment at a time. BE_API_SPEC, BE, FE, INFRA, and QA agents must not run concurrently.
   no_ticket_action: Stop and report that no eligible ticket is available.
   dependency_authority: .ai-sdlc/artifacts/tickets/requirement-NNN/ticket-index.yaml
   dependency_check: Resolve blocking dependencies from the requirement ticket-index.yaml before changing ticket status or starting work.
@@ -37,6 +37,9 @@ agents:
     repository_pattern: gx-gateway
     guideline: .github/skills/gateway-guidelines/SKILL.md
     owner: BE
+  BE_API_SPEC:
+    repository_pattern: gx-lib-api-*
+    guideline: .github/skills/contract-guidelines/SKILL.md
 
 shared_guidelines:
   registry: .ai-sdlc/config/guideline-registry.yaml
@@ -47,7 +50,7 @@ shared_guidelines:
 
 label_assignment:
   rule: Assign a Story to exactly one specialist from its one primary component label.
-  allowed_primary_labels: [BE, FE, INFRA, GATEWAY]
+  allowed_primary_labels: [BE_API_SPEC, BE, FE, INFRA, GATEWAY]
   GATEWAY_owner: BE
   multiple_labels: Escalate if a Story cannot be assigned to exactly one specialist; do not split scope implicitly.
 

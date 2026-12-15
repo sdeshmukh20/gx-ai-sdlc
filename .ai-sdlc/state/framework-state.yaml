@@ -108,6 +108,7 @@ steps:
       - .github/agents/be-developer.agent.md
       - .github/agents/fe-developer.agent.md
       - .github/agents/infra-developer.agent.md
+      - .github/agents/be-api-spec-developer.agent.md
       - .ai-sdlc/templates/development-summary.md
       - .ai-sdlc/config/development.yaml
     started_at: "2026-12-15T13:19:09Z"
