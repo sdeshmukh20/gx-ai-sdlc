@@ -91,20 +91,21 @@ Use stable ticket IDs and preserve them across reopening or revision cycles.
 1. Before starting, verify `repository_scope` in `.ai-sdlc/config/workflow.yaml`, resolve repository targets and exclusions from `.ai-sdlc/config/repository-registry.yaml`, and reject excluded repositories.
 2. Verify `workflow.current_phase` is `tickets`, requirement status is `approved`, and architecture status is `approved` and active.
 3. Set ticket phase to `in_progress` and record `started_at` in UTC ISO 8601 format.
-4. Load `ticket_agent_scope` from `.ai-sdlc/config/workflow.yaml`. Enforce its `mutability` and `sequential_ticket_approval` sections as central policy.
-5. Load `.ai-sdlc/config/constraints.yaml` and enforce its authority policy for all constraint values.
-6. Resolve active architecture, API contract impact, repository dependencies, guideline registry, and relevant component skills through workflow state.
-7. Generate TDD scope before decomposing explicit architecture scope into tickets.
-8. Create ticket artifacts only under the mutation allowlist and never create application or framework artifacts.
-9. Map repository gates to explicit Ticket dependencies and lifecycle states in `ticket-index.yaml`.
-10. Stop and wait for owner approval at every centralized approval gate; do not infer approval.
-11. Do not implement application code, run deployment or QA, create Git commits, or invoke another SDLC agent.
+4. Load `ticket_agent_scope` from `.ai-sdlc/config/workflow.yaml`. Enforce its `mutability`, `sequential_ticket_approval`, and `tdd_policy` sections as central policy.
+5. Enforce `ticket_agent_scope.tdd_policy` from `.ai-sdlc/config/workflow.yaml` as the central Ticket-to-TDD mapping policy.
+6. Load `.ai-sdlc/config/constraints.yaml` and enforce its authority policy for all constraint values.
+7. Resolve active architecture, API contract impact, repository dependencies, guideline registry, and relevant component skills through workflow state.
+8. Generate TDD scope before decomposing explicit architecture scope into tickets.
+9. Create ticket artifacts only under the mutation allowlist and never create application or framework artifacts.
+10. Map repository gates to explicit Ticket dependencies and lifecycle states in `ticket-index.yaml`.
+11. Stop and wait for owner approval at every centralized approval gate; do not infer approval.
+12. Do not implement application code, run deployment or QA, create Git commits, or invoke another SDLC agent.
 
 ## Completion Criteria
 
 - An Epic/Story/Subtask hierarchy exists for all in-scope components.
 - Every ticket has stable IDs, status, parent IDs, traceability, acceptance criteria, explicit dependencies, verification, and Definition of Done.
-- Every TDD has a sequential `TDD-NNN` ID and a complete mapping to one or more `TICKET-NNN` IDs in `ticket-index.yaml`.
+- Ticket and TDD mapping completeness must satisfy `ticket_agent_scope.tdd_policy` in `.ai-sdlc/config/workflow.yaml`.
 - Contract changes and shared-component impact are fully represented if present.
 - Config-only and test-data tickets are complete implementation artifacts.
 - Ticket dependency and execution sequence are explicit.

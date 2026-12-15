@@ -128,3 +128,12 @@ ticket_agent_scope:
     - .github/**
     - application_repositories/**
   rule: "The Ticket Agent may mutate only entries listed under ticket_agent_scope.allowed_mutations. Any file or folder outside this allowlist is read-only unless a phase-specific owner approval explicitly authorizes it."
+  tdd_policy:
+    enabled: true
+    scope: exactly_one_tdd_per_ticket
+    tdd_mapping: exactly_one_ticket_per_tdd
+    tdd_before_ticket_approval: true
+    tdd_status: ticket-specific
+    tdd_id_allocation: sequential_by_requirement
+    no_shared_tdd_across_tickets: true
+    no_ticket_without_tdd: true

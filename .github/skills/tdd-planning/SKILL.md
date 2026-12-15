@@ -44,8 +44,7 @@ Create component TDD scope before ticket decomposition. The TDD converts approve
 - Exact operation signatures come from the approved contract artifact.
 - Architecture defines component boundaries and integration constraints.
 - Ticket scope must be limited to the approved TDD.
-- Every TDD maps to one or more `TICKET-NNN` IDs in `ticket-index.yaml`.
-- Every mapped ticket references the TDD artifact and TDD ID.
+- Enforce `ticket_agent_scope.tdd_policy` in `.ai-sdlc/config/workflow.yaml` for Ticket-to-TDD mapping and sequencing.
 
 ## Endpoint Curl Verification
 

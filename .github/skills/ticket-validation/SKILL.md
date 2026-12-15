@@ -56,7 +56,8 @@ Specify target document, source evidence, review criteria, and publication locat
 
 ## Validation Failure
 
-Stop ticket completion when required fields, dependency records, TDD mappings, or traceability are missing.
+- Stop ticket completion when required fields, dependencies, TDD mapping completeness, or traceability are missing.
+- Validate mapping and sequencing against `ticket_agent_scope.tdd_policy` in `.ai-sdlc/config/workflow.yaml`.
 
 ## TDD Endpoint Curl Verification
 
