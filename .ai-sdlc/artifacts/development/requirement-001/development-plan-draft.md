@@ -2,11 +2,12 @@
 
 - Requirement ID: requirement-001
 - Architecture Version: architecture-v1
-- Status: assignment-ready
-- Assigned Ticket: null
-- Next Required Action: TICKET-004
-- Specialist Agent: GATEWAY
-- Repository/Target: gx-api-account
+- Status: deployed
+- Assigned Ticket: TICKET-004
+- Next Required Action: advance to TICKET-005 after owner review
+- Specialist Agent: BE
+- Owner Scope: GATEWAY
+- Repository/Target: gx-gateway
 
 ## Initial Implementation Sequence
 
@@ -88,6 +89,7 @@ All execution, branching, deployment, approval, and artifact-scope rules remain 
 
 ## Coordinator Assignment
 
-TICKET-003 is not eligible or active until TICKET-002 contract implementation evidence exists for `com.gx:gx-lib-api-account:1.0.0` and TICKET-002 reaches the required satisfied state.
-
-TICKET-002 is DEPLOYED with PR merge and local Maven artifact availability confirmed by the owner. TICKET-003 is now dependency-eligible: TICKET-002 and TICKET-007 are satisfied. The Development Coordinator can assign TICKET-003 to the BE specialist.
+TICKET-003 is DEPLOYED and TICKET-002 and TICKET-007 are DEPLOYED, so TICKET-004 is dependency-eligible.
+Architecture-v1 is active, gx-gateway is registered as an eligible application repository, and TICKET-004 is BACKLOG with one GATEWAY primary component label.
+The Development Coordinator assigned TICKET-004 to the BE specialist with GATEWAY owner scope.
+The local environment has exactly one active specialist, BE, and exactly one active Ticket, TICKET-004, with no lock conflict.

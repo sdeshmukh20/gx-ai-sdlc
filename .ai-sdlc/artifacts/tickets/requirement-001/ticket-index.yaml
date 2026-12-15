@@ -35,7 +35,7 @@ tickets:
     status: DEPLOYED
     assigned_specialist: BE_API_SPEC
     assigned_agent: be-api-spec-developer
-    assignment_status: assigned
+    assignment_status: completed
     assigned_at: "2026-12-15T00:00:00Z"
     tdd_ids:
       - TDD-002
@@ -56,7 +56,7 @@ tickets:
     evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-003-evidence.md
     assigned_specialist: BE
     assigned_agent: be-developer
-    assignment_status: assigned
+    assignment_status: completed
     assignment_branch: story/TICKET-003-public-dashboard
     pr_number: 1
     pr_merge_commit: 72a9605c2386964be88c25cd8cacd72b6eb51f0
@@ -74,11 +74,15 @@ tickets:
     repository: gx-gateway
     parent_ticket: TICKET-001
     epic_id: TICKET-001
-    status: BACKLOG
-    tdd_ids:
-      - TDD-004
-    requirement_id: requirement-001
-    architecture_version: architecture-v1
+    status: DEPLOYED
+    assigned_specialist: BE
+    assigned_agent: be-developer
+    assignment_status: completed
+    assignment_branch: story/TICKET-004-gateway-route
+    pr_number: 1
+    pr_merge_commit: e80da3eac5e818abf9ddfe894152ec12a2149371
+    evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-004-evidence.md
+    docker_evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-004-Docker-evidence.md
 
   - ticket_id: TICKET-005
     title: Implement Public Dashboard Frontend
@@ -125,7 +129,7 @@ tickets:
     status: DEPLOYED
     assigned_specialist: INFRA
     assigned_agent: infra-developer
-    assignment_status: assigned
+    assignment_status: completed
     assigned_at: "2026-12-15T00:00:00Z"
     tdd_ids:
       - TDD-007

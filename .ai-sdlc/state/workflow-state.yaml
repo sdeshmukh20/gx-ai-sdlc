@@ -6,7 +6,7 @@ workflow:
   current_phase: development
   active_agent: be-developer
   last_completed_phase: tickets
-  last_event_at: "2026-12-16T01:36:00Z"
+  last_event_at: "2026-12-16T02:18:00Z"
 
 phases:
   requirement:
@@ -67,30 +67,22 @@ phases:
     reopened: false
     downstream_review_required: false
     blocking_reason: null
-    assigned_ticket_id: TICKET-003
+    assigned_ticket_id: TICKET-004
     specialist_agent: BE
     ticket_status: DEPLOYED
-    evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-003-evidence.md
-    deployment_evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-003-deployment-evidence.md
-    pr_number: 1
-    pr_merge_commit: 72a9605c2386964be88c25cd8cacd72b6eb51f0
-    docker_support_pr_number: 2
-    docker_support_pr_merge_commit: 69c3bb5dbd488a60987c513afdca91dd1eaef655
-    docker_evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-003-Docker-evidence.md
-    owner_deployment_confirmation_at: "2026-12-15T20:36:54Z"
-    owner_deployment_confirmation_by: owner
+    evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-004-evidence.md
 
   deployment:
-    status: not_started
-    artifact: null
-    artifact_version: 0
-    started_at: null
-    completed_at: null
-    approved_at: null
-    approved_by: null
+    status: deployed
+    artifact: .ai-sdlc/artifacts/development/requirement-001/TICKET-004-Docker-evidence.md
+    artifact_version: 1
+    started_at: "2026-12-16T20:53:24Z"
+    completed_at: "2026-12-16T21:00:00Z"
+    approved_at: "2026-12-16T21:00:00Z"
+    approved_by: owner
     reopened: false
     downstream_review_required: false
-    blocking_reason: Architecture and tickets must be regenerated.
+    blocking_reason: null
 
   qa:
     status: not_started
@@ -206,3 +198,20 @@ approval_events:
       - TICKET-005
       - TICKET-006
       - TICKET-007
+  - event: ticket-004-dev-done
+    requirement_id: requirement-001
+    phase: development
+    approved_by: owner
+    approved_at: "2026-12-16T02:18:00Z"
+    ticket_id: TICKET-004
+    status: dev_done
+  - event: ticket-004-deployed
+    requirement_id: requirement-001
+    phase: deployment
+    approved_by: owner
+    approved_at: "2026-12-16T21:00:00Z"
+    ticket_id: TICKET-004
+    status: deployed
+    pr_number: 1
+    pr_merge_commit: e80da3eac5e818abf9ddfe894152ec12a2149371
+    evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-004-Docker-evidence.md

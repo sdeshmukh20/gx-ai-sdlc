@@ -6,7 +6,7 @@
 - Parent ticket: TICKET-001
 - Epic: TICKET-001
 - Repository/target: gx-gateway
-- Status: BACKLOG
+- Status: DEPLOYED
 - Requirement ID: requirement-001
 - Architecture version: architecture-v1
 - TDD mapping: TDD-004
@@ -69,12 +69,10 @@ The Story must:
 
 ## Verification Evidence
 
-- Gateway route unit/integration test output.
-- CORS test output.
-- Public anonymous route verification.
-- Request-ID propagation evidence.
-- Upstream unavailable and negative predicate tests.
-- TDD-004 verification section.
+- Evidence: `.ai-sdlc/artifacts/development/requirement-001/TICKET-004-evidence.md`
+- Gateway route unit/integration test output: 4 tests passed.
+- CORS, public anonymous route, request-ID, upstream unavailable, and negative predicate tests passed.
+- Direct backend and Gateway curl verification passed with HTTP `200` and exact response text.
 
 ## Definition of Done
 
