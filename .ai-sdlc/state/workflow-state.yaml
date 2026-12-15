@@ -4,9 +4,9 @@ workflow:
   id: ai-sdlc-local
   status: development-in-progress
   current_phase: development
-  active_agent: infra-developer
+  active_agent: be-api-spec-developer
   last_completed_phase: tickets
-  last_event_at: "2026-12-15T14:42:27Z"
+  last_event_at: "2026-12-15T00:00:00Z"
 
 phases:
   requirement:
@@ -67,10 +67,10 @@ phases:
     reopened: false
     downstream_review_required: false
     blocking_reason: null
-    assigned_ticket_id: null
-    specialist_agent: null
-    ticket_status: BACKLOG
-    evidence: null
+    assigned_ticket_id: TICKET-002
+    specialist_agent: BE_API_SPEC
+    ticket_status: DEV_DONE
+    evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-002-evidence.md
 
   deployment:
     status: not_started

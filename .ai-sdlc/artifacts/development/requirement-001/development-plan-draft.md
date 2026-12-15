@@ -3,10 +3,10 @@
 - Requirement ID: requirement-001
 - Architecture Version: architecture-v1
 - Status: assignment-ready
-- Assigned Ticket: null
-- Next Required Action: TICKET-002
+- Assigned Ticket: TICKET-002
+- Next Required Action: Begin TICKET-002 implementation handoff
 - Specialist Agent: BE_API_SPEC
-- Repository/Target: null
+- Repository/Target: gx-lib-api-account
 
 ## Initial Implementation Sequence
 
@@ -90,4 +90,4 @@ All execution, branching, deployment, approval, and artifact-scope rules remain 
 
 TICKET-003 is not eligible or active until TICKET-002 contract implementation evidence exists for `com.gx:gx-lib-api-account:1.0.0` and TICKET-002 reaches the required satisfied state.
 
-TICKET-002 is the next required action. It is assigned to the BE_API_SPEC specialist only after the Development Coordinator verifies dependencies and repository eligibility. The BE API Specification Developer loads contract-guidelines and implements only the gx-lib-api-* scope.
+TICKET-002 is the next required action. It is assigned to the BE_API_SPEC specialist only after the Development Coordinator verifies dependencies and repository eligibility. The BE API Specification Developer loads contract-guidelines and implements only the gx-lib-api-\* scope.

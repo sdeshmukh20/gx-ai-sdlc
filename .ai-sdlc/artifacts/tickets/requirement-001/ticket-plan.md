@@ -13,7 +13,7 @@
 - Label: BE_API_SPEC
 - Secondary label: VALIDATION
 - Repository/target: gx-lib-api-account
-- Status: approved
+- Status: BACKLOG
 - TDD: TDD-001
 
 ## Approved First Ticket
@@ -30,7 +30,7 @@
 - Secondary label: VALIDATION
 - Parent: TICKET-001
 - Repository/target: gx-lib-api-account
-- Status: approved
+- Status: BACKLOG
 - TDD: TDD-002
 
 ## Approved Second Ticket
@@ -47,7 +47,7 @@
 - Secondary labels: VALIDATION
 - Parent: TICKET-001
 - Repository/target: gx-api-account
-- Status: approved
+- Status: BACKLOG
 - TDD: TDD-003
 - Blocking dependency: TICKET-002, required state approved
 
@@ -65,7 +65,7 @@
 - Secondary labels: VALIDATION
 - Parent: TICKET-001
 - Repository/target: gx-gateway
-- Status: approved
+- Status: BACKLOG
 - TDD: TDD-004
 - Blocking dependency: TICKET-003, required state DEV_DONE
 
@@ -83,7 +83,7 @@
 - Secondary labels: VALIDATION
 - Parent: TICKET-001
 - Repository/target: gx-bank-ui
-- Status: approved
+- Status: BACKLOG
 - TDD: TDD-005
 
 ## Approved Fifth Ticket
@@ -100,7 +100,7 @@
 - Secondary label: VALIDATION
 - Parent: TICKET-001
 - Repository/target: gx-infra
-- Status: approved
+- Status: BACKLOG
 - TDD: TDD-006
 
 ## Approved Sixth Ticket

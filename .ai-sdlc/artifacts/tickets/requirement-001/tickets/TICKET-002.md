@@ -6,10 +6,11 @@
 - Parent ticket: TICKET-001
 - Epic: TICKET-001
 - Repository/target: gx-lib-api-account
-- Status: approved
+- Status: DEV_DONE
 - Requirement ID: requirement-001
 - Architecture version: architecture-v1
 - TDD mapping: TDD-002
+- Evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-002-evidence.md
 
 ## Scope
 

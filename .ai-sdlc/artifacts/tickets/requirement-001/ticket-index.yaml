@@ -16,7 +16,7 @@ tickets:
       - VALIDATION
     primary_label: BE_API_SPEC
     repository: gx-lib-api-account
-    status: approved
+    status: BACKLOG
     tdd_ids:
       - TDD-001
     requirement_id: requirement-001
@@ -32,7 +32,11 @@ tickets:
     repository: gx-lib-api-account
     parent_ticket: TICKET-001
     epic_id: TICKET-001
-    status: BACKLOG
+    status: DEV_DONE
+    assigned_specialist: BE_API_SPEC
+    assigned_agent: be-api-spec-developer
+    assignment_status: assigned
+    assigned_at: "2026-12-15T00:00:00Z"
     tdd_ids:
       - TDD-002
     requirement_id: requirement-001
@@ -64,7 +68,7 @@ tickets:
     repository: gx-gateway
     parent_ticket: TICKET-001
     epic_id: TICKET-001
-    status: approved
+    status: BACKLOG
     tdd_ids:
       - TDD-004
     requirement_id: requirement-001
@@ -80,7 +84,7 @@ tickets:
     repository: gx-bank-ui
     parent_ticket: TICKET-001
     epic_id: TICKET-001
-    status: approved
+    status: BACKLOG
     tdd_ids:
       - TDD-005
     requirement_id: requirement-001
@@ -96,7 +100,7 @@ tickets:
     repository: gx-infra
     parent_ticket: TICKET-001
     epic_id: TICKET-001
-    status: approved
+    status: BACKLOG
     tdd_ids:
       - TDD-006
     requirement_id: requirement-001

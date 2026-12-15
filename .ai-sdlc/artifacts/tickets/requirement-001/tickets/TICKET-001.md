@@ -5,7 +5,7 @@
 - Primary label: BE_API_SPEC
 - Parent ticket: None (root Epic)
 - Repository/target: gx-lib-api-account
-- Status: approved
+- Status: BACKLOG
 - Requirement ID: requirement-001
 - Architecture version: architecture-v1
 - TDD mapping: TDD-001
