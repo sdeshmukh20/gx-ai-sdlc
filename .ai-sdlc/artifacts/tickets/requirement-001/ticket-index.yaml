@@ -77,7 +77,10 @@ tickets:
     repository: gx-gateway
     parent_ticket: TICKET-001
     epic_id: TICKET-001
-    status: DEPLOYED
+    status: QA_DONE
+    qa_assignment_status: assigned
+    qa_specialist: BE_QA
+    qa_report: .ai-sdlc/artifacts/qa/requirement-001/TICKET-004-qa-report.md
     assigned_specialist: BE
     assigned_agent: be-developer
     assignment_status: completed

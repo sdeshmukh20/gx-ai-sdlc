@@ -2,11 +2,11 @@ schema_version: 1
 
 workflow:
   id: ai-sdlc-local
-  status: qa-completed
+  status: in_progress
   current_phase: qa
-  active_agent: null
+  active_agent: qa-coordinator
   last_completed_phase: qa
-  last_event_at: "2026-12-16T15:21:14Z"
+  last_event_at: "2026-12-16T20:11:28Z"
 
 phases:
   requirement:
@@ -85,18 +85,18 @@ phases:
 
   qa:
     status: completed
-    active_ticket_id: null
-    active_coordinator: null
-    active_qa_specialist: null
-    artifact: .ai-sdlc/artifacts/qa/requirement-001/TICKET-003-qa-report.md
+    active_ticket_id: TICKET-004
+    active_coordinator: qa-coordinator
+    active_qa_specialist: BE_QA
+    artifact: .ai-sdlc/artifacts/qa/requirement-001/TICKET-004-qa-report.md
     artifact_version: 1
-    started_at: "2026-12-16T15:14:05Z"
-    completed_at: "2026-12-16T15:21:14Z"
+    started_at: "2026-12-16T19:49:35Z"
+    completed_at: "2026-12-16T20:11:28Z"
     approved_at: "2026-12-16T15:14:05Z"
     approved_by: owner
     reopened: false
     downstream_review_required: false
-    blocking_reason: Architecture and tickets must be regenerated.
+    blocking_reason: null
 
   release_notes:
     status: not_started
@@ -235,6 +235,14 @@ approval_events:
     pr_number: 1
     pr_merge_commit: e80da3eac5e818abf9ddfe894152ec12a2149371
     evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-004-Docker-evidence.md
+  - event: ticket-004-qa-done
+    requirement_id: requirement-001
+    phase: qa
+    approved_by: owner
+    approved_at: "2026-12-16T20:11:28Z"
+    ticket_id: TICKET-004
+    status: QA_DONE
+    qa_report: .ai-sdlc/artifacts/qa/requirement-001/TICKET-004-qa-report.md
   - event: ticket-005-deployed
     requirement_id: requirement-001
     phase: deployment

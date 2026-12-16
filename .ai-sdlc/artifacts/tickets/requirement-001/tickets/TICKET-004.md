@@ -6,7 +6,7 @@
 - Parent ticket: TICKET-001
 - Epic: TICKET-001
 - Repository/target: gx-gateway
-- Status: DEPLOYED
+- Status: QA_DONE
 - Requirement ID: requirement-001
 - Architecture version: architecture-v1
 - TDD mapping: TDD-004
@@ -56,7 +56,7 @@ The Story must:
 4. Configure public security so no bearer token or subject claim is required.
 5. Configure Gateway-owned CORS for approved frontend origins and `GET`/`OPTIONS`.
 6. Generate or preserve `X-Request-ID` at Gateway entry and forward it downstream.
-7. Add route, CORS, correlation, and upstream-unavailable tests.
+7. Add route, CORS, security, correlation, and upstream-unavailable tests.
 
 ## Acceptance Criteria
 
@@ -70,15 +70,26 @@ The Story must:
 ## Verification Evidence
 
 - Evidence: `.ai-sdlc/artifacts/development/requirement-001/TICKET-004-evidence.md`
+- Docker evidence: `.ai-sdlc/artifacts/development/requirement-001/TICKET-004-Docker-evidence.md`
+- QA report: `.ai-sdlc/artifacts/qa/requirement-001/TICKET-004-qa-report.md`
 - Gateway route unit/integration test output: 4 tests passed.
 - CORS, public anonymous route, request-ID, upstream unavailable, and negative predicate tests passed.
+- Live Docker container and image identity passed: `gx-gateway-ticket-004`, `gx-gateway:ticket-004-local`.
 - Direct backend and Gateway curl verification passed with HTTP `200` and exact response text.
+
+## QA Result
+
+- Status: QA_DONE
+- Final result: PASS
+- Completed at: `2026-12-16T20:11:28Z`
+- DEF-TICKET-004-QA-001 resolved at: `2026-12-16T20:10:06Z`
 
 ## Definition of Done
 
 - TICKET-003 reaches `DEV_DONE`.
 - TDD-004 implementation and verification tasks are complete.
 - Public route, CORS, security, and correlation behavior are tested.
+- Live Docker deployment identity and public route evidence pass.
 - No backend, frontend, contract, or Compose implementation is included.
 
 ## Traceability
