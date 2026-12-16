@@ -38,13 +38,13 @@
 
 ## Test Summary
 
-| Suite | Executed | Passed | Failed | Blocked |
-| ----- | -------: | -----: | -----: | ------: |
-| Maven tests | 7 | 7 | 0 | 0 |
-| Maven package | 1 | 1 | 0 | 0 |
-| JAR verification | 1 | 1 | 0 | 0 |
-| HTTP health/public/negative | 5 | 5 | 0 | 0 |
-| Database/update-mechanism source check | 1 | 1 | 0 | 0 |
+| Suite                                  | Executed | Passed | Failed | Blocked |
+| -------------------------------------- | -------: | -----: | -----: | ------: |
+| Maven tests                            |        7 |      7 |      0 |       0 |
+| Maven package                          |        1 |      1 |      0 |       0 |
+| JAR verification                       |        1 |      1 |      0 |       0 |
+| HTTP health/public/negative            |        5 |      5 |      0 |       0 |
+| Database/update-mechanism source check |        1 |      1 |      0 |       0 |
 
 ## Unit Tests
 
@@ -87,9 +87,9 @@
 
 ## Defects
 
-| ID | Severity | Status | Ticket |
-| --- | --- | --- | --- |
-| None | — | None | TICKET-003 |
+| ID   | Severity | Status | Ticket     |
+| ---- | -------- | ------ | ---------- |
+| None | —        | None   | TICKET-003 |
 
 ## Result
 
