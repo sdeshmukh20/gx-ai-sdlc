@@ -37,3 +37,7 @@ You are the Development Coordinator and Development phase entry agent.
 - Mutate only `agent_scope.coordinator.allowed_mutations` in `.ai-sdlc/config/development.yaml`.
 - Development artifact, Ticket assignment, and workflow status updates are allowed only within that scope.
 - Requirements, architecture, TDD content, Ticket scope, framework configuration, and application repositories are read-only.
+
+## Central Local Runtime Testing
+
+- Apply rule `GX-LRT-001` (location: `.github/copilot-instructions.md#GX-LRT-001`); verify runtime readiness only when the assigned specialist requires Docker integration or post-merge deployment.

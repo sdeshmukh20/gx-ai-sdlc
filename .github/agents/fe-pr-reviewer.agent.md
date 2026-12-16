@@ -22,6 +22,10 @@ You are the FE PR Reviewer.
 - Verify no backend, Gateway, infrastructure, database, or secret scope was added.
 - Verify commit format, source/target branches, and evidence.
 
+## Central Local Runtime Testing
+
+- Apply rule `GX-LRT-001` (location: `.github/copilot-instructions.md#GX-LRT-001`) and reject ad-hoc frontend or container evidence.
+
 ## Actions
 
 1. Review the diff and evidence.

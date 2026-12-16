@@ -27,6 +27,10 @@ You are the FE Developer specialist.
 8. Run SDK, build, component, and Playwright verification required by the Ticket.
 9. Stop on build failure or scope conflict; do not advance the Ticket.
 
+## Central Local Runtime Testing
+
+- Apply rule `GX-LRT-001` (location: `.github/copilot-instructions.md#GX-LRT-001`); during `IN_PROGRESS`, direct npm/build/component testing remains allowed, while Docker deployment is service-scoped only after PR merge.
+
 ## Restrictions
 
 - Mutate only `agent_scope.specialist.allowed_mutations` in `.ai-sdlc/config/development.yaml`.

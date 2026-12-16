@@ -144,11 +144,15 @@ pull_requests:
 local_deployment:
   timing: after_the_story_pull_request_is_approved_and_merged_and_before_owner_deployment_confirmation
   owner: BE developer for BE tickets
-  scope: only_for_the_active_story-and-its_declared_dependencies
+  scope: only_the_active_story_service
   environment: Docker local
+  dependency_policy:
+    automatic_start: false
+    start_dependency_only: explicit_owner_or_ticket_test_requirement
+    dependency_must_already_be_running: preferred
   method:
     build: Build the active backend repository image.
-    start: Start only the active backend container and required declared dependencies.
+    start: Start only the active backend container through the Local Docker Agent with --service.
     verify: Check the approved health endpoint and the ticket curl verification endpoint.
     cleanup: Stop the component container only after evidence is recorded.
   evidence_required:
@@ -376,3 +380,26 @@ local_runtime:
   preserve_containers: true
   preserve_images: true
   removal_requires_owner_approval: true
+
+local_runtime_testing:
+  rule_id: GX-LRT-001
+  rule: Local component iteration may run locally while IN_PROGRESS; Docker integration and official local deployment use the centralized runtime.
+  runtime_config: .ai-sdlc/config/local-runtime.yaml
+  runtime_state: .ai-sdlc/state/local-runtime-state.yaml
+  controller: scripts/local-docker-runtime.mjs
+  stages:
+    in_progress:
+      unit_component_testing: direct_local_build_or_test_allowed
+      docker_deployment: prohibited
+      active_service_container_start: prohibited
+    dev_done_before_pr_merge:
+      docker_verification: optional_explicit_owner_or_ticket_requirement
+      service_scope: active_service_only
+    after_pr_merge:
+      docker_deployment: required_for_applicable_backend_gateway_frontend_or_infra_story
+      service_scope: active_service_only
+      dependencies: not_started_automatically
+    deployed:
+      qa_testing: centralized_runtime_required
+  prohibited: Ad-hoc Docker run/start outside the Local Docker Agent; Docker startup must not change Ticket lifecycle status.
+  owner: Local Docker Agent

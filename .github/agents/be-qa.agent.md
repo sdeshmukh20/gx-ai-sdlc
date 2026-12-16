@@ -33,6 +33,10 @@ You are the BE and Gateway QA specialist.
 5. On pass, move `QA → QA_DONE` consistently.
 6. On failure, keep `QA` or return `QA → DEPLOYED` with defect evidence for owner/development reopening.
 
+## Central Local Runtime Testing
+
+- Apply rule `GX-LRT-001` (location: `.github/copilot-instructions.md#GX-LRT-001`) for BE and Gateway QA.
+
 ## Restrictions
 
 - Do not modify application source or Docker files during QA.

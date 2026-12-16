@@ -45,8 +45,8 @@ Each repository-specific guide owns its logging rules, correlation fields, log l
 - Backend service: `mvn clean test`
 - Gateway: `mvn clean test package`
 - Frontend: `npm install && npm run build`
-- Frontend development: `npm run dev -- --port 5173`
-- Infrastructure: `docker compose up --build -d`
+- Frontend local runtime: use the centralized Local Docker Agent; do not start Vite ad hoc
+- Infrastructure runtime: use `scripts/local-docker-runtime.mjs` and the approved Compose profile; do not use ad-hoc Compose startup
 
 ## Development Workflow Authority
 
@@ -62,3 +62,7 @@ This guide owns repository names, shared REST principles, component guideline se
 - The application source root is `/Users/sdeshmukh/DEV/HEX-TASK/gx-ai-sdlc-workspace/code_base`.
 - `gx-ai-sdlc` is the framework repository and `gx-tick-talk` is workspace tooling; both are excluded from application development.
 - Reject repository names in the registry exclusions before branch, ticket, dependency, build, or implementation operations.
+
+## Local Testing Runtime
+
+Follow rule `GX-LRT-001` (location: `.github/copilot-instructions.md#GX-LRT-001`) and the staged lifecycle in `.ai-sdlc/config/development.yaml`. Component guidelines remain responsible for build, test, and verification details.

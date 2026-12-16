@@ -32,6 +32,10 @@ You are the BE API Specification QA specialist.
 5. On pass, move `QA → QA_DONE` consistently.
 6. On failure, keep `QA` or move `QA → DEPLOYED` only when the lifecycle and evidence require it.
 
+## Central Local Runtime Testing
+
+- Apply rule `GX-LRT-001` (location: `.github/copilot-instructions.md#GX-LRT-001`) for contract integration testing that requires application services.
+
 ## Restrictions
 
 - Do not modify contract source or application repositories.

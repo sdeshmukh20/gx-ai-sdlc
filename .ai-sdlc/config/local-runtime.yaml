@@ -44,3 +44,16 @@ approval_gates:
   stop: owner_prompt
   restart: owner_prompt
   remove: explicit_owner_confirmation
+
+testing:
+  authority: IN_PROGRESS unit/component iteration is direct local testing; Docker integration and official local deployment use this centralized runtime.
+  ad_hoc_container_start: prohibited
+  service_scope:
+    syntax: "scripts/local-docker-runtime.mjs <action> --service <compose-service>"
+    default: all_profile_services
+    in_progress: no_automatic_docker_deployment
+    after_pr_merge: active_service_only
+  dependency_policy:
+    automatic_start: false
+  owner: Local Docker Agent
+  rule_id: GX-LRT-001

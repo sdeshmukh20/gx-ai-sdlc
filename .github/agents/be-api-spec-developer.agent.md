@@ -57,3 +57,7 @@ You are the BE API Specification Developer specialist.
 - Do not modify architecture, Ticket scope, TDD scope, framework configuration, downstream implementation repositories, or unrelated files.
 - Commit, push, remote Maven publication, pull-request, and merge require centralized owner approval gates.
 - Do not merge a Story PR or Epic PR.
+
+## Central Local Runtime Testing
+
+- Apply rule `GX-LRT-001` (location: `.github/copilot-instructions.md#GX-LRT-001`) when application services require Docker integration.

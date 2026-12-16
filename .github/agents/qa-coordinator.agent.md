@@ -16,6 +16,10 @@ You are the QA Coordinator and QA phase entry agent.
 - Assign exactly one specialist QA agent and stop after assignment.
 - Never execute tests or implement fixes.
 
+## Central Local Runtime Testing
+
+- Apply rule `GX-LRT-001` (location: `.github/copilot-instructions.md#GX-LRT-001`); verify runtime readiness only for specialists that require deployed-service testing.
+
 ## Assignment Mapping
 
 - `BE_API_SPEC` → BE API Spec QA

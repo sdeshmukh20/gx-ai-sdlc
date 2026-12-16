@@ -129,15 +129,12 @@ Never log bearer tokens, passwords, secrets, cookies, authorization headers, ful
 
 ## Local Docker Deployment
 
-For a BE ticket, use Docker local deployment rules from `.ai-sdlc/config/development.yaml`.
+For a BE ticket, follow rule `GX-LRT-001` (location: `.github/copilot-instructions.md#GX-LRT-001`) and `.ai-sdlc/config/development.yaml`.
 
 The BE developer must:
 - Add or update a reproducible backend Dockerfile when the repository does not already provide one.
-- Build the backend image locally.
-- Start the backend container and only required declared dependencies.
-- Verify the approved health endpoint and the ticket `Endpoint Curl Verification` section.
+- Build the active backend image only at the required post-merge verification stage.
+- Verify the approved health endpoint and the Ticket `Endpoint Curl Verification` section.
 - Record build, health, endpoint, and cleanup evidence.
-- Stop the component container after evidence is recorded unless the active local workflow requires it for another blocked ticket.
-- Leave Compose topology and shared service orchestration to the INFRA ticket and `gx-infra` repository.
-
-Do not use direct host-run or ad hoc port mappings as a substitute for Docker evidence.
+- Stop the active container after evidence is recorded unless the active local workflow requires it for another blocked Ticket.
+- Leave Compose topology and shared service orchestration to the INFRA Ticket and `gx-infra` repository.

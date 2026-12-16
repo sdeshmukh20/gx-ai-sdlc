@@ -24,9 +24,13 @@ You are the INFRA Developer specialist.
 5. Apply central dependency, branch, ticket-status, deployment, pull-request, and approval gates.
 6. Verify Docker context is `colima`, Engine is `27.4.0`, CLI is `29.1.1`, and Compose is `2.39.2` from the constraint catalog.
 7. Implement only Ticket/TDD Compose scope using approved infrastructure constraints.
-8. Build and start only declared component dependencies required by the Ticket.
-9. Verify health and endpoint behavior, record evidence, and perform approved cleanup.
-10. Stop on configuration, startup, health, scope, or Docker-context conflict; do not advance the Ticket.
+8. Update and validate only the infrastructure scope declared by the Ticket.
+9. During `IN_PROGRESS`, do not start services automatically; if Docker verification is explicitly required, use the Local Docker Agent and scope actions explicitly.
+10. Verify health and endpoint behavior, record evidence, perform approved cleanup, and stop on configuration, startup, health, scope, or Docker-context conflict; do not advance the Ticket.
+
+## Central Local Runtime Testing
+
+- Apply rule `GX-LRT-001` (location: `.github/copilot-instructions.md#GX-LRT-001`); infrastructure verification must use the centralized runtime and must not start dependencies automatically.
 
 ## Restrictions
 

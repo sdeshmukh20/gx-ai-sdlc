@@ -32,6 +32,10 @@ You are the INFRA QA specialist.
 5. On pass, move `QA → QA_DONE` consistently.
 6. On failure, keep `QA` or return `QA → DEPLOYED` with defect evidence.
 
+## Central Local Runtime Testing
+
+- Apply rule `GX-LRT-001` (location: `.github/copilot-instructions.md#GX-LRT-001`) for infrastructure QA.
+
 ## Restrictions
 - Never delete Docker images or containers without explicit owner approval.
 - Do not modify application source or Compose scope during QA.

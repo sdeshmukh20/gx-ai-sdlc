@@ -116,3 +116,13 @@ Natural-language requests such as the following are supported:
 ## Repository Paths and Exclusions
 
 - Repository paths and source/exclusion classification are centralized in `.ai-sdlc/config/repository-registry.yaml`; `.ai-sdlc/config/workflow.yaml` is the workflow authority that points to it.
+
+## Central Local Runtime Testing — `GX-LRT-001`
+
+- `.ai-sdlc/config/development.yaml`, `.ai-sdlc/config/local-runtime.yaml`, and `.ai-sdlc/state/local-runtime-state.yaml` are the runtime authorities.
+- During `IN_PROGRESS`, direct build, unit, component, and configuration testing may run locally for rapid iteration.
+- The Docker Agent must not automatically deploy or start the under-development image or service.
+- Docker integration verification and official post-merge local deployment use `scripts/local-docker-runtime.mjs` through the Local Docker Agent.
+- Service-scoped operations use `--service <compose-service>`; dependencies are never started automatically.
+- Runtime lifecycle operations do not change Ticket, PR, QA, or deployment lifecycle status.
+- Do not use ad-hoc `docker run`, ad-hoc Docker Compose startup, or ad-hoc application processes for centralized Docker integration or official deployment.

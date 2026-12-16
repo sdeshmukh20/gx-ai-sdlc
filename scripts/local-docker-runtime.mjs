@@ -46,21 +46,28 @@ async function writeYaml(filePath, value) {
   await writeFile(filePath, stdout);
 }
 
-async function status(config, state) {
+function parseServiceArg() {
+  const serviceIndex = process.argv.indexOf("--service");
+  if (serviceIndex === -1) return undefined;
+  const service = process.argv[serviceIndex + 1];
+  if (!service) throw new Error("--service requires a service name");
+  return service;
+}
+
+async function status(config, state, serviceName) {
   await verifyConstraints(config);
   const composeDir = path.dirname(config.workspace.compose_file);
-  const { stdout: ps } = await run(
-    "docker",
-    [
-      "compose",
-      "--env-file",
-      config.workspace.env_file,
-      "ps",
-      "--format",
-      "json",
-    ],
-    composeDir,
-  );
+  const psArgs = [
+    "compose",
+    "--env-file",
+    config.workspace.env_file,
+    "ps",
+    "--format",
+    "json",
+  ];
+  if (serviceName) psArgs.push(serviceName);
+
+  const { stdout: ps } = await run("docker", psArgs, composeDir);
   const containers = ps
     ? ps
         .split("\n")
@@ -79,19 +86,31 @@ async function status(config, state) {
     last_action: state.last_action ?? "status",
   };
 
-  for (const [serviceName, serviceState] of Object.entries(nextState.services ?? {})) {
+  for (const [currentName, serviceState] of Object.entries(
+    nextState.services ?? {},
+  )) {
+    if (serviceName && currentName !== serviceName) continue;
     const containerName = serviceState.container;
     const container = containers.find((item) => item.Name === containerName);
-    nextState.services[serviceName] = {
+    nextState.services[currentName] = {
       ...serviceState,
-      status: container ? (container.State === "running" ? "running" : "stopped") : "stopped",
+      status: container
+        ? container.State === "running"
+          ? "running"
+          : "stopped"
+        : "stopped",
     };
   }
   await writeYaml(statePath, nextState);
-  return { ok: true, status: nextState.status, containers };
+  return {
+    ok: true,
+    status: nextState.status,
+    service: serviceName,
+    containers,
+  };
 }
 
-async function start(config, state) {
+async function start(config, state, serviceName) {
   await verifyConstraints(config);
   const composeDir = path.dirname(config.workspace.compose_file);
   const rendered = await run(
@@ -100,56 +119,67 @@ async function start(config, state) {
     composeDir,
   );
   const hash = createHash("sha256").update(rendered.stdout).digest("hex");
-  await run(
-    "docker",
-    ["compose", "--env-file", config.workspace.env_file, "up", "--build", "-d"],
-    composeDir,
-  );
+  const upArgs = [
+    "compose",
+    "--env-file",
+    config.workspace.env_file,
+    "up",
+    "--build",
+    "-d",
+  ];
+  if (serviceName) upArgs.push("--no-deps", serviceName);
+  await run("docker", upArgs, composeDir);
 
   const now = new Date().toISOString();
   const nextState = {
     ...state,
-    status: "running",
+    status: serviceName ? "partial" : "running",
     active_profile: config.profile.active_profile_id,
     configuration_hash: hash,
     last_action: "started",
     last_action_at: now,
   };
 
-  for (const [serviceName, serviceState] of Object.entries(nextState.services ?? {})) {
-    nextState.services[serviceName] = { ...serviceState, status: "running" };
+  for (const [currentName, serviceState] of Object.entries(
+    nextState.services ?? {},
+  )) {
+    if (!serviceName || currentName === serviceName) {
+      nextState.services[currentName] = { ...serviceState, status: "running" };
+    }
   }
   await writeYaml(statePath, nextState);
-  return { ok: true, action: "started", configurationHash: hash };
+  return await status(config, nextState, serviceName);
 }
 
-async function stop(config, state) {
+async function stop(config, state, serviceName) {
   await verifyConstraints(config);
   const composeDir = path.dirname(config.workspace.compose_file);
-  await run(
-    "docker",
-    ["compose", "--env-file", config.workspace.env_file, "stop"],
-    composeDir,
-  );
+  const stopArgs = ["compose", "--env-file", config.workspace.env_file, "stop"];
+  if (serviceName) stopArgs.push(serviceName);
+  await run("docker", stopArgs, composeDir);
 
   const now = new Date().toISOString();
   const nextState = {
     ...state,
-    status: "stopped",
+    status: serviceName ? "partial" : "stopped",
     last_action: "stopped",
     last_action_at: now,
   };
 
-  for (const [serviceName, serviceState] of Object.entries(nextState.services ?? {})) {
-    nextState.services[serviceName] = { ...serviceState, status: "stopped" };
+  for (const [currentName, serviceState] of Object.entries(
+    nextState.services ?? {},
+  )) {
+    if (!serviceName || currentName === serviceName) {
+      nextState.services[currentName] = { ...serviceState, status: "stopped" };
+    }
   }
   await writeYaml(statePath, nextState);
-  return { ok: true, action: "stopped" };
+  return await status(config, nextState, serviceName);
 }
 
-async function restart(config, state) {
-  await stop(config, state);
-  return start(config, state);
+async function restart(config, state, serviceName) {
+  await stop(config, state, serviceName);
+  return start(config, state, serviceName);
 }
 
 async function verifyConstraints(config) {
@@ -188,9 +218,15 @@ async function verifyConstraints(config) {
 const action = process.argv[2] ?? "status";
 const config = await loadYaml(configPath);
 const state = await loadYaml(statePath);
+const serviceName = parseServiceArg();
 
 if (!["status", "start", "stop", "restart"].includes(action)) {
   console.error(`Unsupported action: ${action}`);
+  process.exit(2);
+}
+
+if (serviceName && !config.compose.services.includes(serviceName)) {
+  console.error(`Unsupported Compose service: ${serviceName}`);
   process.exit(2);
 }
 
@@ -198,12 +234,12 @@ try {
   await verifyConstraints(config);
   const result =
     action === "status"
-      ? await status(config, state)
+      ? await status(config, state, serviceName)
       : action === "start"
-        ? await start(config, state)
+        ? await start(config, state, serviceName)
         : action === "stop"
-          ? await stop(config, state)
-          : await restart(config, state);
+          ? await stop(config, state, serviceName)
+          : await restart(config, state, serviceName);
   console.log(JSON.stringify(result, null, 2));
 } catch (error) {
   console.error(error instanceof Error ? error.message : String(error));

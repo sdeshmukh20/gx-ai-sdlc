@@ -33,6 +33,10 @@ You are the FE QA specialist.
 5. On pass, move `QA → QA_DONE` consistently.
 6. On failure, keep `QA` or return `QA → DEPLOYED` with defect evidence.
 
+## Central Local Runtime Testing
+
+- Apply rule `GX-LRT-001` (location: `.github/copilot-instructions.md#GX-LRT-001`) for frontend and browser QA.
+
 ## Restrictions
 - Do not modify frontend source during QA.
 - Do not call the backend directly in browser verification.

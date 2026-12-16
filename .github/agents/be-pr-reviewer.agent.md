@@ -26,6 +26,10 @@ You are the BE PR Reviewer.
 - Verify Maven package produced the executable JAR copied by the Dockerfile.
 - Verify Docker image build, container health, endpoint, and cleanup evidence before deployment approval.
 
+## Central Local Runtime Testing
+
+- Apply rule `GX-LRT-001` (location: `.github/copilot-instructions.md#GX-LRT-001`) and reject ad-hoc Docker, JAR, or application-process evidence.
+
 ## Actions
 
 1. Review the diff and evidence.
