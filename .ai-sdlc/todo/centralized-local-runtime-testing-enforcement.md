@@ -21,6 +21,8 @@ Last updated: 2026-12-17
 - [ ] Add tests that scan agent and skill files for prohibited startup patterns.
 - [ ] Add tests for controller actions and ensure lifecycle status changes do not mutate runtime state.
 - [ ] Validate YAML, run framework tests, review the diff, and commit with the required `frw` commit format.
+- [ ] Apply the future INFRA policy: pause standalone INFRA Story creation and use INFRA Subtasks only for ticket-specific setup/configuration needs.
+- [ ] Do not restructure or relabel existing TICKET-006/TICKET-007; apply the policy only to future Ticket sets and new work.
 
 ## Scope guard
 

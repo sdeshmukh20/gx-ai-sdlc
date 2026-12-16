@@ -54,6 +54,14 @@ function parseServiceArg() {
   return service;
 }
 
+function parseNamedArg(name) {
+  const index = process.argv.indexOf(name);
+  if (index === -1) return undefined;
+  const value = process.argv[index + 1];
+  if (!value) throw new Error(`${name} requires a value`);
+  return value;
+}
+
 async function status(config, state, serviceName) {
   await verifyConstraints(config);
   const composeDir = path.dirname(config.workspace.compose_file);
@@ -110,7 +118,7 @@ async function status(config, state, serviceName) {
   };
 }
 
-async function start(config, state, serviceName) {
+async function start(config, state, serviceName, imageName, containerName) {
   await verifyConstraints(config);
   const composeDir = path.dirname(config.workspace.compose_file);
   const rendered = await run(
@@ -119,16 +127,69 @@ async function start(config, state, serviceName) {
     composeDir,
   );
   const hash = createHash("sha256").update(rendered.stdout).digest("hex");
-  const upArgs = [
-    "compose",
-    "--env-file",
-    config.workspace.env_file,
-    "up",
-    "--build",
-    "-d",
-  ];
-  if (serviceName) upArgs.push("--no-deps", serviceName);
+
+  let upArgs;
+  if (serviceName && imageName && containerName) {
+    try {
+      await run("docker", ["container", "inspect", containerName], composeDir);
+      await run("docker", ["stop", containerName], composeDir);
+      await run(
+        "docker",
+        ["rename", containerName, `${containerName}-preserved`],
+        composeDir,
+      );
+    } catch {
+      // Container is not present; compose will create it.
+    }
+
+    const overridePath = "/tmp/gx-local-runtime-override.yml";
+    await writeFile(
+      overridePath,
+      `services:\n  ${serviceName}:\n    image: ${imageName}\n    container_name: ${containerName}\n`,
+    );
+    upArgs = [
+      "compose",
+      "-f",
+      config.workspace.compose_file,
+      "-f",
+      overridePath,
+      "--env-file",
+      config.workspace.env_file,
+      "up",
+      "--no-deps",
+      "-d",
+      serviceName,
+    ];
+  } else {
+    upArgs = [
+      "compose",
+      "--env-file",
+      config.workspace.env_file,
+      "up",
+      "--build",
+      "-d",
+    ];
+    if (serviceName) upArgs.push("--no-deps", serviceName);
+  }
   await run("docker", upArgs, composeDir);
+
+  if (serviceName && containerName) {
+    const running = await run(
+      "docker",
+      [
+        "ps",
+        "--filter",
+        `label=com.docker.compose.service=${serviceName}`,
+        "--format",
+        "{{.Names}}",
+      ],
+      composeDir,
+    );
+    const actualName = running.stdout.split("\n")[0];
+    if (actualName && actualName !== containerName) {
+      await run("docker", ["rename", actualName, containerName], composeDir);
+    }
+  }
 
   const now = new Date().toISOString();
   const nextState = {
@@ -144,7 +205,12 @@ async function start(config, state, serviceName) {
     nextState.services ?? {},
   )) {
     if (!serviceName || currentName === serviceName) {
-      nextState.services[currentName] = { ...serviceState, status: "running" };
+      nextState.services[currentName] = {
+        ...serviceState,
+        status: "running",
+        ...(containerName ? { container: containerName } : {}),
+        ...(imageName ? { image: imageName } : {}),
+      };
     }
   }
   await writeYaml(statePath, nextState);
@@ -177,9 +243,9 @@ async function stop(config, state, serviceName) {
   return await status(config, nextState, serviceName);
 }
 
-async function restart(config, state, serviceName) {
+async function restart(config, state, serviceName, imageName, containerName) {
   await stop(config, state, serviceName);
-  return start(config, state, serviceName);
+  return start(config, state, serviceName, imageName, containerName);
 }
 
 async function verifyConstraints(config) {
@@ -219,6 +285,8 @@ const action = process.argv[2] ?? "status";
 const config = await loadYaml(configPath);
 const state = await loadYaml(statePath);
 const serviceName = parseServiceArg();
+const imageName = parseNamedArg("--image");
+const containerName = parseNamedArg("--container");
 
 if (!["status", "start", "stop", "restart"].includes(action)) {
   console.error(`Unsupported action: ${action}`);
@@ -236,10 +304,10 @@ try {
     action === "status"
       ? await status(config, state, serviceName)
       : action === "start"
-        ? await start(config, state, serviceName)
+        ? await start(config, state, serviceName, imageName, containerName)
         : action === "stop"
           ? await stop(config, state, serviceName)
-          : await restart(config, state, serviceName);
+          : await restart(config, state, serviceName, imageName, containerName);
   console.log(JSON.stringify(result, null, 2));
 } catch (error) {
   console.error(error instanceof Error ? error.message : String(error));
