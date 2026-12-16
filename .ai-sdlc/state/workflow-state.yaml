@@ -2,11 +2,11 @@ schema_version: 1
 
 workflow:
   id: ai-sdlc-local
-  status: development-in-progress
-  current_phase: development
-  active_agent: infra-developer
-  last_completed_phase: tickets
-  last_event_at: "2026-12-16T22:10:00Z"
+  status: qa-completed
+  current_phase: qa
+  active_agent: null
+  last_completed_phase: qa
+  last_event_at: "2026-12-16T15:21:14Z"
 
 phases:
   requirement:
@@ -57,20 +57,19 @@ phases:
     blocking_reason: null
 
   development:
-    status: in_progress
+    status: completed
     artifact: .ai-sdlc/artifacts/development/requirement-001/development-plan-draft.md
     artifact_version: 1
     started_at: "2026-12-15T00:00:00Z"
-    completed_at: null
+    completed_at: "2026-12-16T15:14:05Z"
     approved_at: null
     approved_by: null
     reopened: false
     downstream_review_required: false
     blocking_reason: null
-    assigned_ticket_id: TICKET-006
-    specialist_agent: INFRA
-    ticket_status: DEPLOYED
-    evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-006-evidence.md
+    assigned_ticket_id: null
+    specialist_agent: null
+    ticket_status: null
 
   deployment:
     status: deployed
@@ -85,16 +84,16 @@ phases:
     blocking_reason: null
 
   qa:
-    status: not_started
+    status: completed
     active_ticket_id: null
-    active_coordinator: qa-coordinator
+    active_coordinator: null
     active_qa_specialist: null
-    artifact: null
-    artifact_version: 0
-    started_at: null
-    completed_at: null
-    approved_at: null
-    approved_by: null
+    artifact: .ai-sdlc/artifacts/qa/requirement-001/TICKET-003-qa-report.md
+    artifact_version: 1
+    started_at: "2026-12-16T15:14:05Z"
+    completed_at: "2026-12-16T15:21:14Z"
+    approved_at: "2026-12-16T15:14:05Z"
+    approved_by: owner
     reopened: false
     downstream_review_required: false
     blocking_reason: Architecture and tickets must be regenerated.
@@ -274,3 +273,21 @@ approval_events:
     pr_number: 1
     pr_merge_commit: fbdb4a34e60b3148f4fe23d78df6fae3b54a5bd4
     evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-006-evidence.md
+  - event: qa-ticket-003-activated
+    requirement_id: requirement-001
+    phase: qa
+    approved_by: owner
+    approved_at: "2026-12-16T15:14:05Z"
+    ticket_id: TICKET-003
+    qa_specialist: BE_QA
+    status: in_progress
+  - event: qa-ticket-003-completed
+    requirement_id: requirement-001
+    phase: qa
+    approved_by: owner
+    approved_at: "2026-12-16T15:21:14Z"
+    ticket_id: TICKET-003
+    qa_specialist: BE_QA
+    status: QA_DONE
+    result: PASS
+    evidence: .ai-sdlc/artifacts/qa/requirement-001/TICKET-003-qa-report.md
