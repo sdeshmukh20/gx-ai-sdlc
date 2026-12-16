@@ -1,0 +1,46 @@
+schema_version: 1
+status: approved
+approved_by: owner
+approved_at: "2026-12-16T15:30:00Z"
+
+profile:
+  active_profile_id: ticket-006
+  source_ticket: TICKET-006
+  source_pr_merge_commit: fbdb4a34e60b3148f4fe23d78df6fae3b54a5bd4
+  compose_project: gx-app
+
+workspace:
+  root: /Users/sdeshmukh/DEV/HEX-TASK/gx-ai-sdlc-workspace
+  compose_file: /Users/sdeshmukh/DEV/HEX-TASK/gx-ai-sdlc-workspace/code_base/gx-infra/docker-compose.yml
+  env_file: /Users/sdeshmukh/DEV/HEX-TASK/gx-ai-sdlc-workspace/code_base/gx-infra/.env.example
+
+docker:
+  constraint_catalog: .ai-sdlc/config/constraints.yaml
+  network: gx-app-network
+
+compose:
+  services:
+    - gx-api-account
+    - gx-gateway
+    - gx-bank-ui
+  host_ports:
+    frontend: 5173
+    gateway: 8081
+  backend_host_port: none
+
+retention:
+  stop_method: docker_compose_stop
+  preserve_containers: true
+  preserve_images: true
+  down_allowed: false
+  remove_container_allowed: false
+  remove_image_allowed: false
+  prune_allowed: false
+  removal_requires_owner_approval: true
+
+approval_gates:
+  status: no_approval_required
+  start: owner_prompt
+  stop: owner_prompt
+  restart: owner_prompt
+  remove: explicit_owner_confirmation

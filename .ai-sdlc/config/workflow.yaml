@@ -55,6 +55,9 @@ constraints:
   conflict_action: block_and_record_failure_or_clarification
 development:
   catalog: .ai-sdlc/config/development.yaml
+local_runtime:
+  catalog: .ai-sdlc/config/local-runtime.yaml
+  state: .ai-sdlc/state/local-runtime-state.yaml
 guidelines:
   registry: .ai-sdlc/config/guideline-registry.yaml
 

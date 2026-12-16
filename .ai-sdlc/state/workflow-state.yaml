@@ -291,3 +291,5 @@ approval_events:
     status: QA_DONE
     result: PASS
     evidence: .ai-sdlc/artifacts/qa/requirement-001/TICKET-003-qa-report.md
+
+local_runtime: .ai-sdlc/state/local-runtime-state.yaml

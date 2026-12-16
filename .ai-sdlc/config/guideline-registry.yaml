@@ -4,6 +4,7 @@ status: approved
 shared:
   - .github/skills/developer-guidelines/SKILL.md
   - .github/skills/qa-guidelines/SKILL.md
+  - .github/skills/local-docker-lifecycle/SKILL.md
 
 repositories:
   gx-lib-api-*:
@@ -59,6 +60,7 @@ agent_artifact_loading:
   release_notes:
     - overview
     - approved implementation and QA summaries
+  local_docker: .github/skills/local-docker-lifecycle/SKILL.md
 
 ticket_skills:
   hierarchy: .github/skills/ticket-hierarchy/SKILL.md

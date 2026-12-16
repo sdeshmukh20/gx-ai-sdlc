@@ -12,7 +12,17 @@ execution:
   active_agent_limit: 1
   active_coordinator_types: [Development Coordinator, QA Coordinator]
   active_specialist_types:
-    [BE_API_SPEC, BE, FE, INFRA, BE_API_SPEC_QA, BE_QA, FE_QA, INFRA_QA]
+    [
+      BE_API_SPEC,
+      BE,
+      FE,
+      INFRA,
+      BE_API_SPEC_QA,
+      BE_QA,
+      FE_QA,
+      INFRA_QA,
+      LOCAL_DOCKER,
+    ]
   active_ticket_limit: 1
   ticket_selection:
     eligible_status: BACKLOG
@@ -57,6 +67,11 @@ agents:
   INFRA_QA:
     repository_pattern: gx-infra
     guideline: .github/skills/qa-guidelines/SKILL.md
+  LOCAL_DOCKER:
+    agent: local-docker-agent
+    guideline: .github/skills/local-docker-lifecycle/SKILL.md
+    runtime_config: .ai-sdlc/config/local-runtime.yaml
+    runtime_state: .ai-sdlc/state/local-runtime-state.yaml
 
 shared_guidelines:
   registry: .ai-sdlc/config/guideline-registry.yaml
@@ -65,6 +80,7 @@ shared_guidelines:
   lifecycle_skill: .github/skills/ticket-lifecycle/SKILL.md
   dependencies_skill: .github/skills/ticket-dependencies/SKILL.md
   qa_guidelines: .github/skills/qa-guidelines/SKILL.md
+  local_docker_lifecycle: .github/skills/local-docker-lifecycle/SKILL.md
 
 label_assignment:
   rule: Assign a Story to exactly one specialist from its one primary component label.
@@ -202,6 +218,16 @@ agent_scope:
       - .ai-sdlc/artifacts/tickets/requirement-NNN/tickets/TICKET-NNN.md status_and_evidence_fields
       - .ai-sdlc/artifacts/tickets/requirement-NNN/ticket-index.yaml qa_status_fields
       - .ai-sdlc/state/workflow-state.yaml phases.qa
+  local_docker_agent:
+    allowed_mutations:
+      - .ai-sdlc/state/local-runtime-state.yaml
+      - .ai-sdlc/artifacts/runtime/local-docker/**
+    forbidden_mutations:
+      - application_repository_worktrees
+      - ticket_status
+      - ticket_artifacts
+      - workflow_phase
+      - lifecycle_catalog
   read_only:
     - .ai-sdlc/artifacts/requirements/**
     - .ai-sdlc/artifacts/architecture/**
@@ -333,3 +359,20 @@ qa_execution:
   qa_report_template: .ai-sdlc/templates/qa-report.md
   qa_report_path: .ai-sdlc/artifacts/qa/requirement-NNN/TICKET-NNN-qa-report.md
   agent_may_modify_application_source: false
+
+local_runtime:
+  agent: LOCAL_DOCKER
+  authority_config: .ai-sdlc/config/local-runtime.yaml
+  state_file: .ai-sdlc/state/local-runtime-state.yaml
+  controller: scripts/local-docker-runtime.mjs
+  constraint_catalog: .ai-sdlc/config/constraints.yaml
+  owner_actions:
+    - status
+    - start
+    - stop
+    - restart
+  start_profile: ticket-006
+  ticket_lifecycle_mutation: false
+  preserve_containers: true
+  preserve_images: true
+  removal_requires_owner_approval: true
