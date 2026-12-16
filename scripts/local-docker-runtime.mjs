@@ -78,6 +78,15 @@ async function status(config, state) {
           : "partial",
     last_action: state.last_action ?? "status",
   };
+
+  for (const [serviceName, serviceState] of Object.entries(nextState.services ?? {})) {
+    const containerName = serviceState.container;
+    const container = containers.find((item) => item.Name === containerName);
+    nextState.services[serviceName] = {
+      ...serviceState,
+      status: container ? (container.State === "running" ? "running" : "stopped") : "stopped",
+    };
+  }
   await writeYaml(statePath, nextState);
   return { ok: true, status: nextState.status, containers };
 }
@@ -85,7 +94,6 @@ async function status(config, state) {
 async function start(config, state) {
   await verifyConstraints(config);
   const composeDir = path.dirname(config.workspace.compose_file);
-  await run("docker", ["context", "use", config.docker.context], composeDir);
   const rendered = await run(
     "docker",
     ["compose", "--env-file", config.workspace.env_file, "config"],
@@ -107,6 +115,10 @@ async function start(config, state) {
     last_action: "started",
     last_action_at: now,
   };
+
+  for (const [serviceName, serviceState] of Object.entries(nextState.services ?? {})) {
+    nextState.services[serviceName] = { ...serviceState, status: "running" };
+  }
   await writeYaml(statePath, nextState);
   return { ok: true, action: "started", configurationHash: hash };
 }
@@ -114,7 +126,6 @@ async function start(config, state) {
 async function stop(config, state) {
   await verifyConstraints(config);
   const composeDir = path.dirname(config.workspace.compose_file);
-  await run("docker", ["context", "use", config.docker.context], composeDir);
   await run(
     "docker",
     ["compose", "--env-file", config.workspace.env_file, "stop"],
@@ -128,6 +139,10 @@ async function stop(config, state) {
     last_action: "stopped",
     last_action_at: now,
   };
+
+  for (const [serviceName, serviceState] of Object.entries(nextState.services ?? {})) {
+    nextState.services[serviceName] = { ...serviceState, status: "stopped" };
+  }
   await writeYaml(statePath, nextState);
   return { ok: true, action: "stopped" };
 }
