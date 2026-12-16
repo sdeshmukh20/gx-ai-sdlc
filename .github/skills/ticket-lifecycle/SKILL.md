@@ -95,3 +95,12 @@ Subtasks represent implementation or preparation units. They close when their sc
 - Use the exact Java base image from `.ai-sdlc/config/constraints.yaml`.
 - Docker image build is required before local component deployment confirmation.
 - `DEV_DONE` does not imply that Docker image build or deployment passed.
+
+## QA Specialist Mapping
+
+- BE_API_SPEC Story: BE API Spec QA
+- BE or GATEWAY Story: BE QA
+- FE Story: FE QA
+- INFRA Story: INFRA QA
+- QA coordinator selects exactly one deployed Story and assigns one specialist.
+- QA reports use `.ai-sdlc/artifacts/qa/requirement-NNN/TICKET-NNN-qa-report.md`.

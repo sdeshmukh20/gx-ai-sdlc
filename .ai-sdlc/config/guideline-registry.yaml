@@ -3,6 +3,7 @@ status: approved
 
 shared:
   - .github/skills/developer-guidelines/SKILL.md
+  - .github/skills/qa-guidelines/SKILL.md
 
 repositories:
   gx-lib-api-*:
@@ -66,3 +67,4 @@ ticket_skills:
   validation: .github/skills/ticket-validation/SKILL.md
   lifecycle: .github/skills/ticket-lifecycle/SKILL.md
   api_contract_impact: .github/skills/ticket-api-contract-impact/SKILL.md
+  qa: .github/skills/qa-guidelines/SKILL.md

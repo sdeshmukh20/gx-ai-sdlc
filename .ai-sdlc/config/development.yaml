@@ -10,13 +10,15 @@ canonical_rule:
 execution:
   environment: local
   active_agent_limit: 1
-  active_specialist_types: [BE_API_SPEC, BE, FE, INFRA, QA]
+  active_coordinator_types: [Development Coordinator, QA Coordinator]
+  active_specialist_types:
+    [BE_API_SPEC, BE, FE, INFRA, BE_API_SPEC_QA, BE_QA, FE_QA, INFRA_QA]
   active_ticket_limit: 1
   ticket_selection:
     eligible_status: BACKLOG
     blocking_dependency_status: satisfied
     ticket_must_have_single_primary_component_label: true
-  lock_rule: Only one agent and one ticket may use the local environment at a time. BE_API_SPEC, BE, FE, INFRA, and QA agents must not run concurrently.
+  lock_rule: Only one agent and one ticket may use the local environment at a time. Development specialists and QA specialists, including BE_API_SPEC_QA, BE_QA, FE_QA, and INFRA_QA, must not run concurrently.
   no_ticket_action: Stop and report that no eligible ticket is available.
   dependency_authority: .ai-sdlc/artifacts/tickets/requirement-NNN/ticket-index.yaml
   dependency_check: Resolve blocking dependencies from the requirement ticket-index.yaml before changing ticket status or starting work.
@@ -40,6 +42,21 @@ agents:
   BE_API_SPEC:
     repository_pattern: gx-lib-api-*
     guideline: .github/skills/contract-guidelines/SKILL.md
+  QA_COORDINATOR:
+    agent: qa-coordinator
+    responsibility: Select exactly one deployed Story and assign one specialist QA agent.
+  BE_API_SPEC_QA:
+    repository_pattern: gx-lib-api-*
+    guideline: .github/skills/qa-guidelines/SKILL.md
+  BE_QA:
+    repository_patterns: [gx-api-*, gx-gateway]
+    guideline: .github/skills/qa-guidelines/SKILL.md
+  FE_QA:
+    repository_pattern: gx-bank-ui
+    guideline: .github/skills/qa-guidelines/SKILL.md
+  INFRA_QA:
+    repository_pattern: gx-infra
+    guideline: .github/skills/qa-guidelines/SKILL.md
 
 shared_guidelines:
   registry: .ai-sdlc/config/guideline-registry.yaml
@@ -47,6 +64,7 @@ shared_guidelines:
   ticket_lifecycle: .ai-sdlc/config/ticket-lifecycle.yaml
   lifecycle_skill: .github/skills/ticket-lifecycle/SKILL.md
   dependencies_skill: .github/skills/ticket-dependencies/SKILL.md
+  qa_guidelines: .github/skills/qa-guidelines/SKILL.md
 
 label_assignment:
   rule: Assign a Story to exactly one specialist from its one primary component label.
@@ -173,6 +191,17 @@ agent_scope:
       - application_repository_epic_feature_branch_merge
       - .ai-sdlc/artifacts/development/requirement-NNN/**
       - .ai-sdlc/artifacts/tickets/requirement-NNN/ticket-index.yaml pr_review_evidence_fields
+  qa_coordinator:
+    allowed_mutations:
+      - .ai-sdlc/state/workflow-state.yaml phases.qa
+      - .ai-sdlc/artifacts/qa/requirement-NNN/**
+      - .ai-sdlc/artifacts/tickets/requirement-NNN/ticket-index.yaml qa_assignment_fields
+  qa_specialist:
+    allowed_mutations:
+      - .ai-sdlc/artifacts/qa/requirement-NNN/**
+      - .ai-sdlc/artifacts/tickets/requirement-NNN/tickets/TICKET-NNN.md status_and_evidence_fields
+      - .ai-sdlc/artifacts/tickets/requirement-NNN/ticket-index.yaml qa_status_fields
+      - .ai-sdlc/state/workflow-state.yaml phases.qa
   read_only:
     - .ai-sdlc/artifacts/requirements/**
     - .ai-sdlc/artifacts/architecture/**
@@ -196,6 +225,19 @@ phase_handoff:
     - record_development_summary
     - handoff_to_specialist
     - stop_on_phase_completion_or_failure
+
+qa_handoff:
+  controller: QA Coordinator
+  coordinator: QA Coordinator
+  coordinator_responsibilities:
+    - verify_qa_phase_owner_approval
+    - load_central_qa_and_lifecycle_configuration
+    - select_one_deployed_ticket_or_owner_named_ticket
+    - verify_deployment_evidence_and_environment_lock
+    - assign_one_specialist_qa_agent
+    - record_qa_assignment
+    - handoff_to_specialist_qa
+    - stop_on_qa_completion_or_failure
 
 branch_handoff:
   epic_branch:
@@ -271,3 +313,23 @@ docker_image_build:
     - health_check_result
     - endpoint_verification_result
     - container_cleanup_result
+
+qa_execution:
+  eligible_status: DEPLOYED
+  active_ticket_limit: 1
+  active_agent_limit: 1
+  owner_selection_required: true
+  start_transition: DEPLOYED_to_QA
+  pass_transition: QA_to_QA_DONE
+  failure_transition:
+    - QA_to_DEPLOYED
+    - QA_to_QA_DONE_with_defect_only_if_owner_approved
+  specialist_mapping:
+    BE_API_SPEC: BE_API_SPEC_QA
+    BE: BE_QA
+    GATEWAY: BE_QA
+    FE: FE_QA
+    INFRA: INFRA_QA
+  qa_report_template: .ai-sdlc/templates/qa-report.md
+  qa_report_path: .ai-sdlc/artifacts/qa/requirement-NNN/TICKET-NNN-qa-report.md
+  agent_may_modify_application_source: false

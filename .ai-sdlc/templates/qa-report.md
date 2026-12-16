@@ -1,5 +1,14 @@
 # QA Report
 
+## Ticket
+
+- Requirement:
+- Ticket:
+- TDD:
+- QA Specialist:
+- Lifecycle Status Before QA:
+- Lifecycle Status After QA:
+
 ## Scope
 
 ## Environment
