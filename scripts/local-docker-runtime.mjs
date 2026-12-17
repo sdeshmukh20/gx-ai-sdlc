@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readFile, writeFile } from "node:fs/promises";
+import { access, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
 
@@ -118,19 +118,35 @@ async function status(config, state, serviceName) {
   };
 }
 
-async function resolveDeploymentManifest(config, manifestPath, ticketId, serviceName, imageName, containerName) {
-  if (!manifestPath) return { envFile: config.workspace.env_file, manifest: undefined };
+async function resolveDeploymentManifest(
+  config,
+  manifestPath,
+  ticketId,
+  serviceName,
+  imageName,
+  containerName,
+) {
+  if (!manifestPath)
+    return { envFile: config.workspace.env_file, manifest: undefined };
 
   let absoluteManifestPath;
   if (path.isAbsolute(manifestPath)) {
     absoluteManifestPath = manifestPath;
   } else {
-    const registryPath = path.join(aiRoot, ".ai-sdlc/config/repository-registry.yaml");
+    const registryPath = path.join(
+      aiRoot,
+      ".ai-sdlc/config/repository-registry.yaml",
+    );
     const repositoryRegistry = await loadYaml(registryPath);
-    const [repositoryName, ...relativeParts] = manifestPath.split(/[\\/]+/).filter(Boolean);
-    const repositoryConfig = repositoryRegistry.application_repositories?.[repositoryName];
+    const [repositoryName, ...relativeParts] = manifestPath
+      .split(/[\\/]+/)
+      .filter(Boolean);
+    const repositoryConfig =
+      repositoryRegistry.application_repositories?.[repositoryName];
     if (!repositoryConfig?.path) {
-      throw new Error(`Deployment manifest repository is unknown: ${repositoryName}`);
+      throw new Error(
+        `Deployment manifest repository is unknown: ${repositoryName}`,
+      );
     }
     absoluteManifestPath = path.join(repositoryConfig.path, ...relativeParts);
   }
@@ -139,7 +155,8 @@ async function resolveDeploymentManifest(config, manifestPath, ticketId, service
   if (manifest.schema_version !== 1) {
     throw new Error("Deployment manifest schema_version must be 1");
   }
-  if (!manifest.ticket_id) throw new Error("Deployment manifest requires ticket_id");
+  if (!manifest.ticket_id)
+    throw new Error("Deployment manifest requires ticket_id");
   if (ticketId && manifest.ticket_id !== ticketId) {
     throw new Error("Deployment manifest ticket_id does not match --ticket");
   }
@@ -147,10 +164,14 @@ async function resolveDeploymentManifest(config, manifestPath, ticketId, service
     throw new Error("Deployment manifest environment must be local");
   }
   if (manifest.compose_profile !== config.profile.active_profile_id) {
-    throw new Error("Deployment manifest compose_profile does not match the active profile");
+    throw new Error(
+      "Deployment manifest compose_profile does not match the active profile",
+    );
   }
   if (manifest.owner_confirmation?.approved !== true) {
-    throw new Error("Deployment manifest requires owner_confirmation.approved=true");
+    throw new Error(
+      "Deployment manifest requires owner_confirmation.approved=true",
+    );
   }
 
   const validOwnerLabels = ["INFRA", "BE", "FE", "GATEWAY"];
@@ -158,56 +179,82 @@ async function resolveDeploymentManifest(config, manifestPath, ticketId, service
     throw new Error("Deployment manifest owner_label is invalid");
   }
   if (!["infra", "component"].includes(manifest.deployment_type)) {
-    throw new Error("Deployment manifest deployment_type must be infra or component");
+    throw new Error(
+      "Deployment manifest deployment_type must be infra or component",
+    );
   }
 
   const repositoryRegistry = await loadYaml(
     path.join(aiRoot, ".ai-sdlc/config/repository-registry.yaml"),
   );
   const repository = manifest.repository;
-  const repositoryConfig = repositoryRegistry.application_repositories?.[repository];
+  const repositoryConfig =
+    repositoryRegistry.application_repositories?.[repository];
   if (!repositoryConfig?.path) {
     throw new Error(`Deployment manifest repository is unknown: ${repository}`);
   }
   if (!absoluteManifestPath.startsWith(`${repositoryConfig.path}/`)) {
     throw new Error("Deployment manifest is outside the owning repository");
   }
-  const expectedManifestPath = path.join(repositoryConfig.path, "deployment-manifest.yaml");
+  const expectedManifestPath = path.join(
+    repositoryConfig.path,
+    "deployment-manifest.yaml",
+  );
   if (absoluteManifestPath !== expectedManifestPath) {
     throw new Error(`Deployment manifest must be at ${expectedManifestPath}`);
   }
   const expectedManifestSuffix = `/deployment-manifest.yaml`;
   if (!absoluteManifestPath.endsWith(expectedManifestSuffix)) {
-    throw new Error(`Deployment manifest path must end with ${expectedManifestSuffix}`);
+    throw new Error(
+      `Deployment manifest path must end with ${expectedManifestSuffix}`,
+    );
   }
 
   const manifestText = await readFile(absoluteManifestPath, "utf8");
   const ticketComment = manifestText.match(/^# Ticket: (TICKET-[0-9]{3})\s*$/m);
   if (!ticketComment) {
-    throw new Error("Deployment manifest requires '# Ticket: TICKET-NNN' comment");
+    throw new Error(
+      "Deployment manifest requires '# Ticket: TICKET-NNN' comment",
+    );
   }
   if (ticketComment[1] !== manifest.ticket_id) {
-    throw new Error("Deployment manifest Ticket comment does not match ticket_id");
+    throw new Error(
+      "Deployment manifest Ticket comment does not match ticket_id",
+    );
   }
 
   const ownerRepositoryMatches =
     (manifest.owner_label === "INFRA" && repository === "gx-infra") ||
-    (manifest.owner_label === "BE" && (repository.startsWith("gx-api-") || repository === "gx-gateway")) ||
+    (manifest.owner_label === "BE" &&
+      (repository.startsWith("gx-api-") || repository === "gx-gateway")) ||
     (manifest.owner_label === "FE" && repository === "gx-bank-ui") ||
     (manifest.owner_label === "GATEWAY" && repository === "gx-gateway");
   if (!ownerRepositoryMatches) {
-    throw new Error("Deployment manifest owner_label and repository do not match");
+    throw new Error(
+      "Deployment manifest owner_label and repository do not match",
+    );
   }
-  if (manifest.deployment_type !== (manifest.owner_label === "INFRA" ? "infra" : "component")) {
-    throw new Error("Deployment manifest deployment_type does not match owner_label");
+  if (
+    manifest.deployment_type !==
+    (manifest.owner_label === "INFRA" ? "infra" : "component")
+  ) {
+    throw new Error(
+      "Deployment manifest deployment_type does not match owner_label",
+    );
   }
 
   if (!manifest.revision?.manifest_commit) {
     throw new Error("Deployment manifest requires revision.manifest_commit");
   }
-  const { stdout: headCommit } = await run("git", ["rev-parse", "HEAD"], repositoryConfig.path);
+  const { stdout: headCommit } = await run(
+    "git",
+    ["rev-parse", "HEAD"],
+    repositoryConfig.path,
+  );
   if (headCommit !== manifest.revision.manifest_commit) {
-    throw new Error("Deployment manifest commit does not match the owning repository HEAD");
+    throw new Error(
+      "Deployment manifest commit does not match the owning repository HEAD",
+    );
   }
 
   if (!manifest.properties || typeof manifest.properties !== "object") {
@@ -221,13 +268,22 @@ async function resolveDeploymentManifest(config, manifestPath, ticketId, service
   }
   if (manifest.deployment_type === "component") {
     if (!manifest.consumer_service) {
-      throw new Error("Component deployment manifest requires consumer_service");
+      throw new Error(
+        "Component deployment manifest requires consumer_service",
+      );
     }
-    if (manifest.services.length !== 1 || manifest.services[0] !== manifest.consumer_service) {
-      throw new Error("Component deployment manifest must own exactly its consumer_service");
+    if (
+      manifest.services.length !== 1 ||
+      manifest.services[0] !== manifest.consumer_service
+    ) {
+      throw new Error(
+        "Component deployment manifest must own exactly its consumer_service",
+      );
     }
     if (!manifest.image?.repository || !manifest.image?.tag) {
-      throw new Error("Component deployment manifest requires image repository and tag");
+      throw new Error(
+        "Component deployment manifest requires image repository and tag",
+      );
     }
     if (serviceName && !manifest.services.includes(serviceName)) {
       throw new Error("--service is not owned by the deployment manifest");
@@ -236,20 +292,32 @@ async function resolveDeploymentManifest(config, manifestPath, ticketId, service
     throw new Error("INFRA manifests must not declare an application image");
   } else if (manifest.owner_label === "INFRA") {
     const applicationServices = config.compose.services ?? [];
-    const declaredApplicationServices = manifest.services.filter((item) => applicationServices.includes(item));
+    const declaredApplicationServices = manifest.services.filter((item) =>
+      applicationServices.includes(item),
+    );
     if (declaredApplicationServices.length > 0) {
-      throw new Error("INFRA manifests must not declare application consumer services");
+      throw new Error(
+        "INFRA manifests must not declare application consumer services",
+      );
     }
   }
 
   const envLines = [];
   const resolvedSecrets = [];
-  for (const [propertyName, propertySpec] of Object.entries(manifest.properties)) {
+  for (const [propertyName, propertySpec] of Object.entries(
+    manifest.properties,
+  )) {
     if (!/^[_A-Z][_A-Z0-9]*$/.test(propertyName)) {
       throw new Error(`Invalid deployment property name: ${propertyName}`);
     }
-    if (!propertySpec || typeof propertySpec !== "object" || !("value" in propertySpec)) {
-      throw new Error(`Deployment property must contain an approved value: ${propertyName}`);
+    if (
+      !propertySpec ||
+      typeof propertySpec !== "object" ||
+      !("value" in propertySpec)
+    ) {
+      throw new Error(
+        `Deployment property must contain an approved value: ${propertyName}`,
+      );
     }
 
     const value = String(propertySpec.value);
@@ -257,29 +325,45 @@ async function resolveDeploymentManifest(config, manifestPath, ticketId, service
       throw new Error(`Required deployment property is empty: ${propertyName}`);
     }
     if (propertySpec.classification === "secret") {
-      throw new Error(`Secret property value must use secret_refs: ${propertyName}`);
+      throw new Error(
+        `Secret property value must use secret_refs: ${propertyName}`,
+      );
     }
     envLines.push(`${propertyName}=${value}`);
   }
 
-  for (const [propertyName, secretSpec] of Object.entries(manifest.secret_refs)) {
+  for (const [propertyName, secretSpec] of Object.entries(
+    manifest.secret_refs,
+  )) {
     if (!/^[_A-Z][_A-Z0-9]*$/.test(propertyName)) {
-      throw new Error(`Invalid deployment secret property name: ${propertyName}`);
+      throw new Error(
+        `Invalid deployment secret property name: ${propertyName}`,
+      );
     }
-    if (!secretSpec || typeof secretSpec !== "object" || !secretSpec.secret_ref) {
+    if (
+      !secretSpec ||
+      typeof secretSpec !== "object" ||
+      !secretSpec.secret_ref
+    ) {
       throw new Error(`Invalid secret reference for ${propertyName}`);
     }
-    if (Object.prototype.hasOwnProperty.call(secretSpec, "value") ||
-        Object.prototype.hasOwnProperty.call(secretSpec, "password") ||
-        Object.prototype.hasOwnProperty.call(secretSpec, "token") ||
-        Object.prototype.hasOwnProperty.call(secretSpec, "secret_value")) {
-      throw new Error(`Secret values are forbidden in deployment manifests: ${propertyName}`);
+    if (
+      Object.prototype.hasOwnProperty.call(secretSpec, "value") ||
+      Object.prototype.hasOwnProperty.call(secretSpec, "password") ||
+      Object.prototype.hasOwnProperty.call(secretSpec, "token") ||
+      Object.prototype.hasOwnProperty.call(secretSpec, "secret_value")
+    ) {
+      throw new Error(
+        `Secret values are forbidden in deployment manifests: ${propertyName}`,
+      );
     }
 
     const secretRef = secretSpec.secret_ref;
     const value = process.env[propertyName] ?? process.env[secretRef];
     if (value === undefined || value === "") {
-      throw new Error(`Secret reference is unresolved for ${propertyName}: ${secretRef}`);
+      throw new Error(
+        `Secret reference is unresolved for ${propertyName}: ${secretRef}`,
+      );
     }
     resolvedSecrets.push({ propertyName, secretRef, value });
     process.env[propertyName] = value;
@@ -298,7 +382,15 @@ async function resolveDeploymentManifest(config, manifestPath, ticketId, service
   };
 }
 
-async function start(config, state, serviceName, imageName, containerName, manifestPath, ticketId) {
+async function start(
+  config,
+  state,
+  serviceName,
+  imageName,
+  containerName,
+  manifestPath,
+  ticketId,
+) {
   await verifyConstraints(config);
   const resolvedManifest = await resolveDeploymentManifest(
     config,
@@ -318,7 +410,9 @@ async function start(config, state, serviceName, imageName, containerName, manif
     }
     imageName = manifestImageName;
     if (!containerName) {
-      const safeTicketId = resolvedManifest.manifest.ticket_id.replace(/[^A-Za-z0-9_-]/g, "-").toLowerCase();
+      const safeTicketId = resolvedManifest.manifest.ticket_id
+        .replace(/[^A-Za-z0-9_-]/g, "-")
+        .toLowerCase();
       containerName = `${resolvedManifest.manifest.consumer_service}-${safeTicketId}`;
     }
   }
@@ -332,17 +426,18 @@ async function start(config, state, serviceName, imageName, containerName, manif
 
   let redactedRendered = rendered.stdout;
   for (const secret of resolvedManifest.resolvedSecrets ?? []) {
-    redactedRendered = redactedRendered.split(secret.value).join(`[secret_ref:${secret.secretRef}]`);
+    redactedRendered = redactedRendered
+      .split(secret.value)
+      .join(`[secret_ref:${secret.secretRef}]`);
   }
   const redactedManifest = resolvedManifest.manifest
     ? JSON.stringify({
         ...resolvedManifest.manifest,
         properties: resolvedManifest.manifest.properties,
         secret_refs: Object.fromEntries(
-          Object.entries(resolvedManifest.manifest.secret_refs ?? {}).map(([name, spec]) => [
-            name,
-            { secret_ref: spec.secret_ref },
-          ]),
+          Object.entries(resolvedManifest.manifest.secret_refs ?? {}).map(
+            ([name, spec]) => [name, { secret_ref: spec.secret_ref }],
+          ),
         ),
       })
     : "";
@@ -428,14 +523,7 @@ async function start(config, state, serviceName, imageName, containerName, manif
       serviceName,
     ];
   } else {
-    upArgs = [
-      "compose",
-      "--env-file",
-      runtimeEnvFile,
-      "up",
-      "--build",
-      "-d",
-    ];
+    upArgs = ["compose", "--env-file", runtimeEnvFile, "up", "--build", "-d"];
     if (serviceName) upArgs.push("--no-deps", serviceName);
   }
   await run("docker", upArgs, composeDir);
@@ -471,12 +559,15 @@ async function start(config, state, serviceName, imageName, containerName, manif
           active_ticket: resolvedManifest.manifest.ticket_id,
           deployment_manifest: resolvedManifest.manifestPath,
           manifest_commit: resolvedManifest.manifest.revision?.manifest_commit,
-          manifest_owner_confirmation: resolvedManifest.manifest.owner_confirmation,
+          manifest_owner_confirmation:
+            resolvedManifest.manifest.owner_confirmation,
         }
       : {}),
   };
 
-  for (const [currentName, serviceState] of Object.entries(nextState.services ?? {})) {
+  for (const [currentName, serviceState] of Object.entries(
+    nextState.services ?? {},
+  )) {
     if (!serviceName || currentName === serviceName) {
       nextState.services[currentName] = {
         ...serviceState,
@@ -516,9 +607,25 @@ async function stop(config, state, serviceName) {
   return await status(config, nextState, serviceName);
 }
 
-async function restart(config, state, serviceName, imageName, containerName, manifestPath, ticketId) {
+async function restart(
+  config,
+  state,
+  serviceName,
+  imageName,
+  containerName,
+  manifestPath,
+  ticketId,
+) {
   await stop(config, state, serviceName);
-  return start(config, state, serviceName, imageName, containerName, manifestPath, ticketId);
+  return start(
+    config,
+    state,
+    serviceName,
+    imageName,
+    containerName,
+    manifestPath,
+    ticketId,
+  );
 }
 
 async function verifyConstraints(config) {
@@ -554,14 +661,67 @@ async function verifyConstraints(config) {
   return expected;
 }
 
+async function findLatestDeploymentManifest(config, state) {
+  const registryPath = path.join(aiRoot, ".ai-sdlc/config/repository-registry.yaml");
+  const registry = await loadYaml(registryPath);
+
+  if (state.deployment_manifest) {
+    const preferred = path.isAbsolute(state.deployment_manifest)
+      ? state.deployment_manifest
+      : path.join(workspaceRoot, state.deployment_manifest);
+    try {
+      await access(preferred);
+      const manifest = await loadYaml(preferred);
+      if (
+        manifest.environment === "local" &&
+        manifest.compose_profile === config.profile.active_profile_id &&
+        manifest.owner_confirmation?.approved === true
+      ) {
+        return preferred;
+      }
+    } catch {
+      // Continue to repository manifest discovery.
+    }
+  }
+
+  const candidates = [];
+  for (const [repositoryName, repositoryConfig] of Object.entries(
+    registry.application_repositories ?? {},
+  )) {
+    const manifestPath = path.join(repositoryConfig.path, "deployment-manifest.yaml");
+    try {
+      await access(manifestPath);
+      const manifest = await loadYaml(manifestPath);
+      if (
+        manifest.repository === repositoryName &&
+        manifest.environment === "local" &&
+        manifest.compose_profile === config.profile.active_profile_id &&
+        manifest.owner_confirmation?.approved === true
+      ) {
+        candidates.push({ manifestPath, manifest });
+      }
+    } catch {
+      // Optional manifest absent or unreadable.
+    }
+  }
+
+  candidates.sort((left, right) => {
+    const leftId = Number(String(left.manifest.ticket_id).replace(/\D/g, "")) || 0;
+    const rightId = Number(String(right.manifest.ticket_id).replace(/\D/g, "")) || 0;
+    return rightId - leftId;
+  });
+
+  return candidates[0]?.manifestPath;
+}
+
 const action = process.argv[2] ?? "status";
 const config = await loadYaml(configPath);
 const state = await loadYaml(statePath);
 const serviceName = parseServiceArg();
 const imageName = parseNamedArg("--image");
 const containerName = parseNamedArg("--container");
-const manifestPath = parseNamedArg("--manifest");
-const ticketId = parseNamedArg("--ticket");
+let manifestPath = parseNamedArg("--manifest");
+let ticketId = parseNamedArg("--ticket");
 
 if (!["status", "start", "stop", "restart"].includes(action)) {
   console.error(`Unsupported action: ${action}`);
@@ -574,15 +734,44 @@ if (serviceName && !config.compose.services.includes(serviceName)) {
 }
 
 try {
+  if ((action === "start" || action === "restart") && !manifestPath) {
+    manifestPath = await findLatestDeploymentManifest(config, state);
+  }
+  if (manifestPath && !ticketId) {
+    const selectedManifest = await loadYaml(
+      path.isAbsolute(manifestPath)
+        ? manifestPath
+        : manifestPath.startsWith("gx-")
+          ? path.join(workspaceRoot, manifestPath)
+          : manifestPath,
+    );
+    ticketId = selectedManifest.ticket_id;
+  }
   await verifyConstraints(config);
   const result =
     action === "status"
       ? await status(config, state, serviceName)
       : action === "start"
-        ? await start(config, state, serviceName, imageName, containerName, manifestPath, ticketId)
+        ? await start(
+            config,
+            state,
+            serviceName,
+            imageName,
+            containerName,
+            manifestPath,
+            ticketId,
+          )
         : action === "stop"
           ? await stop(config, state, serviceName)
-          : await restart(config, state, serviceName, imageName, containerName, manifestPath, ticketId);
+          : await restart(
+              config,
+              state,
+              serviceName,
+              imageName,
+              containerName,
+              manifestPath,
+              ticketId,
+            );
   console.log(JSON.stringify(result, null, 2));
 } catch (error) {
   console.error(error instanceof Error ? error.message : String(error));

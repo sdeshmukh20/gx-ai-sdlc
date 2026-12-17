@@ -175,6 +175,7 @@ local_deployment:
     fixed_filename: deployment-manifest.yaml
     one_manifest_per_repository: true
     ticket_id_comment_required: true
+    optional: true
     ownership:
       INFRA: gx-infra
       BE: gx-api-* | gx-gateway

@@ -34,6 +34,12 @@ deployment_manifests:
   fixed_filename: deployment-manifest.yaml
   one_manifest_per_repository: true
   ticket_id_comment_required: true
+  optional: true
+  startup_selection:
+    prefer_runtime_state_manifest: true
+    discover_fixed_repository_manifest: true
+    latest_ticket_priority: true
+    fallback_to_profile_compose: true
   ownership:
     INFRA: gx-infra
     BE: gx-api-* | gx-gateway
@@ -102,9 +108,9 @@ testing:
   rule_id: GX-LRT-001
 
 secret_resolver:
-    type: process_environment
-    source_owner: owner_or_deployment_operator
-    secret_values_allowed: false
-    property_name_first: true
-    secret_ref_fallback: true
-    resolved_values_may_persist: false
+  type: process_environment
+  source_owner: owner_or_deployment_operator
+  secret_values_allowed: false
+  property_name_first: true
+  secret_ref_fallback: true
+  resolved_values_may_persist: false

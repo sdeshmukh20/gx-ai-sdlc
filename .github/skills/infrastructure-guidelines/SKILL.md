@@ -120,8 +120,4 @@ Never log `.env` values, private keys, credentials, tokens, or secrets. Grafana,
 
 ## Deployment Manifest Ownership
 
-- Each deployable INFRA Ticket must include the fixed `<repository>/deployment-manifest.yaml` in the INFRA PR.
-- The INFRA manifest owns infrastructure services, topology, infrastructure properties, and infrastructure secret references.
-- The INFRA manifest must not build or activate application images owned by BE, FE, or Gateway repositories.
-- The INFRA PR deploys its own infrastructure manifest only; component manifests are deployed by their respective component Tickets.
-- The INFRA repository must contain exactly one `deployment-manifest.yaml` at its root.
+- An INFRA Ticket may include the fixed `<repository>/deployment-manifest.yaml`. If present, it is the only INFRA deployment manifest and must contain the Ticket comment.

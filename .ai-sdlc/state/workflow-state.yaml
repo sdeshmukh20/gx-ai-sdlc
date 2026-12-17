@@ -6,7 +6,7 @@ workflow:
   current_phase: qa
   active_agent: qa-coordinator
   last_completed_phase: qa
-  last_event_at: "2026-12-16T20:11:28Z"
+  last_event_at: "2026-12-17T15:10:46Z"
 
 phases:
   requirement:
@@ -84,19 +84,18 @@ phases:
     blocking_reason: null
 
   qa:
-    status: completed
-    active_ticket_id: TICKET-004
+    status: in_progress
+    active_ticket_id: TICKET-005
     active_coordinator: qa-coordinator
-    active_qa_specialist: BE_QA
-    artifact: .ai-sdlc/artifacts/qa/requirement-001/TICKET-004-qa-report.md
+    active_qa_specialist: FE_QA
+    artifact: .ai-sdlc/artifacts/qa/requirement-001/TICKET-005-qa-report.md
     artifact_version: 1
-    started_at: "2026-12-16T19:49:35Z"
-    completed_at: "2026-12-16T20:11:28Z"
-    approved_at: "2026-12-16T15:14:05Z"
-    approved_by: owner
+    started_at: "2026-12-17T14:47:38Z"
+    completed_at: null
+    approved_at: null
     reopened: false
     downstream_review_required: false
-    blocking_reason: null
+    blocking_reason: "DEF-TICKET-005-QA-001 deployment merge-HEAD/clean-worktree/manifest provenance; DEF-TICKET-005-QA-002 127.0.0.1 CORS and Playwright origin mismatch"
 
   release_notes:
     status: not_started
@@ -156,6 +155,15 @@ failure_events:
     reason: Docker Desktop restart restored Docker Hub TLS trust but Docker Engine changed from 27.4.0 to 29.4.3, conflicting with the exact constraints catalog.
     evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-006-evidence.md
     resolution: Resolved by restoring Docker context colima with Engine 27.4.0; context constraint is now explicitly approved and cataloged.
+  - event: ticket-002-qa-blocked
+    requirement_id: requirement-001
+    ticket_id: TICKET-002
+    phase: qa
+    occurred_at: "2026-12-17T14:29:35Z"
+    status: RESOLVED
+    reason: "Deployed merge commit provenance cannot be verified in the checked-out contract repository; HEAD and working-tree scope mismatch the deployment evidence"
+    evidence: .ai-sdlc/artifacts/qa/requirement-001/TICKET-002-qa-report.md
+    resolution: "Repository remediation verified exact merge HEAD 1f07583cfb99c074f766bba684565cea8b6efc91, clean worktree, and all contract QA checks; DEF-TICKET-002-QA-001 closed"
 approval_events:
   - event: requirement-001-approved
     requirement_id: requirement-001
@@ -299,5 +307,19 @@ approval_events:
     status: QA_DONE
     result: PASS
     evidence: .ai-sdlc/artifacts/qa/requirement-001/TICKET-003-qa-report.md
+  - event: ticket-002-qa-completed
+    requirement_id: requirement-001
+    phase: qa
+    approved_by: owner
+    approved_at: "2026-12-17T14:35:52Z"
+    ticket_id: TICKET-002
+    qa_specialist: BE_API_SPEC_QA
+    status: QA_DONE
+    result: PASS
+    defect_id: DEF-TICKET-002-QA-001
+    defect_status: closed
+    repository: gx-lib-api-account
+    merge_commit: 1f07583cfb99c074f766bba684565cea8b6efc91
+    evidence: .ai-sdlc/artifacts/qa/requirement-001/TICKET-002-qa-report.md
 
 local_runtime: .ai-sdlc/state/local-runtime-state.yaml

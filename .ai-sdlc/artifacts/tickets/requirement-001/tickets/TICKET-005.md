@@ -6,7 +6,12 @@
 - Parent ticket: TICKET-001
 - Epic: TICKET-001
 - Repository/target: gx-bank-ui
-- Status: DEPLOYED
+- Status: QA
+- QA assignment status: in_progress
+- QA specialist: FE_QA
+- QA report: `.ai-sdlc/artifacts/qa/requirement-001/TICKET-005-qa-report.md`
+- QA defects: `DEF-TICKET-005-QA-001`, `DEF-TICKET-005-QA-002`
+- QA defect status: open
 - Requirement ID: requirement-001
 - Architecture version: architecture-v1
 - TDD mapping: TDD-005

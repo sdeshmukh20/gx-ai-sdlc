@@ -68,9 +68,8 @@ Specify target document, source evidence, review criteria, and publication locat
 
 ## Manifest Completeness and Secret-handling Validation
 
-- Deployable Tickets must declare the repository-owned deployment manifest path and ownership scope.
-- Deployable Tickets must use the fixed `<repository>/deployment-manifest.yaml`; multiple deployment manifest files are prohibited.
-- The manifest must start with `# Ticket: TICKET-NNN` and the comment must match `ticket_id`.
+- If a deployable Ticket uses a repository-owned deployment manifest, it must use `<repository>/deployment-manifest.yaml`; multiple deployment manifest files are prohibited.
+- If present, the manifest must start with `# Ticket: TICKET-NNN` and the comment must match `ticket_id`.
 - INFRA manifests must not include application image activation or dependent repository builds.
 - BE, FE, and Gateway manifests must be limited to their consumer service and component configuration.
 - The manifest Ticket ID, repository, primary component label, environment, and Compose profile must be valid.

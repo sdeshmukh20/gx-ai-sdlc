@@ -6,11 +6,13 @@
 - Parent ticket: TICKET-001
 - Epic: TICKET-001
 - Repository/target: gx-lib-api-account
-- Status: DEPLOYED
+- Status: QA_DONE
 - Requirement ID: requirement-001
 - Architecture version: architecture-v1
 - TDD mapping: TDD-002
 - Evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-002-evidence.md
+- QA Report: .ai-sdlc/artifacts/qa/requirement-001/TICKET-002-qa-report.md
+- QA Defect: DEF-TICKET-002-QA-001 (Closed)
 
 ## Scope
 

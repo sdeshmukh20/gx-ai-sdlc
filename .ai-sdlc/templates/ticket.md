@@ -78,7 +78,7 @@
 - INFRA may deploy property binding: yes | no
 - INFRA must not start or restart application containers: yes | no
 
-### Deployment Manifest
+### Deployment Manifest (optional)
 
 - Template: `.ai-sdlc/templates/deployment-manifest.yaml`
 - Repository convention: `<repository>/deployment-manifest.yaml`
