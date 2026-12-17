@@ -3,7 +3,7 @@ schema_version: 1
 framework:
   name: GitHub Copilot AI-SDLC Framework
   status: implementation_in_progress
-  current_step: step_6
+  current_step: step_8
   last_approved_step: step_5
 
 steps:
@@ -123,11 +123,14 @@ steps:
 
   step_8:
     name: Implement Deployment Agent
-    status: not_started
+    status: in_progress
     artifact:
       - .github/agents/deployment.agent.md
       - .ai-sdlc/templates/deployment.md
-    started_at: null
+      - .ai-sdlc/templates/deployment-manifest.yaml
+      - .ai-sdlc/config/local-runtime.yaml
+      - scripts/local-docker-runtime.mjs
+    started_at: "2026-12-17T13:07:14Z"
     completed_at: null
     approved_at: null
     approved_by: null

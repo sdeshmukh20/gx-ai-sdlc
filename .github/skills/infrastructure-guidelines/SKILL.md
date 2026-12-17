@@ -52,10 +52,27 @@ grafana/
 - Commit `.env.example`.
 - Never commit `.env`, secrets, private keys, or credentials.
 - Use environment variables for ports and service URLs.
+- Implement only properties defined by an approved architecture/TDD configuration contract.
+- Validate property type, required state, and range before deployment.
+- Store secret values outside Git and reference secrets only by approved secret reference.
+
+### Property-Binding Boundary
+
+INFRA may add and render a Compose or environment binding for an approved property, but it must not start or restart a consumer application container merely to activate that property.
+
+INFRA deployment records:
+
+- Approved property name.
+- Compose binding.
+- Redacted/effective configuration hash.
+- Merged INFRA commit.
+- Owner confirmation.
+
+The owning BE/FE/Gateway deployment manifest and component deployment activate the property in the application image. INFRA verifies infrastructure scope; the owning component deployment verifies application consumption and downstream connectivity.
 
 ## Observability
 
-- Use approved architecture scope for observability decisions.
+- Read approved architecture scope for observability decisions.
 - Do not enable blocked or unapproved container components without explicit approval.
 
 ## Persistence
@@ -100,3 +117,10 @@ Never log `.env` values, private keys, credentials, tokens, or secrets. Grafana,
 
 - Docker operations must use the approved `docker_context` from the constraint catalog.
 - The Colima context uses Engine `27.4.0`; Docker Desktop contexts or other engines are not substitutes.
+
+## Deployment Manifest Ownership
+
+- Each deployable INFRA Ticket must include `<repository>/deployments/TICKET-NNN.yaml` in the INFRA PR.
+- The INFRA manifest owns infrastructure services, topology, infrastructure properties, and infrastructure secret references.
+- The INFRA manifest must not build or activate application images owned by BE, FE, or Gateway repositories.
+- The INFRA PR deploys its own infrastructure manifest only; component manifests are deployed by their respective component Tickets.

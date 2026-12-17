@@ -65,3 +65,11 @@ Specify target document, source evidence, review criteria, and publication locat
 - The script applicability must match the TDD scope: `yes` for endpoint work, `no` when no HTTP endpoint is in scope.
 - The TDD must specify the dynamically required setup and target endpoint steps, plus state transfer and expected status/response assertions according to `tdd-planning`.
 - Tickets must reference the mapped TDD section in Verification; do not duplicate the full endpoint script in every ticket.
+
+## Manifest Completeness and Secret-handling Validation
+
+- Deployable Tickets must declare the repository-owned deployment manifest path and ownership scope.
+- INFRA manifests must not include application image activation or dependent repository builds.
+- BE, FE, and Gateway manifests must be limited to their consumer service and component configuration.
+- The manifest Ticket ID, repository, primary component label, environment, and Compose profile must be valid.
+- Secret values are forbidden in Tickets, TDDs, manifests, and evidence; only secret references are permitted.

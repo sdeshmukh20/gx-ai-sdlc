@@ -1,11 +1,10 @@
-# TDD
+# Technical Design Document
 
 - TDD ID:
-- Title:
 - Requirement ID:
 - Architecture Version:
-- Status: draft
-- Parent Ticket IDs:
+- Ticket IDs:
+- Status: draft | approved
 
 ## Scope
 
@@ -17,31 +16,22 @@
 
 - [ ]
 
-## Component Scope
+## Architecture and Component Impact
 
-- Repository/Component:
-- Ticket Types:
-- Contract Artifact and Version:
-- Contract Impact Artifact:
+- Component:
+- Repository:
+- Contracts:
+- Infrastructure:
 
-## API and Signature Details
-
-- New operations:
-- Changed operations:
-- Shared component impact:
-- Method, path, request, response, and status details:
-
-## Implementation Design
-
-### Prerequisites
+## Prerequisites
 
 - [ ]
 
-### Implementation Sequence
+## Implementation Sequence
 
 1.
 
-### Configuration and Test Data
+## Configuration and Test Data
 
 - Target files/services:
 - Environment variables:
@@ -49,6 +39,27 @@
 - Seed data:
 - Cleanup/reset procedure:
 - Secret and personal-data rules:
+
+### Configuration Contract
+
+- Consumer service:
+- Property name:
+- Required: yes | no
+- Type:
+- Classification: secret | non-secret
+- Approved source: architecture | owner | infra | test-data
+- Secret reference: required | not-applicable
+- Validation rule:
+- Default: approved | none
+- INFRA Ticket ID: TICKET-NNN | not-applicable
+- INFRA activation boundary: binding-only | deployed-infrastructure | not-applicable
+- BE/FE application activation: required | not-applicable
+- Deployment manifest template: `.ai-sdlc/templates/deployment-manifest.yaml`
+- Manifest location: `<repository>/deployments/TICKET-NNN.yaml`
+- INFRA manifest scope: infrastructure services, topology, infrastructure properties, and infrastructure secret references only
+- BE/FE/Gateway manifest scope: self-service image, self-service properties, and self-service secret references only
+- Application manifest must not provision infrastructure owned by an INFRA Ticket
+- INFRA Ticket must not build or activate application images from dependent repositories
 
 ## Testing and Verification
 
@@ -69,9 +80,6 @@
 set -euo pipefail
 
 # Add only the dynamically required numbered setup and endpoint steps.
-# Example: Step 1 can acquire a token and export a shell variable.
-# Example: Step 2 invokes the new or changed endpoint with that variable.
-# Add status and response assertions after each relevant request.
 ```
 
 - Step expectations:

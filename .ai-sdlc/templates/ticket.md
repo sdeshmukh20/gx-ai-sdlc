@@ -6,6 +6,7 @@
 - Architecture Version:
 - Hierarchy Level: EPIC | STORY | SUBTASK
 - Labels: BE | FE | GATEWAY | INFRA | BE_API_SPEC | CONFIG | TEST-DATA | DOCUMENTATION | VALIDATION
+- Primary Label:
 - Parent Ticket:
 - Epic:
 - Repository/Target:
@@ -55,6 +56,41 @@
 - Seed data:
 - Cleanup/reset procedure:
 - Secret and personal-data rules:
+
+### Configuration Contract
+
+- Consumer service:
+- Property name:
+- Required: yes | no
+- Type:
+- Classification: secret | non-secret
+- Approved source: architecture | owner | infra | test-data
+- Secret reference: required | not-applicable
+- Validation rule:
+- Default: approved | none
+- Application activation ticket:
+
+### Infrastructure Prerequisite Scope
+
+- INFRA Ticket ID: TICKET-NNN | not-applicable
+- Required INFRA lifecycle state: DEPLOYED | not-applicable
+- Compose/service/network/volume/health change:
+- INFRA may deploy property binding: yes | no
+- INFRA must not start or restart application containers: yes | no
+
+### Deployment Manifest
+
+- Template: `.ai-sdlc/templates/deployment-manifest.yaml`
+- Repository convention: `<repository>/deployments/TICKET-NNN.yaml`
+- Manifest owner repository:
+- Manifest owner label: INFRA | BE | FE | GATEWAY | not-applicable
+- Deployment type: infra | component | not-applicable
+- Consumer service:
+- Infrastructure dependencies:
+- Component image: required | not-applicable
+- Secret references only: yes
+- Owner confirmation: required | not-required
+- Manifest reviewed in Story PR: yes | not-applicable
 
 ## Dependencies
 

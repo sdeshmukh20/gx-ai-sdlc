@@ -150,6 +150,56 @@ local_deployment:
     automatic_start: false
     start_dependency_only: explicit_owner_or_ticket_test_requirement
     dependency_must_already_be_running: preferred
+  infrastructure_prerequisite_rule:
+    purpose: Infrastructure Story may prepare topology and configuration bindings without starting or restarting application containers.
+    property_binding_rule: "An approved property binding is infrastructure metadata; the owning application image activates its value only during its component deployment."
+    infra_must_not_start_application_containers: true
+    application_config_requires_component_manifest: true
+  configuration_contract:
+    authority: architecture and ticket-specific TDD
+    ticket_index: .ai-sdlc/artifacts/tickets/requirement-NNN/ticket-index.yaml
+    fields:
+      - property_name
+      - consumer_service
+      - required
+      - type
+      - classification
+      - approved_source
+      - validation_rule
+      - secret_ref_required
+    infra_creation_rule: Create an INFRA Story only when approved architecture/TDD introduces a Compose, service, database, volume, network, health, secret, or environment-property change.
+    no_inferred_ticket_id_rule: Ticket IDs are allocated sequentially from the requirement ticket allocator; no future plan may infer or reuse an ID from another requirement.
+  deployment_manifest:
+    template: .ai-sdlc/templates/deployment-manifest.yaml
+    repository_convention: "<repository>/deployments/TICKET-NNN.yaml"
+    ownership:
+      INFRA: gx-infra
+      BE: gx-api-* | gx-gateway
+      FE: gx-bank-ui
+    envelope:
+      - schema_version
+      - ticket_id
+      - environment
+      - compose_profile
+      - repository
+      - owner_label
+      - deployment_type
+      - consumer_service
+      - services
+      - image
+      - properties
+      - secret_refs
+      - infra_dependencies
+      - owner_confirmation
+    secret_rule: Store secret references only; never actual secret values in manifests or evidence.
+    owner_value_rule: Non-secret values and secret references require owner-approved deployment input.
+    immutability: A manifest is immutable once deployment starts; configuration changes require a new manifest revision or approved reopen.
+    validation:
+      ticket_must_match: true
+      repository_must_match_ticket: true
+      compose_profile_must_match: true
+      owner_label_must_match_primary_label: true
+      manifest_must_be_in_reviewed_repository_commit: true
   method:
     build: Build the active backend repository image.
     start: Start only the active backend container through the Local Docker Agent with --service.
@@ -161,6 +211,8 @@ local_deployment:
     - health check result
     - endpoint verification result
     - container cleanup result
+    - resolved redacted configuration hash
+    - configuration manifest path and ticket ID
 
 failure_handling:
   missing_repository: stop-and-ask

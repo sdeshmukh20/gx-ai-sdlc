@@ -1,0 +1,34 @@
+schema_version: 1
+ticket_id: TICKET-NNN
+environment: local
+compose_profile: gx-app
+repository: "gx-<repository>"
+owner_label: INFRA | BE | FE | GATEWAY
+deployment_type: infra | component
+consumer_service: "<compose-service>"
+services:
+  - "<compose-service>"
+image:
+  repository: ""
+  tag: ""
+properties:
+  EXAMPLE_PROPERTY:
+    value: "approved-value"
+    required: true
+    type: string
+    classification: non-secret
+    approved_source: owner
+    validation_rule: "approved validation rule"
+secret_refs:
+  EXAMPLE_SECRET_PROPERTY:
+    secret_ref: "gx/local/<scope>/<name>"
+infra_dependencies:
+  - ticket_id: TICKET-NNN
+    required_state: DEPLOYED
+owner_confirmation:
+  approved: false
+  approver: ""
+  approved_at: ""
+revision:
+  manifest_commit: ""
+  immutable: true

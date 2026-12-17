@@ -29,9 +29,7 @@ Do not invent acceptance criteria or substitute versions/platforms.
 
 ## QA Evidence
 
-Use `.ai-sdlc/templates/qa-report.md` and write the result to:
-
-`.ai-sdlc/artifacts/qa/requirement-NNN/TICKET-NNN-qa-report.md`
+Use `.ai-sdlc/templates/qa-report.md` and write it to `.ai-sdlc/artifacts/qa/requirement-NNN/TICKET-NNN-qa-report.md`.
 
 Every report must include:
 
@@ -59,6 +57,11 @@ Every report must include:
 - Endpoint status/payload/security/correlation
 - Docker health and container behavior
 - Upstream/failure behavior where applicable
+- Deployment manifest matches the deployed image and Ticket.
+- Required non-secret properties are effective in the running application.
+- Secret references resolve without recording actual secret values.
+- Invalid or missing required configuration fails safely.
+- Required downstream credentials and connectivity are verified when a Ticket changes service use.
 
 ### FE
 
@@ -74,6 +77,10 @@ Every report must include:
 - Health/startup/port isolation
 - Public dashboard flow
 - Cleanup without deleting approved images
+- Compose property bindings render successfully.
+- INFRA property activation is binding-only; it does not start or restart consumer application containers.
+- INFRA QA verifies infrastructure scope only; application consumption belongs to the owning BE/FE/Gateway QA specialist.
+- Infrastructure service health is verified separately from component connectivity and datasource behavior.
 
 ## Defect Handling
 
