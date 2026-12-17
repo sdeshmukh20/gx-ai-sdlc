@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
-import { writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
 
@@ -172,9 +172,22 @@ async function resolveDeploymentManifest(config, manifestPath, ticketId, service
   if (!absoluteManifestPath.startsWith(`${repositoryConfig.path}/`)) {
     throw new Error("Deployment manifest is outside the owning repository");
   }
-  const expectedManifestSuffix = `/deployments/${manifest.ticket_id}.yaml`;
+  const expectedManifestPath = path.join(repositoryConfig.path, "deployment-manifest.yaml");
+  if (absoluteManifestPath !== expectedManifestPath) {
+    throw new Error(`Deployment manifest must be at ${expectedManifestPath}`);
+  }
+  const expectedManifestSuffix = `/deployment-manifest.yaml`;
   if (!absoluteManifestPath.endsWith(expectedManifestSuffix)) {
     throw new Error(`Deployment manifest path must end with ${expectedManifestSuffix}`);
+  }
+
+  const manifestText = await readFile(absoluteManifestPath, "utf8");
+  const ticketComment = manifestText.match(/^# Ticket: (TICKET-[0-9]{3})\s*$/m);
+  if (!ticketComment) {
+    throw new Error("Deployment manifest requires '# Ticket: TICKET-NNN' comment");
+  }
+  if (ticketComment[1] !== manifest.ticket_id) {
+    throw new Error("Deployment manifest Ticket comment does not match ticket_id");
   }
 
   const ownerRepositoryMatches =

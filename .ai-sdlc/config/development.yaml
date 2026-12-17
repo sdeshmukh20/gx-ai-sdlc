@@ -171,7 +171,10 @@ local_deployment:
     no_inferred_ticket_id_rule: Ticket IDs are allocated sequentially from the requirement ticket allocator; no future plan may infer or reuse an ID from another requirement.
   deployment_manifest:
     template: .ai-sdlc/templates/deployment-manifest.yaml
-    repository_convention: "<repository>/deployments/TICKET-NNN.yaml"
+    repository_convention: "<repository>/deployment-manifest.yaml"
+    fixed_filename: deployment-manifest.yaml
+    one_manifest_per_repository: true
+    ticket_id_comment_required: true
     ownership:
       INFRA: gx-infra
       BE: gx-api-* | gx-gateway

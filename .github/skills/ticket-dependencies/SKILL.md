@@ -58,7 +58,7 @@ Every blocking relationship must include:
 
 ## Manifest Ownership and INFRA/No-Cross-Repository-Build Rules
 
-- Deployable INFRA, BE, FE, and Gateway Tickets must carry a manifest in the owning repository at `<repository>/deployments/TICKET-NNN.yaml`.
+- Deployable INFRA, BE, FE, and Gateway Tickets must carry the fixed manifest in the owning repository at `<repository>/deployment-manifest.yaml`. The manifest must start with `# Ticket: TICKET-NNN`; no additional deployment manifest files are permitted.
 - INFRA manifests own infrastructure services and state; they must not build or activate application images in dependent repositories.
 - BE, FE, and Gateway manifests own only their consumer service image and self-service configuration.
 - Dependency manifests must not duplicate infrastructure ownership or secret provisioning.

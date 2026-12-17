@@ -30,7 +30,7 @@ Without `--service`, the action applies to the active profile. With `--service`,
 ## Deployment Manifests
 
 - Ticket manifests use `.ai-sdlc/templates/deployment-manifest.yaml`.
-- Store deployable manifests in the owning repository at `<repository>/deployments/TICKET-NNN.yaml`.
+- Store deployable manifests in the owning repository as the fixed `<repository>/deployment-manifest.yaml`; do not create additional manifest files.
 - INFRA manifests own infrastructure services and state; component manifests own only their consumer service image and self-service configuration.
 - A manifest must match `--ticket`, active Compose profile, owning repository, owner label, and consumer service.
 - Component deployment requires the manifest image and must not replace or build another repository image.

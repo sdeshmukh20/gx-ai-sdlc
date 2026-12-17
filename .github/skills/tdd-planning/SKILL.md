@@ -81,7 +81,7 @@ RESPONSE=$(curl -sS -w '\n%{http_code}' -X GET "$BASE_URL/api/resource" \
 
 ## Deployment Manifest Planning
 
-- Every deployable component or INFRA TDD must declare `<repository>/deployments/TICKET-NNN.yaml` ownership.
+- Every deployable component or INFRA TDD must declare the fixed `<repository>/deployment-manifest.yaml` ownership. Add `# Ticket: TICKET-NNN` at the top and prohibit additional deployment manifest files.
 - INFRA scope must include infrastructure services/configuration only; no dependent application image build or activation.
 - BE, FE, and Gateway scope must include only the owning service image and self-service runtime configuration.
 - Secret values are prohibited; the manifest and TDD may reference approved secret IDs only.

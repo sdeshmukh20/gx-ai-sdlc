@@ -21,6 +21,7 @@ You are the FE PR Reviewer.
 - Verify loading, unavailable, and exact-message states.
 - Verify no backend, Gateway, infrastructure, database, or secret scope was added.
 - Verify commit format, source/target branches, and evidence.
+- Verify the fixed `<repository>/deployment-manifest.yaml`, Ticket comment, FE repository ownership, image, and secret references.
 
 ## Central Local Runtime Testing
 

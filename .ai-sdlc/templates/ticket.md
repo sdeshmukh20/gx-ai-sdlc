@@ -81,7 +81,7 @@
 ### Deployment Manifest
 
 - Template: `.ai-sdlc/templates/deployment-manifest.yaml`
-- Repository convention: `<repository>/deployments/TICKET-NNN.yaml`
+- Repository convention: `<repository>/deployment-manifest.yaml`
 - Manifest owner repository:
 - Manifest owner label: INFRA | BE | FE | GATEWAY | not-applicable
 - Deployment type: infra | component | not-applicable

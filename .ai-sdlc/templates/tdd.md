@@ -55,7 +55,7 @@
 - INFRA activation boundary: binding-only | deployed-infrastructure | not-applicable
 - BE/FE application activation: required | not-applicable
 - Deployment manifest template: `.ai-sdlc/templates/deployment-manifest.yaml`
-- Manifest location: `<repository>/deployments/TICKET-NNN.yaml`
+- Manifest location: `<repository>/deployment-manifest.yaml`
 - INFRA manifest scope: infrastructure services, topology, infrastructure properties, and infrastructure secret references only
 - BE/FE/Gateway manifest scope: self-service image, self-service properties, and self-service secret references only
 - Application manifest must not provision infrastructure owned by an INFRA Ticket
