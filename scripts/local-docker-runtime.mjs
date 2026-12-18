@@ -118,13 +118,7 @@ async function status(config, state, serviceName) {
   };
 }
 
-async function start(
-  config,
-  state,
-  serviceName,
-  imageName,
-  containerName,
-) {
+async function start(config, state, serviceName, imageName, containerName) {
   await verifyConstraints(config);
   const composeDir = path.dirname(config.workspace.compose_file);
   const rendered = await run(
@@ -178,7 +172,9 @@ async function start(
     last_action_at: now,
   };
 
-  for (const [currentName, serviceState] of Object.entries(nextState.services ?? {})) {
+  for (const [currentName, serviceState] of Object.entries(
+    nextState.services ?? {},
+  )) {
     if (!serviceName || currentName === serviceName) {
       nextState.services[currentName] = {
         ...serviceState,
@@ -219,13 +215,7 @@ async function stop(config, state, serviceName) {
   return await status(config, nextState, serviceName);
 }
 
-async function restart(
-  config,
-  state,
-  serviceName,
-  imageName,
-  containerName,
-) {
+async function restart(config, state, serviceName, imageName, containerName) {
   await stop(config, state, serviceName);
   return start(config, state, serviceName, imageName, containerName);
 }

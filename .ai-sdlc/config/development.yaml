@@ -251,6 +251,20 @@ agent_scope:
       - ticket_artifacts
       - workflow_phase
       - lifecycle_catalog
+  release_notes_agent:
+    allowed_mutations:
+      - .ai-sdlc/artifacts/release-notes/requirement-NNN/**
+      - .ai-sdlc/artifacts/tickets/requirement-NNN/tickets/TICKET-NNN.md status_and_release_fields
+      - .ai-sdlc/artifacts/tickets/requirement-NNN/ticket-index.yaml closed_status_fields
+      - .ai-sdlc/state/workflow-state.yaml phases.release_notes
+    application_tag_mutations:
+      - create_annotated_tag_on_epic_feature_branch_head
+      - push_tag_after_explicit_owner_approval
+    forbidden_mutations:
+      - application_source_changes
+      - story_branch_tags
+      - epic_feature_branch_merge_to_main
+      - lifecycle_without_owner_release_approval
   read_only:
     - .ai-sdlc/artifacts/requirements/**
     - .ai-sdlc/artifacts/architecture/**
@@ -287,6 +301,20 @@ qa_handoff:
     - record_qa_assignment
     - handoff_to_specialist_qa
     - stop_on_qa_completion_or_failure
+
+release_handoff:
+  controller: Release Notes Agent
+  coordinator_responsibilities:
+    - verify_release_phase_owner_approval
+    - verify_qa_phase_completion_and_eligible_story_status
+    - resolve_epic_feature_branches_for_affected_application_repositories
+    - verify_feature_branch_remote_heads_and_clean_worktrees
+    - generate_requirement_release_notes
+    - stop_for_owner_release_approval
+    - close_eligible_qa_done_stories_and_epic_after_owner_approval
+    - create_annotated_feature_branch_release_tags_after_owner_tag_approval
+    - push_release_tags_after_owner_push_approval
+    - stop_without_automatic_next_phase_handoff
 
 branch_handoff:
   epic_branch:
@@ -424,7 +452,42 @@ local_runtime_testing:
   owner: Local Docker Agent
 
 compose_authority:
-    compose_file: gx-infra/docker-compose.yml
-    compose_override: gx-infra/docker-compose.override.yml
-    env_example: gx-infra/.env.example
-    env_file: gx-infra/.env
+  compose_file: gx-infra/docker-compose.yml
+  compose_override: gx-infra/docker-compose.override.yml
+  env_example: gx-infra/.env.example
+  env_file: gx-infra/.env
+release_notes:
+  template: .ai-sdlc/templates/release-notes.md
+  artifact_path: .ai-sdlc/artifacts/release-notes/requirement-NNN/release-notes.md
+  owner_approval_required: true
+  eligibility:
+    qa_phase: completed
+    story_status: QA_DONE
+    epic_status: IN_PROGRESS
+  source:
+    branch_type: epic_feature_branch
+    branch_pattern: feature/TICKET-NNN-<epic-short-name>
+    forbidden_sources:
+      - story branch
+      - main by default
+  tag_policy:
+    create_tag: true
+    tag_type: annotated
+    tag_name_template: release/<requirement-id>/<epic-ticket-id>
+    target: epic_feature_branch_head
+    one_tag_per_affected_application_repository: true
+    existing_tag_action: stop_and_report
+    force_tag: false
+    owner_approval_for_creation: true
+    owner_approval_for_push: true
+  closure:
+    qa_done_story_transition: QA_DONE_to_CLOSED
+    epic_transition: IN_PROGRESS_to_CLOSED
+    epic_close_gate: all_required_children_closed
+  evidence_required:
+    - release_notes
+    - Ticket and PR merge evidence
+    - deployment evidence
+    - QA evidence
+    - feature branch heads
+    - tag name and target commit

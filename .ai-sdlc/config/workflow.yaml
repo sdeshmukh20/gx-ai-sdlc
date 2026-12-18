@@ -140,3 +140,31 @@ ticket_agent_scope:
     tdd_id_allocation: sequential_by_requirement
     no_shared_tdd_across_tickets: true
     no_ticket_without_tdd: true
+release_notes_scope:
+  mutability: allowlist
+  allowed_mutations:
+    - .ai-sdlc/artifacts/release-notes/requirement-NNN/**
+    - .ai-sdlc/artifacts/tickets/requirement-NNN/tickets/TICKET-NNN.md status_and_release_fields
+    - .ai-sdlc/artifacts/tickets/requirement-NNN/ticket-index.yaml closed_status_fields
+    - .ai-sdlc/state/workflow-state.yaml phases.release_notes
+  source:
+    branch_type: epic_feature_branch
+    branch_pattern: feature/TICKET-NNN-<epic-short-name>
+    forbidden_sources:
+      - story_branch
+      - main_by_default
+  tag_policy:
+    create_tag: true
+    tag_type: annotated
+    tag_name_template: release/<requirement-id>/<epic-ticket-id>
+    target: epic_feature_branch_head
+    one_tag_per_affected_application_repository: true
+    owner_approval_for_creation: true
+    owner_approval_for_push: true
+    existing_tag_action: stop_and_report
+    force_tag: false
+  forbidden_mutations:
+    - application_source_changes
+    - story_branch_tags
+    - epic_feature_branch_merge_to_main
+    - lifecycle_change_without_owner_release_approval
