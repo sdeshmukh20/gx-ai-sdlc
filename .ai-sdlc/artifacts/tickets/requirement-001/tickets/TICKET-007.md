@@ -6,7 +6,7 @@
 - Parent ticket: TICKET-001
 - Epic: TICKET-001
 - Repository/target: gx-infra
-- Status: QA_DONE
+- Status: CLOSED
 - QA result: owner waived
 - Requirement ID: requirement-001
 - Architecture version: architecture-v1

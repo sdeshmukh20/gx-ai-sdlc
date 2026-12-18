@@ -2,11 +2,11 @@ schema_version: 1
 
 workflow:
   id: ai-sdlc-local
-  status: in_progress
-  current_phase: qa
-  active_agent: qa-coordinator
-  last_completed_phase: qa
-  last_event_at: "2026-12-17T15:10:46Z"
+  status: completed
+  current_phase: release_notes
+  active_agent: null
+  last_completed_phase: release_notes
+  last_event_at: "2026-12-18T16:34:24Z"
 
 phases:
   requirement:
@@ -97,16 +97,16 @@ phases:
     blocking_reason: null
 
   release_notes:
-    status: not_started
-    artifact: null
-    artifact_version: 0
-    started_at: null
-    completed_at: null
-    approved_at: null
-    approved_by: null
+    status: completed
+    artifact: .ai-sdlc/artifacts/release-notes/requirement-001/release-notes.md
+    artifact_version: 1
+    started_at: "2026-12-18T16:30:24Z"
+    completed_at: "2026-12-18T16:39:33Z"
+    approved_at: "2026-12-18T16:34:24Z"
+    approved_by: owner
     reopened: false
     downstream_review_required: false
-    blocking_reason: Architecture and tickets must be regenerated.
+    blocking_reason: null
 
 clarifications:
   - id: Q-001
@@ -343,5 +343,21 @@ approval_events:
     defects_closed:
       - DEF-TICKET-005-QA-001
       - DEF-TICKET-005-QA-002
+  - event: requirement-001-release-content-approved
+    requirement_id: requirement-001
+    phase: release_notes
+    approved_by: owner
+    approved_at: "2026-12-18T16:34:24Z"
+    epic_ticket_id: TICKET-001
+    epic_status: CLOSED
+    closed_tickets:
+      - TICKET-002
+      - TICKET-003
+      - TICKET-004
+      - TICKET-005
+      - TICKET-006
+      - TICKET-007
+    tag_creation_status: approved
+    tag_push_status: approved
 
 local_runtime: .ai-sdlc/state/local-runtime-state.yaml

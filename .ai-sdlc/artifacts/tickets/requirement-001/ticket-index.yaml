@@ -16,7 +16,7 @@ tickets:
       - VALIDATION
     primary_label: BE_API_SPEC
     repository: gx-lib-api-account
-    status: BACKLOG
+    status: CLOSED
     tdd_ids:
       - TDD-001
     requirement_id: requirement-001
@@ -32,7 +32,7 @@ tickets:
     repository: gx-lib-api-account
     parent_ticket: TICKET-001
     epic_id: TICKET-001
-    status: QA_DONE
+    status: CLOSED
     qa_assignment_status: completed
     qa_specialist: BE_API_SPEC_QA
     qa_report: .ai-sdlc/artifacts/qa/requirement-001/TICKET-002-qa-report.md
@@ -57,7 +57,7 @@ tickets:
     repository: gx-api-account
     parent_ticket: TICKET-001
     epic_id: TICKET-001
-    status: QA_DONE
+    status: CLOSED
     qa_assignment_status: assigned
     qa_specialist: BE_QA
     qa_report: .ai-sdlc/artifacts/qa/requirement-001/TICKET-003-qa-report.md
@@ -82,7 +82,7 @@ tickets:
     repository: gx-gateway
     parent_ticket: TICKET-001
     epic_id: TICKET-001
-    status: QA_DONE
+    status: CLOSED
     qa_assignment_status: assigned
     qa_specialist: BE_QA
     qa_report: .ai-sdlc/artifacts/qa/requirement-001/TICKET-004-qa-report.md
@@ -105,7 +105,7 @@ tickets:
     repository: gx-bank-ui
     parent_ticket: TICKET-001
     epic_id: TICKET-001
-    status: QA_DONE
+    status: CLOSED
     qa_assignment_status: completed
     qa_specialist: FE_QA
     qa_result: owner_approved
@@ -130,7 +130,7 @@ tickets:
     repository: gx-infra
     parent_ticket: TICKET-001
     epic_id: TICKET-001
-    status: QA_DONE
+    status: CLOSED
     qa_assignment_status: completed
     qa_specialist: INFRA_QA
     qa_result: owner_waived
@@ -153,7 +153,7 @@ tickets:
     repository: gx-infra
     parent_ticket: TICKET-001
     epic_id: TICKET-001
-    status: QA_DONE
+    status: CLOSED
     qa_assignment_status: completed
     qa_specialist: INFRA_QA
     qa_result: owner_waived

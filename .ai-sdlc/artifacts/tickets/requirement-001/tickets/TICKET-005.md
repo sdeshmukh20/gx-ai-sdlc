@@ -6,7 +6,7 @@
 - Parent ticket: TICKET-001
 - Epic: TICKET-001
 - Repository/target: gx-bank-ui
-- Status: QA_DONE
+- Status: CLOSED
 - QA result: owner approved
 - QA defects: `DEF-TICKET-005-QA-001`, `DEF-TICKET-005-QA-002` (closed)
 - Requirement ID: requirement-001

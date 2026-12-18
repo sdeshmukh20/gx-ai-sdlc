@@ -20,18 +20,18 @@
 
 ## Ticket and PR Evidence
 
-| Ticket | Repository | Status | Story Branch | Epic Feature Branch | PR | Merge Commit | QA Evidence |
-|---|---|---|---|---|---|---|---|
+| Ticket | Repository | Status | Story Branch | Epic Feature Branch | PR  | Merge Commit | QA Evidence |
+| ------ | ---------- | ------ | ------------ | ------------------- | --- | ------------ | ----------- |
 
 ## Deployment Evidence
 
 | Repository | Feature Branch | HEAD | Image/Artifact | Health or Artifact Result | Deployment Result |
-|---|---|---|---|---|---|
+| ---------- | -------------- | ---- | -------------- | ------------------------- | ----------------- |
 
 ## Release Tags
 
 | Repository | Tag Name | Target Branch | Target Commit | Local Tag State | Remote Push State |
-|---|---|---|---|---|---|
+| ---------- | -------- | ------------- | ------------- | --------------- | ----------------- |
 
 - Tag target is the Epic feature branch HEAD, never a Story branch.
 - Existing tags must not be moved or overwritten.
@@ -39,7 +39,7 @@
 ## QA Summary
 
 | Ticket | Specialist | Result | QA Report | Defects/Closure |
-|---|---|---|---|---|
+| ------ | ---------- | ------ | --------- | --------------- |
 
 ## Known Issues
 
