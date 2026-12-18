@@ -1,0 +1,44 @@
+# TICKET-009 INFRA Evidence
+
+- Requirement: requirement-002
+- Ticket: TICKET-009
+- TDD: TDD-002
+- Repository: gx-infra
+- Epic branch: feature/TICKET-008-identity
+- Story branch: story/TICKET-009-local-infra
+- Status before evidence: IN_PROGRESS
+- Docker context: colima
+- Docker Engine: 27.4.0
+- Docker CLI: 29.1.1
+- Docker Compose: 2.39.2
+
+## Compose Validation
+
+- Command: `docker compose --env-file .env.example config --format json`
+- Result: PASS
+- Redacted/effective rendered configuration SHA-256: `99c9222e27c4ba52dd04077c3ce0c8d4333dceab2596e1ef9f8d0ff06f664cdc`
+- Docker context and runtime versions matched the constraint catalog.
+
+## Scope Assertions
+
+- MySQL image: `mysql:8.0.44`
+- MySQL container port: `3306`
+- MySQL host publication: `3307:3306`
+- Keycloak image: `quay.io/keycloak/keycloak:26.0.5`
+- Keycloak container port: `8080`
+- Keycloak host publication: `8180:8080`
+- Network: `gx-app-network`
+- Named volume: `gx-mysql-keycloak-data`
+- Startup ordering: Keycloak depends on healthy MySQL
+- Realm binding: `gxbank`
+- Browser client binding: `gxweb`
+- Browser issuer binding: `http://localhost:8180/realms/gxbank`
+- Secret pattern check: PASS; source template contains placeholder external-secret references only
+
+## Activation Boundary
+
+- No container was started or restarted.
+- No application image was built or activated.
+- No identity realm, theme, PKCE, Gateway, backend, or REST implementation was changed.
+- No `.env` or real credential value was committed.
+- Runtime activation remains a separate owner-approved action.

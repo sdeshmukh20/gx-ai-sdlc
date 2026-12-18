@@ -93,26 +93,26 @@ Provide Docker Compose topology for MySQL `8.0.44`, the custom Keycloak `26.0.5`
 
 ### Configuration Contract
 
-| Property name | Consumer service | Required | Classification | Approved source | Validation rule | Activation boundary |
-| --- | --- | --- | --- | --- | --- | --- |
-| KEYCLOAK_HOST_URL | `gx-bank-ui`, `gx-gateway`, `gx-api-*` | yes | non-secret | owner approval of Q-002-003 | exact approved browser issuer base URL | deployed application |
-| KEYCLOAK_REALM | `gx-bank-ui`, `gx-gateway`, `gx-api-*`, `gx-identity-server` | yes | non-secret | resolved owner value `gxbank` | exact realm name across all consumers | deployed application |
-| KEYCLOAK_BROWSER_CLIENT_ID | `gx-bank-ui` | yes | non-secret | resolved owner value `gxweb` | public client; no browser secret | deployed application |
-| KEYCLOAK_REDIRECT_URI | `gx-bank-ui` | yes | non-secret | owner-prefixed Vite origin `http://localhost:5173` | exact approved frontend origin and route | deployed application |
-| KEYCLOAK_POST_LOGOUT_REDIRECT_URI | `gx-bank-ui` | yes | non-secret | owner-prefixed Vite origin `http://localhost:5173` | exact approved frontend origin and route | deployed application |
-| KEYCLOAK_DB_USER | `gx-identity-server` | yes | secret | approved local secret/environment | exact approved local secret source | binding-only |
-| KEYCLOAK_DB_PASSWORD | `gx-identity-server` | yes | secret | approved local secret/environment | exact approved local secret source | binding-only |
-| MYSQL_HOST_PUBLISH_PORT | `gx-infra` | no | non-secret | owner request plus architecture-v3 approval of `3307:3306` | exactly `3307:3306`; host endpoint `localhost:3307`, container endpoint `3306` | binding-only |
+| Property name                     | Consumer service                                             | Required | Classification | Approved source                                            | Validation rule                                                                | Activation boundary  |
+| --------------------------------- | ------------------------------------------------------------ | -------- | -------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------ | -------------------- |
+| KEYCLOAK_HOST_URL                 | `gx-bank-ui`, `gx-gateway`, `gx-api-*`                       | yes      | non-secret     | owner approval of Q-002-003                                | exact approved browser issuer base URL                                         | deployed application |
+| KEYCLOAK_REALM                    | `gx-bank-ui`, `gx-gateway`, `gx-api-*`, `gx-identity-server` | yes      | non-secret     | resolved owner value `gxbank`                              | exact realm name across all consumers                                          | deployed application |
+| KEYCLOAK_BROWSER_CLIENT_ID        | `gx-bank-ui`                                                 | yes      | non-secret     | resolved owner value `gxweb`                               | public client; no browser secret                                               | deployed application |
+| KEYCLOAK_REDIRECT_URI             | `gx-bank-ui`                                                 | yes      | non-secret     | owner-prefixed Vite origin `http://localhost:5173`         | exact approved frontend origin and route                                       | deployed application |
+| KEYCLOAK_POST_LOGOUT_REDIRECT_URI | `gx-bank-ui`                                                 | yes      | non-secret     | owner-prefixed Vite origin `http://localhost:5173`         | exact approved frontend origin and route                                       | deployed application |
+| KEYCLOAK_DB_USER                  | `gx-identity-server`                                         | yes      | secret         | approved local secret/environment                          | exact approved local secret source                                             | binding-only         |
+| KEYCLOAK_DB_PASSWORD              | `gx-identity-server`                                         | yes      | secret         | approved local secret/environment                          | exact approved local secret source                                             | binding-only         |
+| MYSQL_HOST_PUBLISH_PORT           | `gx-infra`                                                   | no       | non-secret     | owner request plus architecture-v3 approval of `3307:3306` | exactly `3307:3306`; host endpoint `localhost:3307`, container endpoint `3306` | binding-only         |
 
 ## Service Port Table
 
-| Service | Container port | Host port | Exposure | Protocol | Approval/source status |
-| --- | --- | --- | --- | --- | --- |
-| `gx-api-account` | `8080` | null | Compose network only | HTTP | Current approved local runtime profile |
-| `gx-gateway` | `8081` | `8081` | Host and Compose network | HTTP | Current approved local runtime profile |
-| `gx-bank-ui` | `5173` | `5173` | Host and Compose network | HTTP | Current approved local runtime profile |
-| `gx-identity-server` | `8080` | `8180` | Host and Compose network | HTTP | Architecture recommendation; awaiting architecture-v3 approval |
-| `gx-mysql-keycloak` | `3306` | `3307` | Host and Compose network | MySQL | Owner-requested explicit architecture recommendation: `3307:3306`; awaiting architecture-v3 approval and runtime activation |
+| Service              | Container port | Host port | Exposure                 | Protocol | Approval/source status                                                                                                      |
+| -------------------- | -------------- | --------- | ------------------------ | -------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `gx-api-account`     | `8080`         | null      | Compose network only     | HTTP     | Current approved local runtime profile                                                                                      |
+| `gx-gateway`         | `8081`         | `8081`    | Host and Compose network | HTTP     | Current approved local runtime profile                                                                                      |
+| `gx-bank-ui`         | `5173`         | `5173`    | Host and Compose network | HTTP     | Current approved local runtime profile                                                                                      |
+| `gx-identity-server` | `8080`         | `8180`    | Host and Compose network | HTTP     | Architecture recommendation; awaiting architecture-v3 approval                                                              |
+| `gx-mysql-keycloak`  | `3306`         | `3307`    | Host and Compose network | MySQL    | Owner-requested explicit architecture recommendation: `3307:3306`; awaiting architecture-v3 approval and runtime activation |
 
 Rules:
 

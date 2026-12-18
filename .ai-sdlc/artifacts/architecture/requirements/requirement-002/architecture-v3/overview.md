@@ -29,19 +29,19 @@ Owner-resolved identity values are:
 
 ## Requirements Traceability
 
-| Requirement ID | Architecture Decision | Document |
-| -------------- | --------------------- | -------- |
-| FR-001, FR-003 | Keycloak custom registration page owns username, email, password, and confirmation fields and visible validation. | `infra.md`, `frontend.md` |
-| FR-002 | Duplicate email is rejected in Keycloak with a sanitized conflict result. | `infra.md`, `frontend.md` |
-| FR-004, FR-005 | Browser uses OIDC Authorization Code Flow with PKCE through realm `gxbank` and public client `gxweb`; registration continues to login. | `frontend.md`, `backend.md` |
-| FR-006 | Frontend starts Keycloak logout and protected access ends after browser/identity session invalidation. | `frontend.md`, `backend.md` |
-| FR-007 | Gateway routes protected traffic and backend services validate issuer/audience/signature/expiry for bearer tokens. | `backend.md` |
-| FR-008, FR-009 | Realm/client JSON is source-controlled and reconciled through controlled Keycloak startup import. | `infra.md` |
-| FR-010, FR-011 | Identity theme and React dashboard use Tailwind `3.4.17` and duplicated synchronized design tokens. | `frontend.md`, `infra.md` |
-| NFR-001 | Exact approved runtime constraints are used; no substituted versions are introduced. | All component documents |
-| NFR-002 | Credentials and secrets are supplied outside Git by approved environment/secret references. | `infra.md`, `backend.md` |
-| NFR-005 | MySQL belongs only to Keycloak and is isolated from application databases; host access is explicit and restricted to the approved local MySQL binding. | `infra.md` |
-| NFR-006 | Browser, Gateway, and backend preserve request and trace correlation. | `frontend.md`, `backend.md`, `infra.md` |
+| Requirement ID | Architecture Decision                                                                                                                                  | Document                                |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------- |
+| FR-001, FR-003 | Keycloak custom registration page owns username, email, password, and confirmation fields and visible validation.                                      | `infra.md`, `frontend.md`               |
+| FR-002         | Duplicate email is rejected in Keycloak with a sanitized conflict result.                                                                              | `infra.md`, `frontend.md`               |
+| FR-004, FR-005 | Browser uses OIDC Authorization Code Flow with PKCE through realm `gxbank` and public client `gxweb`; registration continues to login.                 | `frontend.md`, `backend.md`             |
+| FR-006         | Frontend starts Keycloak logout and protected access ends after browser/identity session invalidation.                                                 | `frontend.md`, `backend.md`             |
+| FR-007         | Gateway routes protected traffic and backend services validate issuer/audience/signature/expiry for bearer tokens.                                     | `backend.md`                            |
+| FR-008, FR-009 | Realm/client JSON is source-controlled and reconciled through controlled Keycloak startup import.                                                      | `infra.md`                              |
+| FR-010, FR-011 | Identity theme and React dashboard use Tailwind `3.4.17` and duplicated synchronized design tokens.                                                    | `frontend.md`, `infra.md`               |
+| NFR-001        | Exact approved runtime constraints are used; no substituted versions are introduced.                                                                   | All component documents                 |
+| NFR-002        | Credentials and secrets are supplied outside Git by approved environment/secret references.                                                            | `infra.md`, `backend.md`                |
+| NFR-005        | MySQL belongs only to Keycloak and is isolated from application databases; host access is explicit and restricted to the approved local MySQL binding. | `infra.md`                              |
+| NFR-006        | Browser, Gateway, and backend preserve request and trace correlation.                                                                                  | `frontend.md`, `backend.md`, `infra.md` |
 
 ## Component Map
 

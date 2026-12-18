@@ -85,26 +85,26 @@ Provide Docker Compose topology for MySQL `8.0.44`, the custom Keycloak `26.0.5`
 
 ### Configuration Contract
 
-| Property name | Consumer service | Required | Classification | Approved source | Validation rule | Activation boundary |
-| --- | --- | --- | --- | --- | --- | --- |
-| KEYCLOAK_HOST_URL | `gx-bank-ui`, `gx-gateway`, `gx-api-*` | yes | non-secret | owner approval of Q-002-003 | exact approved browser issuer base URL | deployed application |
-| KEYCLOAK_REALM | `gx-bank-ui`, `gx-gateway`, `gx-api-*`, `gx-identity-server` | yes | non-secret | resolved owner value `gxbank` | exact realm name across all consumers | deployed application |
-| KEYCLOAK_BROWSER_CLIENT_ID | `gx-bank-ui` | yes | non-secret | resolved owner value `gxweb` | public client; no browser secret | deployed application |
-| KEYCLOAK_REDIRECT_URI | `gx-bank-ui` | yes | non-secret | owner-prefixed Vite origin `http://localhost:5173` | exact approved frontend origin and route | deployed application |
-| KEYCLOAK_POST_LOGOUT_REDIRECT_URI | `gx-bank-ui` | yes | non-secret | owner-prefixed Vite origin `http://localhost:5173` | exact approved frontend origin and route | deployed application |
-| KEYCLOAK_DB_USER | `gx-identity-server` | yes | secret | approved local secret/environment | exact approved local secret source | binding-only |
-| KEYCLOAK_DB_PASSWORD | `gx-identity-server` | yes | secret | approved local secret/environment | exact approved local secret source | binding-only |
-| MYSQL_HOST_PUBLISH_PORT | `gx-infra` | no | non-secret | owner approval of Q-002-004 | unset by default; explicit approved host binding if enabled | binding-only |
+| Property name                     | Consumer service                                             | Required | Classification | Approved source                                    | Validation rule                                             | Activation boundary  |
+| --------------------------------- | ------------------------------------------------------------ | -------- | -------------- | -------------------------------------------------- | ----------------------------------------------------------- | -------------------- |
+| KEYCLOAK_HOST_URL                 | `gx-bank-ui`, `gx-gateway`, `gx-api-*`                       | yes      | non-secret     | owner approval of Q-002-003                        | exact approved browser issuer base URL                      | deployed application |
+| KEYCLOAK_REALM                    | `gx-bank-ui`, `gx-gateway`, `gx-api-*`, `gx-identity-server` | yes      | non-secret     | resolved owner value `gxbank`                      | exact realm name across all consumers                       | deployed application |
+| KEYCLOAK_BROWSER_CLIENT_ID        | `gx-bank-ui`                                                 | yes      | non-secret     | resolved owner value `gxweb`                       | public client; no browser secret                            | deployed application |
+| KEYCLOAK_REDIRECT_URI             | `gx-bank-ui`                                                 | yes      | non-secret     | owner-prefixed Vite origin `http://localhost:5173` | exact approved frontend origin and route                    | deployed application |
+| KEYCLOAK_POST_LOGOUT_REDIRECT_URI | `gx-bank-ui`                                                 | yes      | non-secret     | owner-prefixed Vite origin `http://localhost:5173` | exact approved frontend origin and route                    | deployed application |
+| KEYCLOAK_DB_USER                  | `gx-identity-server`                                         | yes      | secret         | approved local secret/environment                  | exact approved local secret source                          | binding-only         |
+| KEYCLOAK_DB_PASSWORD              | `gx-identity-server`                                         | yes      | secret         | approved local secret/environment                  | exact approved local secret source                          | binding-only         |
+| MYSQL_HOST_PUBLISH_PORT           | `gx-infra`                                                   | no       | non-secret     | owner approval of Q-002-004                        | unset by default; explicit approved host binding if enabled | binding-only         |
 
 ## Service Port Table
 
-| Service | Container port | Host port | Exposure | Protocol | Approval/source status |
-| --- | --- | --- | --- | --- | --- |
-| `gx-api-account` | `8080` | None | Compose network only | HTTP | Current approved local runtime profile |
-| `gx-gateway` | `8081` | `8081` | Host and Compose network | HTTP | Current approved local runtime profile |
-| `gx-bank-ui` | `5173` | `5173` | Host and Compose network | HTTP | Current approved local runtime profile |
-| `gx-identity-server` | `8080` | `8180` | Host and Compose network | HTTP | Architecture recommendation; awaiting architecture approval |
-| `gx-mysql-keycloak` | `3306` | None | Compose network only | MySQL | Architecture recommendation; awaiting architecture approval |
+| Service              | Container port | Host port | Exposure                 | Protocol | Approval/source status                                      |
+| -------------------- | -------------- | --------- | ------------------------ | -------- | ----------------------------------------------------------- |
+| `gx-api-account`     | `8080`         | None      | Compose network only     | HTTP     | Current approved local runtime profile                      |
+| `gx-gateway`         | `8081`         | `8081`    | Host and Compose network | HTTP     | Current approved local runtime profile                      |
+| `gx-bank-ui`         | `5173`         | `5173`    | Host and Compose network | HTTP     | Current approved local runtime profile                      |
+| `gx-identity-server` | `8080`         | `8180`    | Host and Compose network | HTTP     | Architecture recommendation; awaiting architecture approval |
+| `gx-mysql-keycloak`  | `3306`         | None      | Compose network only     | MySQL    | Architecture recommendation; awaiting architecture approval |
 
 Rules:
 

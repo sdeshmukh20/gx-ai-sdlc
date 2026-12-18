@@ -1,6 +1,6 @@
 requirement_id: requirement-002
 architecture_version: architecture-v3
-status: awaiting_approval
+status: approved
 sequential_ticket_approval:
   enabled: true
   approval_unit: single_ticket
@@ -19,25 +19,196 @@ tickets:
     parent_ticket: null
     epic_id: TICKET-008
     repository: gx-identity-server
-    status: awaiting_approval
+    status: APPROVED
     owner_approval:
-      status: awaiting_owner_approval
-      approved_by: null
-      approved_at: null
+      status: approved
+      approved_by: owner
+      approved_at: "2026-12-19T00:00:00Z"
       is_label: false
     tdd_ids:
       - TDD-001
     artifact: .ai-sdlc/artifacts/tickets/requirement-002/tickets/TICKET-008.md
 
+  - ticket_id: TICKET-009
+    title: Configure Local Identity Infrastructure Prerequisites
+    requirement_id: requirement-002
+    architecture_version: architecture-v3
+    hierarchy_level: STORY
+    labels:
+      - INFRA
+      - CONFIG
+      - VALIDATION
+    primary_label: INFRA
+    parent_ticket: TICKET-008
+    epic_id: TICKET-008
+    repository: gx-infra
+    status: DEV_DONE
+    owner_approval:
+      status: approved
+      approved_by: owner
+      approved_at: "2026-12-19T00:00:00Z"
+      is_label: false
+    tdd_ids:
+      - TDD-002
+    artifact: .ai-sdlc/artifacts/tickets/requirement-002/tickets/TICKET-009.md
+
+  - ticket_id: TICKET-010
+    title: Implement Custom Identity Server and gxbank Realm
+    requirement_id: requirement-002
+    architecture_version: architecture-v3
+    hierarchy_level: STORY
+    labels:
+      - IDENTITY
+      - VALIDATION
+    primary_label: IDENTITY
+    parent_ticket: TICKET-008
+    epic_id: TICKET-008
+    repository: gx-identity-server
+    status: APPROVED
+    owner_approval:
+      status: approved
+      approved_by: owner
+      approved_at: "2026-12-19T00:00:00Z"
+      is_label: false
+    tdd_ids:
+      - TDD-003
+    artifact: .ai-sdlc/artifacts/tickets/requirement-002/tickets/TICKET-010.md
+
+  - ticket_id: TICKET-011
+    title: Implement Frontend OIDC PKCE Authentication
+    requirement_id: requirement-002
+    architecture_version: architecture-v3
+    hierarchy_level: STORY
+    labels:
+      - FE
+      - VALIDATION
+    primary_label: FE
+    parent_ticket: TICKET-008
+    epic_id: TICKET-008
+    repository: gx-bank-ui
+    status: APPROVED
+    owner_approval:
+      status: approved
+      approved_by: owner
+      approved_at: "2026-12-19T00:00:00Z"
+      is_label: false
+    tdd_ids:
+      - TDD-004
+    artifact: .ai-sdlc/artifacts/tickets/requirement-002/tickets/TICKET-011.md
+
+  - ticket_id: TICKET-012
+    title: Implement Gateway OIDC CORS and Protected-Route Policy
+    requirement_id: requirement-002
+    architecture_version: architecture-v3
+    hierarchy_level: STORY
+    labels:
+      - GATEWAY
+      - VALIDATION
+    primary_label: GATEWAY
+    parent_ticket: TICKET-008
+    epic_id: TICKET-008
+    repository: gx-gateway
+    status: APPROVED
+    owner_approval:
+      status: approved
+      approved_by: owner
+      approved_at: "2026-12-19T00:00:00Z"
+      is_label: false
+    tdd_ids:
+      - TDD-005
+    artifact: .ai-sdlc/artifacts/tickets/requirement-002/tickets/TICKET-012.md
+
+  - ticket_id: TICKET-013
+    title: Implement Backend OIDC Bearer Validation
+    requirement_id: requirement-002
+    architecture_version: architecture-v3
+    hierarchy_level: STORY
+    labels:
+      - BE
+      - VALIDATION
+    primary_label: BE
+    parent_ticket: TICKET-008
+    epic_id: TICKET-008
+    repository: gx-api-account
+    status: APPROVED
+    owner_approval:
+      status: approved
+      approved_by: owner
+      approved_at: "2026-12-19T00:00:00Z"
+      is_label: false
+    tdd_ids:
+      - TDD-006
+    artifact: .ai-sdlc/artifacts/tickets/requirement-002/tickets/TICKET-013.md
+
+dependencies:
+  - blocking_ticket_id: TICKET-009
+    relationship: BLOCKS
+    required_state: DEPLOYED
+    affected_ticket_id: TICKET-010
+  - blocking_ticket_id: TICKET-010
+    relationship: BLOCKS
+    required_state: DEPLOYED
+    affected_ticket_id: TICKET-011
+  - blocking_ticket_id: TICKET-010
+    relationship: BLOCKS
+    required_state: DEPLOYED
+    affected_ticket_id: TICKET-012
+  - blocking_ticket_id: TICKET-010
+    relationship: BLOCKS
+    required_state: DEPLOYED
+    affected_ticket_id: TICKET-013
+
 tdds:
   - tdd_id: TDD-001
     title: GX Bank Identity and Authentication Technical Scope
-    status: draft
+    status: approved
     artifact: .ai-sdlc/artifacts/tickets/requirement-002/tdds/TDD-001.md
     ticket_ids:
       - TICKET-008
     requirement_id: requirement-002
     architecture_version: architecture-v3
 
-dependencies:
-  []
+  - tdd_id: TDD-002
+    title: Local Identity Infrastructure Prerequisites Technical Scope
+    status: approved
+    artifact: .ai-sdlc/artifacts/tickets/requirement-002/tdds/TDD-002.md
+    ticket_ids:
+      - TICKET-009
+    requirement_id: requirement-002
+    architecture_version: architecture-v3
+
+  - tdd_id: TDD-003
+    title: Custom Identity Server and gxbank Realm Technical Scope
+    status: approved
+    artifact: .ai-sdlc/artifacts/tickets/requirement-002/tdds/TDD-003.md
+    ticket_ids:
+      - TICKET-010
+    requirement_id: requirement-002
+    architecture_version: architecture-v3
+
+  - tdd_id: TDD-004
+    title: Frontend OIDC PKCE Authentication Technical Scope
+    status: approved
+    artifact: .ai-sdlc/artifacts/tickets/requirement-002/tdds/TDD-004.md
+    ticket_ids:
+      - TICKET-011
+    requirement_id: requirement-002
+    architecture_version: architecture-v3
+
+  - tdd_id: TDD-005
+    title: Gateway OIDC CORS and Protected-Route Policy Technical Scope
+    status: approved
+    artifact: .ai-sdlc/artifacts/tickets/requirement-002/tdds/TDD-005.md
+    ticket_ids:
+      - TICKET-012
+    requirement_id: requirement-002
+    architecture_version: architecture-v3
+
+  - tdd_id: TDD-006
+    title: Backend OIDC Bearer Validation Technical Scope
+    status: approved
+    artifact: .ai-sdlc/artifacts/tickets/requirement-002/tdds/TDD-006.md
+    ticket_ids:
+      - TICKET-013
+    requirement_id: requirement-002
+    architecture_version: architecture-v3

@@ -3,10 +3,10 @@ schema_version: 1
 workflow:
   id: ai-sdlc-local
   status: in_progress
-  current_phase: architecture
-  active_agent: null
-  last_completed_phase: requirement
-  last_event_at: "2026-12-18T18:41:57Z"
+  current_phase: tickets
+  active_agent: ticket-agent
+  last_completed_phase: architecture
+  last_event_at: "2026-12-19T00:00:00Z"
 
 phases:
   requirement:
@@ -32,7 +32,8 @@ phases:
     backend: .ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/backend.md
     frontend: .ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/frontend.md
     api_contract_impact: .ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/api-contract-impact.yaml
-    current_architecture: null
+    current_architecture: .ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/overview.md
+    activated_at: "2026-12-19T00:00:00Z"
     started_at: "2026-12-19T00:00:00Z"
     completed_at: "2026-12-19T00:00:00Z"
     approved_at: "2026-12-18T18:41:57Z"
@@ -42,24 +43,24 @@ phases:
     blocking_reason: null
 
   tickets:
-    status: awaiting_approval
+    status: approved
     requirement_id: requirement-002
     artifact: .ai-sdlc/artifacts/tickets/requirement-002/ticket-plan.md
     ticket_plan: .ai-sdlc/artifacts/tickets/requirement-002/ticket-plan.md
     ticket_index: .ai-sdlc/artifacts/tickets/requirement-002/ticket-index.yaml
     tdd_index: null
-    awaiting_ticket_id: TICKET-001
-    approved_ticket_id: null
+    awaiting_ticket_id: null
+    approved_ticket_id: TICKET-013
     started_at: "2026-12-19T00:00:00Z"
-    completed_at: null
-    approved_at: null
-    approved_by: null
+    completed_at: "2026-12-19T00:00:00Z"
+    approved_at: "2026-12-19T00:00:00Z"
+    approved_by: owner
     reopened: false
-    downstream_review_required: true
+    downstream_review_required: false
     blocking_reason: null
 
   development:
-    status: completed
+    status: in_progress
     artifact: .ai-sdlc/artifacts/development/requirement-001/development-plan-draft.md
     artifact_version: 1
     started_at: "2026-12-15T00:00:00Z"
@@ -69,9 +70,9 @@ phases:
     reopened: false
     downstream_review_required: false
     blocking_reason: null
-    assigned_ticket_id: null
-    specialist_agent: null
-    ticket_status: null
+    assigned_ticket_id: TICKET-009
+    specialist_agent: INFRA
+    ticket_status: DEV_DONE
 
   deployment:
     status: deployed
@@ -403,5 +404,66 @@ approval_events:
     artifact: .ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/overview.md
     reopening_change: direct_host_access_to_mysql
     next_action: explicit_activation_and_runtime_profile_update_required
+  - event: architecture-v3-activated
+    requirement_id: requirement-002
+    phase: architecture
+    activated_by: owner
+    activated_at: "2026-12-19T00:00:00Z"
+    artifact_version: 3
+    artifact: .ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/overview.md
+  - event: ticket-008-approved
+    requirement_id: requirement-002
+    phase: tickets
+    approved_by: owner
+    approved_at: "2026-12-19T00:00:00Z"
+    ticket_id: TICKET-008
+    lifecycle_status_after_approval: APPROVED
+    owner_approval_status: approved
+    owner_approval_is_label: false
+  - event: ticket-009-approved
+    requirement_id: requirement-002
+    phase: tickets
+    approved_by: owner
+    approved_at: "2026-12-19T00:00:00Z"
+    ticket_id: TICKET-009
+    lifecycle_status_after_approval: APPROVED
+    owner_approval_status: approved
+    owner_approval_is_label: false
+  - event: ticket-010-approved
+    requirement_id: requirement-002
+    phase: tickets
+    approved_by: owner
+    approved_at: "2026-12-19T00:00:00Z"
+    ticket_id: TICKET-010
+    lifecycle_status_after_approval: APPROVED
+    owner_approval_status: approved
+    owner_approval_is_label: false
+  - event: ticket-011-approved
+    requirement_id: requirement-002
+    phase: tickets
+    approved_by: owner
+    approved_at: "2026-12-19T00:00:00Z"
+    ticket_id: TICKET-011
+    lifecycle_status_after_approval: APPROVED
+    owner_approval_status: approved
+    owner_approval_is_label: false
+  - event: ticket-012-approved
+    requirement_id: requirement-002
+    phase: tickets
+    approved_by: owner
+    approved_at: "2026-12-19T00:00:00Z"
+    ticket_id: TICKET-012
+    lifecycle_status_after_approval: APPROVED
+    owner_approval_status: approved
+    owner_approval_is_label: false
+  - event: ticket-013-approved
+    requirement_id: requirement-002
+    phase: tickets
+    approved_by: owner
+    approved_at: "2026-12-19T00:00:00Z"
+    ticket_id: TICKET-013
+    lifecycle_status_after_approval: APPROVED
+    owner_approval_status: approved
+    is_label: false
 
 local_runtime: .ai-sdlc/state/local-runtime-state.yaml

@@ -10,11 +10,11 @@
 - Parent Ticket: none
 - Epic: TICKET-008
 - Repository/Target: gx-identity-server
-- Status: awaiting_approval
+- Status: APPROVED
 - Owner Approval:
-  - Status: awaiting_owner_approval
-  - Approved By: null
-  - Approved At: null
+  - Status: approved
+  - Approved By: owner
+  - Approved At: 2026-12-19T00:00:00Z
   - Not a Label: true
 
 ## Requirement Traceability
