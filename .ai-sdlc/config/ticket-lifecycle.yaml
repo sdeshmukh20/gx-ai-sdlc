@@ -133,6 +133,28 @@ pr_review_and_deployment_gates:
   deployment_confirmation_authority: owner
   deployment_confirmation_required: true
   new_status_required: false
+  pr_merge_record:
+    mandatory: true
+    required_fields:
+      - pr_number
+      - merge_commit
+      - head_branch
+      - base_epic_branch
+      - merge_timestamp
+      - merge_url
+    missing_record_action: block_dependent_tickets_and_deployment
+  deployment_gate:
+    source_status: DEV_DONE
+    target_status: DEPLOYED
+    required_evidence:
+      - pr_merge_record
+      - deployed_component_or_binding_proof
+      - redacted_configuration_hash
+      - health_or_activation_verification
+      - cleanup_or_retention_evidence
+      - owner_confirmation
+    owner_confirmation_required: true
+    missing_evidence_action: block_deployment_status_and_dependent_tickets
 
 be_api_spec_label_repository_scope:
   repository_pattern: gx-lib-api-*

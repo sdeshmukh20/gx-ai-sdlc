@@ -87,6 +87,9 @@ Subtasks represent implementation or preparation units. They close when their sc
 - For `BE_API_SPEC`/`gx-lib-api-*`, deployment means the Story PR is merged and the exact Maven coordinate/version is build-ready or locally/remote available.
 - For BE, FE, and INFRA Tickets, deployment means the approved component/runtime prerequisite is usable locally and evidence is recorded.
 - No new lifecycle status is required for PR review or manual deployment confirmation.
+- A Story PR merge requires immediate recording of PR number, merge commit, source branch, target Epic branch, merge timestamp, and merge URL.
+- Missing PR merge provenance blocks deployment and dependent Ticket selection.
+- `DEV_DONE → DEPLOYED` requires deployed component/binding proof, redacted configuration hash, health/activation verification, cleanup/retention evidence, and explicit owner confirmation.
 
 ## Docker Image Deployment Gate
 
