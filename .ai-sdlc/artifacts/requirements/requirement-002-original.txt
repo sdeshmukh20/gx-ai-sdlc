@@ -1,0 +1,1 @@
+new user should able to register from keycloak with mysql database, for the gx banking app

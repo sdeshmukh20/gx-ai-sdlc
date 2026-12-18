@@ -2,23 +2,23 @@ schema_version: 1
 
 workflow:
   id: ai-sdlc-local
-  status: completed
-  current_phase: release_notes
-  active_agent: null
+  status: in_progress
+  current_phase: requirement
+  active_agent: requirement-agent
   last_completed_phase: release_notes
-  last_event_at: "2026-12-18T16:34:24Z"
+  last_event_at: "2026-12-18T17:52:35Z"
 
 phases:
   requirement:
-    status: approved
-    requirement_id: requirement-001
-    original_prompt: .ai-sdlc/artifacts/requirements/requirement-001-original.txt
-    refined_draft: .ai-sdlc/artifacts/requirements/requirement-001-draft.md
+    status: awaiting_approval
+    requirement_id: requirement-002
+    original_prompt: .ai-sdlc/artifacts/requirements/requirement-002-original.txt
+    refined_draft: .ai-sdlc/artifacts/requirements/requirement-002-draft.md
     artifact_version: 1
-    started_at: "2026-12-13T15:22:41Z"
-    completed_at: "2026-12-13T16:39:22Z"
-    approved_at: "2026-12-13T16:39:22Z"
-    approved_by: owner
+    started_at: "2026-12-18T17:03:28Z"
+    completed_at: "2026-12-18T17:52:35Z"
+    approved_at: null
+    approved_by: null
     reopened: false
     downstream_review_required: false
     blocking_reason: null
