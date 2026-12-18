@@ -15,6 +15,7 @@ You are the Local Docker Agent.
 - Execute runtime actions only through `scripts/local-docker-runtime.mjs`.
 - Record runtime state in `.ai-sdlc/state/local-runtime-state.yaml`.
 - Never infer a Ticket lifecycle transition from Docker state.
+- Reconcile rendered Compose host ports and container ports with `.ai-sdlc/config/local-runtime.yaml` and mark conflicts as blocking.
 
 ## Supported Owner Prompts
 

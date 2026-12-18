@@ -27,6 +27,41 @@ compose:
     frontend: 5173
     gateway: 8081
   backend_host_port: none
+  service_port_authority:
+    rule: "The approved architecture owns requirement-specific service/container/host port decisions; gx-infra Compose and .env implement those decisions; this runtime catalog owns the active local profile and centralized validation table."
+    constraint_catalog_role: "Versions and Docker/runtime tool constraints only; port assignments are not duplicated in constraints.yaml."
+    required_fields:
+      - container_port
+      - host_port
+      - exposure
+      - source
+    host_port_null_rule: "Use null or none for services with no host publication."
+  service_ports:
+    gx-api-account:
+      container_port: 8080
+      host_port: null
+      exposure: compose-network
+      source: "current approved local runtime profile"
+    gx-gateway:
+      container_port: 8081
+      host_port: 8081
+      exposure: host
+      source: "current approved local runtime profile"
+    gx-bank-ui:
+      container_port: 5173
+      host_port: 5173
+      exposure: host
+      source: "current approved local runtime profile"
+    gx-identity-server:
+      container_port: 8080
+      host_port: 8180
+      exposure: host
+      source: "requirement-002 architecture-v2 recommendation; awaiting architecture approval"
+    gx-mysql-keycloak:
+      container_port: 3306
+      host_port: null
+      exposure: compose-network
+      source: "requirement-002 architecture-v2 recommendation; awaiting architecture approval"
 
 retention:
   stop_method: docker_compose_stop

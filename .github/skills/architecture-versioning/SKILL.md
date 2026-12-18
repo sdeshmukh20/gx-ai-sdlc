@@ -28,7 +28,7 @@ disable-model-invocation: false
 - Place each architecture version in a separate `architecture-vN/` directory.
 - Generate four documents and one contract impact artifact for every version:
   - `overview.md`: project summary, traceability, cross-layer integration, risks, and approvals.
-  - `infra.md`: Docker, Compose, databases, Keycloak, networking, and observability.
+  - `infra.md`: Docker, Compose, databases, Keycloak, networking, observability, and an explicit service port table.
   - `backend.md`: services, APIs, Gateway, OIDC bearer security, and database ownership.
   - `frontend.md`: React/Vite structure, PKCE, Gateway integration, and Playwright testing.
   - `api-contract-impact.yaml`: canonical machine-readable API contract change analysis. Record no change, new operations, changed operations, shared components, compatibility, and affected repositories/endpoints.
@@ -73,3 +73,9 @@ disable-model-invocation: false
 - A dirty working tree is a blocking condition. Report staged, unstaged, and untracked entries with `git status --porcelain` and ask for owner direction.
 - The SA agent must not commit, stash, discard, revert, or make any other decision concerning uncommitted changes.
 - Excluded repositories outside application SDLC scope must not be used as application source references unless the owner explicitly requests framework or workspace maintenance.
+
+## Service Port Table Requirement
+
+- The infrastructure service port table must include service name, container port, host port or null, exposure scope, protocol, and approval/source status.
+- The Solution Architect must reconcile the table with `.ai-sdlc/config/local-runtime.yaml`; no architecture port may be invented outside an owner-approved architecture or explicit architecture recommendation awaiting approval.
+- `constraints.yaml` remains reserved for runtime/framework/database/tool exact versions and fundamental technology rules; requirement-local port assignments belong in architecture and the approved local-runtime profile.

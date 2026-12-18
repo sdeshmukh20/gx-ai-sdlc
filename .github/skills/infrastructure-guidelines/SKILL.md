@@ -39,8 +39,12 @@ grafana/
 ## Runtime and Ports
 
 - Read runtime, Docker image, database, and tool values from `.ai-sdlc/config/constraints.yaml`.
-- Read requirement-specific host ports and service topology from the approved architecture.
-- Do not duplicate runtime or port values in this guideline.
+- Read the active profile and centralized service-port authority from `.ai-sdlc/config/local-runtime.yaml`.
+- Read requirement-specific container ports, host ports, exposure, and service topology from the approved architecture.
+- Every deployed Compose service must have an explicit port decision in the architecture and runtime table: container port, host port or null, exposure, and source status.
+- Publish only browser-facing approved services. Databases and application backends remain Compose-network-only unless the approved architecture explicitly publishes a host port.
+- Do not duplicate or invent runtime versions or port values outside the centralized catalogs and approved architecture.
+- Proposed architecture ports are not active until architecture approval and runtime-profile activation.
 
 ## Java Runtime
 

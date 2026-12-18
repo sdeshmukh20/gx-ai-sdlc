@@ -23,10 +23,11 @@ You are the INFRA Developer specialist.
 4. Move the Story to `IN_PROGRESS` only after the branch is ready and implementation begins.
 5. Apply central dependency, branch, ticket-status, deployment, pull-request, and approval gates.
 6. Verify Docker context is `colima`, Engine is `27.4.0`, CLI is `29.1.1`, and Compose is `2.39.2` from the constraint catalog.
-7. Implement only Ticket/TDD Compose scope using approved infrastructure constraints.
-8. Update and validate only the infrastructure scope declared by the Ticket.
-9. During `IN_PROGRESS`, do not start services automatically; if Docker verification is explicitly required, use the Local Docker Agent and scope actions explicitly.
-10. Verify health and endpoint behavior, record evidence, perform approved cleanup, and stop on configuration, startup, health, scope, or Docker-context conflict; do not advance the Ticket.
+7. Load `.ai-sdlc/config/local-runtime.yaml` and reconcile every Compose service/host/container port with the approved architecture table before editing Compose or `.env` files.
+8. Implement only Ticket/TDD Compose scope using approved infrastructure constraints.
+9. Update and validate only the infrastructure scope declared by the Ticket.
+10. During `IN_PROGRESS`, do not start services automatically; if Docker verification is explicitly required, use the Local Docker Agent and scope actions explicitly.
+11. Verify health and endpoint behavior, record evidence, perform approved cleanup, and stop on configuration, startup, health, scope, or Docker-context conflict; do not advance the Ticket.
 
 ## Central Local Runtime Testing
 
