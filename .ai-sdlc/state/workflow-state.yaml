@@ -3,44 +3,43 @@ schema_version: 1
 workflow:
   id: ai-sdlc-local
   status: in_progress
-  current_phase: requirement
-  active_agent: requirement-agent
-  last_completed_phase: release_notes
-  last_event_at: "2026-12-18T17:52:35Z"
+  current_phase: architecture
+  active_agent: null
+  last_completed_phase: requirement
+  last_event_at: "2026-12-18T18:41:57Z"
 
 phases:
   requirement:
-    status: awaiting_approval
+    status: approved
     requirement_id: requirement-002
     original_prompt: .ai-sdlc/artifacts/requirements/requirement-002-original.txt
     refined_draft: .ai-sdlc/artifacts/requirements/requirement-002-draft.md
     artifact_version: 1
     started_at: "2026-12-18T17:03:28Z"
     completed_at: "2026-12-18T17:52:35Z"
-    approved_at: null
-    approved_by: null
+    approved_at: "2026-12-18T18:18:48Z"
+    approved_by: owner
     reopened: false
     downstream_review_required: false
     blocking_reason: null
 
   architecture:
     status: approved
-    requirement_id: requirement-001
-    artifact_version: 1
-    overview: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v1/overview.md
-    infra: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v1/infra.md
-    backend: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v1/backend.md
-    frontend: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v1/frontend.md
-    api_contract_impact: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v1/api-contract-impact.yaml
-    current_architecture: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v1
-    started_at: "2026-12-15T08:50:06Z"
-    completed_at: "2026-12-15T08:50:06Z"
-    approved_at: "2026-12-15T11:59:36Z"
+    requirement_id: requirement-002
+    artifact_version: 3
+    overview: .ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/overview.md
+    infra: .ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/infra.md
+    backend: .ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/backend.md
+    frontend: .ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/frontend.md
+    api_contract_impact: .ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/api-contract-impact.yaml
+    current_architecture: null
+    started_at: "2026-12-19T00:00:00Z"
+    completed_at: "2026-12-19T00:00:00Z"
+    approved_at: "2026-12-18T18:41:57Z"
     approved_by: owner
-    reopened: false
-    downstream_review_required: false
-    blocking_reason: Architecture approved but not yet explicitly activated.
-    activated_at: "2026-12-15T12:30:11Z"
+    reopened: true
+    downstream_review_required: true
+    blocking_reason: null
 
   tickets:
     status: approved
@@ -134,6 +133,31 @@ clarifications:
     question: Dynamic update or static until redeployment?
     status: resolved
     resolution: Static until redeployment
+  - id: Q-002-001
+    requirement_id: requirement-002
+    question: What exact GX realm name should be used in realm JSON and all identity issuer configuration?
+    status: resolved
+    resolution: gxbank
+  - id: Q-002-002
+    requirement_id: requirement-002
+    question: What exact public browser client ID, redirect URIs, and post-logout redirect URIs should be configured?
+    status: resolved
+    resolution: Public browser client gxweb; Vite origin preference http://localhost:5173 for redirect and post-logout redirect configuration. Exact route suffixes remain implementation details to be activated from the approved architecture.
+  - id: Q-002-003
+    requirement_id: requirement-002
+    question: What exact Keycloak host port and browser-visible issuer base URL should Compose publish and expose?
+    status: resolved
+    resolution: Architecture-v3 approved host port 8180 and browser issuer http://localhost:8180/realms/gxbank; runtime-profile activation remains a separate explicit action.
+  - id: Q-002-004
+    requirement_id: requirement-002
+    question: What exact MySQL internal and optional host publication policy should be used for identity persistence?
+    status: resolved
+    resolution: Architecture-v3 approved direct host access on host port 3307 mapped to container port 3306 (3307:3306), exposed on host and gx-app-network; runtime-profile activation remains a separate explicit action.
+  - id: Q-002-005
+    requirement_id: requirement-002
+    question: What exact post-registration success or login continuation route should be used?
+    status: resolved
+    resolution: Continue to the Keycloak login page after successful registration.
 
 failure_events:
   - event: ticket-006-build-blocked
@@ -359,5 +383,22 @@ approval_events:
       - TICKET-007
     tag_creation_status: approved
     tag_push_status: approved
+  - event: requirement-002-approved
+    requirement_id: requirement-002
+    phase: requirement
+    approved_by: owner
+    approved_at: "2026-12-18T18:18:48Z"
+    artifact: .ai-sdlc/artifacts/requirements/requirement-002-draft.md
+    next_phase: architecture
+    next_phase_action: explicit_owner_instruction_required
+  - event: architecture-v3-approved
+    requirement_id: requirement-002
+    phase: architecture
+    approved_by: owner
+    approved_at: "2026-12-18T18:41:57Z"
+    artifact_version: 3
+    artifact: .ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/overview.md
+    reopening_change: direct_host_access_to_mysql
+    next_action: explicit_activation_and_runtime_profile_update_required
 
 local_runtime: .ai-sdlc/state/local-runtime-state.yaml

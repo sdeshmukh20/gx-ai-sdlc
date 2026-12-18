@@ -4,7 +4,9 @@
 - Artifact: requirement-002-draft.md
 - Original Prompt: requirement-002-original.txt
 - Draft Version: 1
-- Status: draft
+- Status: approved
+- Approved by: owner
+- Approved at: 2026-12-18T18:18:48Z
 
 ## Overview
 
@@ -45,30 +47,30 @@ Provide secure identity registration and authentication for the GX Banking appli
 
 ## Functional Requirements
 
-| ID | Requirement | Priority | Acceptance Criteria |
-| --- | ----------- | -------- | ------------------- |
-| FR-001 | A new GX Bank user can open the registration page and submit username, email, password, and password confirmation. | Must | A valid registration creates the user in Keycloak/MySQL and the user is shown a success or login continuation result. |
-| FR-002 | Registration must reject a duplicate email address. | Must | A duplicate-email submission fails clearly and no duplicate Keycloak user is created. |
-| FR-003 | Registration must reject invalid or mismatched passwords. | Must | Invalid or mismatched password data is rejected with visible validation feedback. |
-| FR-004 | A registered user can log in through the GX Keycloak realm in a browser. | Must | The browser completes OIDC Authorization Code Flow with PKCE and receives an authenticated session. |
-| FR-005 | Registration must lead to login or an authenticated dashboard session. | Must | Successful registration provides a usable login continuation and no account is left unable to authenticate. |
-| FR-006 | Users must be able to log out. | Must | Logout ends the browser session and prevents subsequent protected dashboard/API access until login is repeated. |
-| FR-007 | The Gateway/backend must accept authenticated bearer tokens. | Must | Protected GX routes accept a valid Keycloak token and reject missing, expired, or invalid tokens. |
-| FR-008 | Realm and client configuration must be source-controlled and importable at Keycloak startup. | Must | The GX realm/client configuration is present in `gx-identity-server` and imported during controlled startup. |
-| FR-009 | Realm configuration changes must reconcile on startup. | Must | The controlled startup process updates/imports the GX realm configuration according to the approved local import strategy. |
-| FR-010 | The custom login and registration theme must use Tailwind-generated CSS. | Must | Login/register pages use compiled Tailwind CSS and no CDN or runtime Tailwind generation. |
-| FR-011 | Login, registration, and dashboard styling must remain visually aligned. | Must | Theme and dashboard use the approved duplicate design tokens with consistent color, typography, spacing, radius, button, and form states. |
+| ID     | Requirement                                                                                                        | Priority | Acceptance Criteria                                                                                                                       |
+| ------ | ------------------------------------------------------------------------------------------------------------------ | -------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| FR-001 | A new GX Bank user can open the registration page and submit username, email, password, and password confirmation. | Must     | A valid registration creates the user in Keycloak/MySQL and the user is shown a success or login continuation result.                     |
+| FR-002 | Registration must reject a duplicate email address.                                                                | Must     | A duplicate-email submission fails clearly and no duplicate Keycloak user is created.                                                     |
+| FR-003 | Registration must reject invalid or mismatched passwords.                                                          | Must     | Invalid or mismatched password data is rejected with visible validation feedback.                                                         |
+| FR-004 | A registered user can log in through the GX Keycloak realm in a browser.                                           | Must     | The browser completes OIDC Authorization Code Flow with PKCE and receives an authenticated session.                                       |
+| FR-005 | Registration must lead to login or an authenticated dashboard session.                                             | Must     | Successful registration provides a usable login continuation and no account is left unable to authenticate.                               |
+| FR-006 | Users must be able to log out.                                                                                     | Must     | Logout ends the browser session and prevents subsequent protected dashboard/API access until login is repeated.                           |
+| FR-007 | The Gateway/backend must accept authenticated bearer tokens.                                                       | Must     | Protected GX routes accept a valid Keycloak token and reject missing, expired, or invalid tokens.                                         |
+| FR-008 | Realm and client configuration must be source-controlled and importable at Keycloak startup.                       | Must     | The GX realm/client configuration is present in `gx-identity-server` and imported during controlled startup.                              |
+| FR-009 | Realm configuration changes must reconcile on startup.                                                             | Must     | The controlled startup process updates/imports the GX realm configuration according to the approved local import strategy.                |
+| FR-010 | The custom login and registration theme must use Tailwind-generated CSS.                                           | Must     | Login/register pages use compiled Tailwind CSS and no CDN or runtime Tailwind generation.                                                 |
+| FR-011 | Login, registration, and dashboard styling must remain visually aligned.                                           | Must     | Theme and dashboard use the approved duplicate design tokens with consistent color, typography, spacing, radius, button, and form states. |
 
 ## Non-Functional Requirements
 
-| ID | Requirement | Priority | Acceptance Criteria |
-| --- | ----------- | -------- | ------------------- |
-| NFR-001 | Use exact approved runtime constraints. | Must | Keycloak `26.0.5`, MySQL `8.0.44`, Docker Engine `27.4.0`, Docker CLI `29.1.1`, Docker Compose `2.39.2`, Java `17.0.17`, React/Vite/TypeScript remain exact. |
-| NFR-002 | Store secrets outside source control. | Must | Realm JSON, Compose, theme source, and Git contain no real passwords/private keys. |
-| NFR-003 | Registration and login pages must be responsive. | Must | Mobile and desktop viewport validation completes without layout overflow or unusable controls. |
-| NFR-004 | Authentication responses must provide sanitized failures. | Must | Invalid credentials, duplicate email, and expired/invalid tokens do not expose secrets or internal stack details. |
-| NFR-005 | MySQL identity persistence must be service-owned and isolated. | Must | Keycloak uses MySQL through Compose networking; no application service accesses Keycloak's identity database directly. |
-| NFR-006 | Login, registration, and protected API traffic must preserve correlation where applicable. | Must | Browser request IDs and trace context remain observable across frontend, Gateway, and backend. |
+| ID      | Requirement                                                                                | Priority | Acceptance Criteria                                                                                                                                          |
+| ------- | ------------------------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| NFR-001 | Use exact approved runtime constraints.                                                    | Must     | Keycloak `26.0.5`, MySQL `8.0.44`, Docker Engine `27.4.0`, Docker CLI `29.1.1`, Docker Compose `2.39.2`, Java `17.0.17`, React/Vite/TypeScript remain exact. |
+| NFR-002 | Store secrets outside source control.                                                      | Must     | Realm JSON, Compose, theme source, and Git contain no real passwords/private keys.                                                                           |
+| NFR-003 | Registration and login pages must be responsive.                                           | Must     | Mobile and desktop viewport validation completes without layout overflow or unusable controls.                                                               |
+| NFR-004 | Authentication responses must provide sanitized failures.                                  | Must     | Invalid credentials, duplicate email, and expired/invalid tokens do not expose secrets or internal stack details.                                            |
+| NFR-005 | MySQL identity persistence must be service-owned and isolated.                             | Must     | Keycloak uses MySQL through Compose networking; no application service accesses Keycloak's identity database directly.                                       |
+| NFR-006 | Login, registration, and protected API traffic must preserve correlation where applicable. | Must     | Browser request IDs and trace context remain observable across frontend, Gateway, and backend.                                                               |
 
 ## Actors and Roles
 
@@ -124,22 +126,22 @@ Provide secure identity registration and authentication for the GX Banking appli
 
 ## Open Questions
 
-| ID | Question | Status | Resolution |
-| --- | -------- | ------ | ---------- |
+| ID   | Question                                         | Status   | Resolution                                                                                                      |
+| ---- | ------------------------------------------------ | -------- | --------------------------------------------------------------------------------------------------------------- |
 | None | No unresolved requirement clarification remains. | Resolved | Exact implementation versions and identity configuration are deferred to architecture and constraints approval. |
 
 ## Resolved Clarifications
 
-| ID | Question | Owner Answer | Applied To |
-| --- | -------- | ------------ | ---------- |
-| C-002-001 | What identity repository should own Keycloak? | Create separate `gx-identity-server`. | Architecture/repository planning. |
-| C-002-002 | What image startup strategy should be used? | Build a custom identity image from exact Keycloak `26.0.5`; import realm JSON in controlled startup. | Identity Docker/image scope. |
-| C-002-003 | How should duplicate email registration be handled? | Reject duplicate email with a clear conflict. | Registration requirements. |
-| C-002-004 | What local MySQL credentials are used? | Username `root`, password `root`. | Local infrastructure scope. |
-| C-002-005 | Which login flow should the browser use? | OIDC Authorization Code Flow with PKCE. | Frontend/Gateway/backend security scope. |
-| C-002-006 | How should Tailwind be shared initially? | Duplicate Tailwind configuration and design-token copies in identity and frontend repositories. | Repository styling scope. |
-| C-002-007 | Should a shared runtime CSS package be introduced now? | No. | Initial implementation scope. |
-| C-002-008 | How should realm JSON changes be handled locally? | Reconcile/update the GX realm during controlled startup. | Identity startup behavior. |
+| ID        | Question                                               | Owner Answer                                                                                         | Applied To                               |
+| --------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| C-002-001 | What identity repository should own Keycloak?          | Create separate `gx-identity-server`.                                                                | Architecture/repository planning.        |
+| C-002-002 | What image startup strategy should be used?            | Build a custom identity image from exact Keycloak `26.0.5`; import realm JSON in controlled startup. | Identity Docker/image scope.             |
+| C-002-003 | How should duplicate email registration be handled?    | Reject duplicate email with a clear conflict.                                                        | Registration requirements.               |
+| C-002-004 | What local MySQL credentials are used?                 | Username `root`, password `root`.                                                                    | Local infrastructure scope.              |
+| C-002-005 | Which login flow should the browser use?               | OIDC Authorization Code Flow with PKCE.                                                              | Frontend/Gateway/backend security scope. |
+| C-002-006 | How should Tailwind be shared initially?               | Duplicate Tailwind configuration and design-token copies in identity and frontend repositories.      | Repository styling scope.                |
+| C-002-007 | Should a shared runtime CSS package be introduced now? | No.                                                                                                  | Initial implementation scope.            |
+| C-002-008 | How should realm JSON changes be handled locally?      | Reconcile/update the GX realm during controlled startup.                                             | Identity startup behavior.               |
 
 ## Acceptance Summary
 
@@ -147,6 +149,6 @@ A visitor can register with username, email, password, and confirmation through 
 
 ## Approval
 
-- Status: pending
-- Approved by:
-- Approved at:
+- Status: approved
+- Approved by: owner
+- Approved at: 2026-12-18T18:18:48Z

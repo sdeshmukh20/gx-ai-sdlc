@@ -1,0 +1,93 @@
+schema_version: 1
+requirement_id: requirement-002
+architecture_version: architecture-v2
+status: awaiting_approval
+
+contract:
+  artifact: com.gx:gx-lib-api-account:not_changed
+  jar_resource: openapi/gx-api-account.yaml
+  change_type: none
+
+new_operations: []
+changed_operations: []
+affected_shared_components: []
+
+impact_summary:
+  requires_contract_ticket: false
+  affected_repositories:
+    - gx-identity-server
+    - gx-infra
+    - gx-bank-ui
+    - gx-gateway
+    - gx-api-account
+  affected_downstream_endpoints: []
+  compatibility: not_applicable
+  regression_scope: security_and_identity_integration_only
+
+rationale:
+  - Requirement-002 adds identity infrastructure and OIDC security but does not introduce, change, or deprecate shared OpenAPI operations or reusable components.
+  - Keycloak registration/login/logout are protocol and identity-hosted browser flows, not GX OpenAPI operations.
+  - Protected-route behavior may require implementation tickets, but exact affected endpoint signatures remain unresolved and no operation signature is invented by this architecture draft.
+
+repository_dependencies:
+  categories:
+    - contract_owner
+    - contract_consumer
+    - http_upstream_consumer
+    - validation_only
+  repositories:
+    gx-lib-api-account:
+      role: contract_owner
+      depends_on: []
+      validates:
+        - gx-api-account
+        - gx-gateway
+        - gx-bank-ui
+    gx-api-account:
+      role: contract_consumer
+      depends_on:
+        - repository: gx-lib-api-account
+          category: contract_consumer
+      validates:
+        - gx-gateway
+        - gx-bank-ui
+    gx-gateway:
+      role: http_upstream_consumer
+      depends_on:
+        - repository: gx-api-account
+          category: http_upstream_consumer
+        - repository: gx-identity-server
+          category: http_upstream_consumer
+      validates:
+        - gx-bank-ui
+    gx-bank-ui:
+      role: http_upstream_consumer
+      depends_on:
+        - repository: gx-gateway
+          category: http_upstream_consumer
+        - repository: gx-identity-server
+          category: http_upstream_consumer
+        - repository: gx-lib-api-account
+          category: contract_consumer
+      validates: []
+    gx-identity-server:
+      role: validation_only
+      depends_on: []
+      validates:
+        - gx-bank-ui
+        - gx-gateway
+        - gx-api-account
+        - gx-infra
+    gx-infra:
+      role: validation_only
+      depends_on: []
+      validates:
+        - gx-identity-server
+        - gx-api-account
+        - gx-gateway
+        - gx-bank-ui
+
+cycle_check:
+  algorithm: directed_dependency_graph
+  result: acyclic
+  validation_only_edges_excluded: true
