@@ -429,6 +429,19 @@ approval_events:
     lifecycle_status_after_approval: APPROVED
     owner_approval_status: approved
     owner_approval_is_label: false
+  - event: ticket-009-pr-merged
+    requirement_id: requirement-002
+    phase: development
+    ticket_id: TICKET-009
+    pr_number: 2
+    merge_commit: 7fcd86fe3ac47ccd8ad423c06ad41b9128127ab6
+    head_branch: story/TICKET-009-local-infra
+    base_epic_branch: feature/TICKET-008-identity
+    merge_timestamp: "2026-12-18T20:37:28Z"
+    merge_url: https://github.com/sdeshmukh20/gx-infra/pull/2
+    lifecycle_status_before: DEV_DONE
+    lifecycle_status_after: DEV_DONE
+    deployment_status: pending_owner_confirmation
   - event: ticket-010-approved
     requirement_id: requirement-002
     phase: tickets

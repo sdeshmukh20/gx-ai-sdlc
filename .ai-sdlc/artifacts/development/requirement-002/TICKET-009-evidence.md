@@ -42,3 +42,13 @@
 - No identity realm, theme, PKCE, Gateway, backend, or REST implementation was changed.
 - No `.env` or real credential value was committed.
 - Runtime activation remains a separate owner-approved action.
+
+## PR Merge Record
+
+- PR: https://github.com/sdeshmukh20/gx-infra/pull/2
+- PR number: 2
+- Story merge commit: 7fcd86fe3ac47ccd8ad423c06ad41b9128127ab6
+- Source branch: story/TICKET-009-local-infra
+- Target Epic branch: feature/TICKET-008-identity
+- Merge timestamp: 2026-12-18T20:37:28Z
+- Lifecycle result: PR merged; deployment remains separate and TICKET-009 remains DEV_DONE until owner-confirmed deployment evidence is recorded.

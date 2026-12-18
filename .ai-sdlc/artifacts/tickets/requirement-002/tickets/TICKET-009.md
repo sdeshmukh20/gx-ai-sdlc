@@ -155,3 +155,11 @@ Create the local infrastructure prerequisite for the approved GX identity bounda
 
 - TDD ID: TDD-002
 - TDD artifact: .ai-sdlc/artifacts/tickets/requirement-002/tdds/TDD-002.md
+
+- PR Merge Record:
+  - PR: https://github.com/sdeshmukh20/gx-infra/pull/2
+  - PR Number: 2
+  - Merge Commit: 7fcd86fe3ac47ccd8ad423c06ad41b9128127ab6
+  - Source Branch: story/TICKET-009-local-infra
+  - Target Epic Branch: feature/TICKET-008-identity
+  - Merge Timestamp: 2026-12-18T20:37:28Z

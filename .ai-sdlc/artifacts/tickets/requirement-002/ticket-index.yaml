@@ -51,6 +51,13 @@ tickets:
     tdd_ids:
       - TDD-002
     artifact: .ai-sdlc/artifacts/tickets/requirement-002/tickets/TICKET-009.md
+    pr_merge_record:
+      pr_number: 2
+      merge_commit: 7fcd86fe3ac47ccd8ad423c06ad41b9128127ab6
+      head_branch: story/TICKET-009-local-infra
+      base_epic_branch: feature/TICKET-008-identity
+      merge_timestamp: "2026-12-18T20:37:28Z"
+      merge_url: https://github.com/sdeshmukh20/gx-infra/pull/2
 
   - ticket_id: TICKET-010
     title: Implement Custom Identity Server and gxbank Realm
