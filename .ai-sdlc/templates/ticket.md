@@ -5,7 +5,7 @@
 - Requirement ID:
 - Architecture Version:
 - Hierarchy Level: EPIC | STORY | SUBTASK
-- Labels: BE | FE | GATEWAY | INFRA | BE_API_SPEC | CONFIG | TEST-DATA | DOCUMENTATION | VALIDATION
+- Labels: BE | FE | GATEWAY | INFRA | IDENTITY | BE_API_SPEC | CONFIG | TEST-DATA | DOCUMENTATION | VALIDATION
 - Primary Label:
 - Parent Ticket:
 - Epic:

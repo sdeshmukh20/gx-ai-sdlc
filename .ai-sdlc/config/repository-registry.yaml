@@ -53,6 +53,9 @@ application_repositories:
   gx-infra:
     path: /Users/sdeshmukh/DEV/HEX-TASK/gx-ai-sdlc-workspace/code_base/gx-infra
     type: infrastructure
+  gx-identity-server:
+    path: /Users/sdeshmukh/DEV/HEX-TASK/gx-ai-sdlc-workspace/code_base/gx-identity-server
+    type: identity-server
 
 source_resolution:
   - Resolve the repository name from the ticket Repository/Target or approved architecture.

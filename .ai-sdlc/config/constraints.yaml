@@ -25,6 +25,7 @@ frontend:
   browser_testing: "Playwright"
   authentication: "OIDC Authorization Code Flow with PKCE"
   openapi_generator_cli: "7.14.0"
+  tailwind_css: "3.4.17"
 
 infrastructure:
   docker_context: "colima"
@@ -61,3 +62,10 @@ authority:
   artifact_validation:
     required: true
     method: Compare every constraint-bearing architecture, ticket, implementation, Compose, dependency, and build artifact against the catalog values. Any mismatch is blocking.
+
+identity:
+  repository: "gx-identity-server"
+  keycloak: "26.0.5"
+  tailwind_css: "3.4.17"
+  mysql: "8.0.44"
+  authentication: "OIDC Authorization Code Flow with PKCE"

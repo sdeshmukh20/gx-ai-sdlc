@@ -19,6 +19,7 @@ Read `.ai-sdlc/config/constraints.yaml` before frontend decisions.
 - Browser-only application.
 - OIDC Authorization Code Flow with PKCE.
 - REST/JSON communication through Spring Cloud Gateway.
+- Tailwind CSS `3.4.17` for React/Vite styling.
 
 ## Validation
 

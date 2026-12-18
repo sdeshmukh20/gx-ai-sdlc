@@ -113,6 +113,11 @@ steps:
       - .github/agents/be-pr-reviewer.agent.md
       - .github/agents/fe-pr-reviewer.agent.md
       - .github/agents/infra-pr-reviewer.agent.md
+      - .github/agents/identity-developer.agent.md
+      - .github/agents/identity-pr-reviewer.agent.md
+      - .github/agents/identity-qa.agent.md
+      - .github/skills/identity-constraints/SKILL.md
+      - .github/skills/identity-guidelines/SKILL.md
       - .ai-sdlc/templates/development-summary.md
       - .ai-sdlc/config/development.yaml
       - Docker image build rules for gx-api-* and gx-gateway

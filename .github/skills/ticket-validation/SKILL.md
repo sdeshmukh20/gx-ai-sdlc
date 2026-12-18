@@ -54,6 +54,10 @@ Specify setup APIs, authentication prerequisites, context variables, isolation, 
 
 Specify target document, source evidence, review criteria, and publication location.
 
+### IDENTITY
+
+Specify custom Keycloak image, realm JSON, Tailwind build, login/registration/logout scope, PKCE, MySQL persistence, and browser verification. Never commit realm secrets or credentials.
+
 ## Validation Failure
 
 - Stop ticket completion when required fields, dependencies, TDD mapping completeness, or traceability are missing.

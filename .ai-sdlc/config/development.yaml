@@ -22,13 +22,15 @@ execution:
       FE_QA,
       INFRA_QA,
       LOCAL_DOCKER,
+      IDENTITY,
+      IDENTITY_QA,
     ]
   active_ticket_limit: 1
   ticket_selection:
     eligible_status: BACKLOG
     blocking_dependency_status: satisfied
     ticket_must_have_single_primary_component_label: true
-  lock_rule: Only one agent and one ticket may use the local environment at a time. Development specialists and QA specialists, including BE_API_SPEC_QA, BE_QA, FE_QA, and INFRA_QA, must not run concurrently.
+  lock_rule: Only one agent and one ticket may use the local environment at a time. Development specialists and QA specialists, including BE_API_SPEC_QA, BE_QA, FE_QA, INFRA_QA, and IDENTITY_QA, must not run concurrently.
   no_ticket_action: Stop and report that no eligible ticket is available.
   dependency_authority: .ai-sdlc/artifacts/tickets/requirement-NNN/ticket-index.yaml
   dependency_check: Resolve blocking dependencies from the requirement ticket-index.yaml before changing ticket status or starting work.
@@ -67,11 +69,17 @@ agents:
   INFRA_QA:
     repository_pattern: gx-infra
     guideline: .github/skills/qa-guidelines/SKILL.md
+  IDENTITY_QA:
+    repository_pattern: gx-identity-server
+    guideline: .github/skills/qa-guidelines/SKILL.md
   LOCAL_DOCKER:
     agent: local-docker-agent
     guideline: .github/skills/local-docker-lifecycle/SKILL.md
     runtime_config: .ai-sdlc/config/local-runtime.yaml
     runtime_state: .ai-sdlc/state/local-runtime-state.yaml
+  IDENTITY:
+    repository_pattern: gx-identity-server
+    guideline: .github/skills/identity-guidelines/SKILL.md
 
 shared_guidelines:
   registry: .ai-sdlc/config/guideline-registry.yaml
@@ -84,7 +92,7 @@ shared_guidelines:
 
 label_assignment:
   rule: Assign a Story to exactly one specialist from its one primary component label.
-  allowed_primary_labels: [BE_API_SPEC, BE, FE, INFRA, GATEWAY]
+  allowed_primary_labels: [BE_API_SPEC, BE, FE, INFRA, IDENTITY, GATEWAY]
   GATEWAY_owner: BE
   multiple_labels: Escalate if a Story cannot be assigned to exactly one specialist; do not split scope implicitly.
 
@@ -336,6 +344,7 @@ pr_review:
     GATEWAY: BE PR Reviewer
     FE: FE PR Reviewer
     INFRA: INFRA PR Reviewer
+    IDENTITY: Identity PR Reviewer
   target: Epic feature branch
   approved_action: merge_story_pr_into_epic_feature_branch
   rejected_action: return_ticket_to_IN_PROGRESS
@@ -364,6 +373,9 @@ deployment_confirmation:
   infrastructure:
     scope: gx-infra
     confirmation: Docker_network_dependencies_and_cleanup_evidence_verified
+  identity:
+    scope: gx-identity-server
+    confirmation: custom image deployed, realm/theme import healthy, registration/login/PKCE/MySQL persistence verified
   evidence_required:
     - owner_confirmation_timestamp
     - deployment_result
@@ -391,6 +403,28 @@ docker_image_build:
     - endpoint_verification_result
     - container_cleanup_result
 
+identity_image_build:
+  applicable_primary_labels: [IDENTITY]
+  applicable_repository_patterns: [gx-identity-server]
+  base_image_source: quay.io/keycloak/keycloak:26.0.5
+  dockerfile_required: true
+  dockerfile_location: repository_root
+  build_context: repository_root
+  build_method: docker build
+  tailwind_build: npm run build
+  realm_import_scope: gx-identity-server realm JSON
+  tag_rule: gx-identity-server:<ticket-id>-<short-sha>
+  local_run_owner: Identity Developer
+  required_evidence:
+    - dockerfile_present
+    - tailwind_build_result
+    - realm_json_validation
+    - keycloak_custom_image_build_result
+    - registration_login_logout_result
+    - pkce_result
+    - mysql_persistence_result
+    - container_cleanup_result
+
 qa_execution:
   eligible_status: DEPLOYED
   active_ticket_limit: 1
@@ -407,6 +441,7 @@ qa_execution:
     GATEWAY: BE_QA
     FE: FE_QA
     INFRA: INFRA_QA
+    IDENTITY: IDENTITY_QA
   qa_report_template: .ai-sdlc/templates/qa-report.md
   qa_report_path: .ai-sdlc/artifacts/qa/requirement-NNN/TICKET-NNN-qa-report.md
   agent_may_modify_application_source: false

@@ -31,6 +31,7 @@ You are the Solution Architect Agent for the AI-SDLC workflow.
 - `.github/skills/backend-constraints/SKILL.md`.
 - `.github/skills/frontend-constraints/SKILL.md`.
 - `.github/skills/infrastructure-constraints/SKILL.md`.
+- `.github/skills/identity-constraints/SKILL.md`.
 - `.ai-sdlc/config/guideline-registry.yaml`.
 - `.github/skills/developer-guidelines/SKILL.md`.
 - Relevant repository guideline skills resolved through the guideline registry.

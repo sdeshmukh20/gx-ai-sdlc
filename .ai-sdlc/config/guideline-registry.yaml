@@ -17,6 +17,9 @@ repositories:
     - .github/skills/frontend-guidelines/SKILL.md
   gx-infra:
     - .github/skills/infrastructure-guidelines/SKILL.md
+  gx-identity-server:
+    - .github/skills/identity-constraints/SKILL.md
+    - .github/skills/identity-guidelines/SKILL.md
 
 authority_order:
   - workflow_state

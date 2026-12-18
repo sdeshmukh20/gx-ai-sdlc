@@ -81,6 +81,16 @@ Every report must include:
 - INFRA QA verifies infrastructure scope only; application consumption belongs to the owning BE/FE/Gateway QA specialist.
 - Infrastructure service health is verified separately from component connectivity and datasource behavior.
 
+### IDENTITY
+
+- Keycloak exact base image and custom image build
+- Realm JSON syntax/import/reconciliation
+- Tailwind compiled theme assets
+- Registration, duplicate-email rejection, login/logout
+- PKCE authorization code flow
+- MySQL identity persistence and restart behavior
+- Identity health and browser routes
+
 ## Defect Handling
 
 - Missing evidence or criteria: blocked, do not infer pass

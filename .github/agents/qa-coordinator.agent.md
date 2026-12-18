@@ -1,6 +1,6 @@
 ---
 name: QA Coordinator
-description: "Coordinates QA ticket selection and specialist assignment. Use for selecting exactly one deployed Story and assigning BE_API_SPEC_QA, BE_QA, FE_QA, or INFRA_QA."
+description: "Coordinates QA ticket selection and specialist assignment. Use for selecting exactly one deployed Story and assigning BE_API_SPEC_QA, BE_QA, FE_QA, INFRA_QA, or Identity QA."
 tools: [read, edit, search]
 user-invocable: true
 disable-model-invocation: false
@@ -27,6 +27,7 @@ You are the QA Coordinator and QA phase entry agent.
 - `GATEWAY` → BE QA
 - `FE` → FE QA
 - `INFRA` → INFRA QA
+- `IDENTITY` → Identity QA
 
 ## Execution
 

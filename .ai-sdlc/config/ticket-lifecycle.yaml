@@ -27,6 +27,7 @@ rules:
     - TEST-DATA
     - DOCUMENTATION
     - VALIDATION
+    - IDENTITY
   hierarchy_level_is_status_applicability_source: true
   ticket_id_has_no_label_prefix: true
   labels_do_not_define_hierarchy_level: true
@@ -111,4 +112,9 @@ be_api_spec_label_repository_scope:
   applicable_labels:
     - BE_API_SPEC
   consumer_repository_rule: BE_API_SPEC is permitted only on gx-lib-api-* owner Tickets
+  mismatch_action: stop_and_clarify
+identity_label_repository_scope:
+  repository_pattern: gx-identity-server
+  applicable_labels:
+    - IDENTITY
   mismatch_action: stop_and_clarify

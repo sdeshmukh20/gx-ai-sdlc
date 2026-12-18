@@ -39,7 +39,8 @@ vite.config.ts
 - Playwright.
 - Browser-only application.
 - REST/JSON through Spring Cloud Gateway.
-- Tailwind or Flowbite may be approved separately for UI styling; do not mix both without a decision.
+- Tailwind CSS `3.4.17` is the approved styling implementation for `gx-bank-ui`.
+- Keycloak login/registration uses duplicate Tailwind-generated CSS and synchronized design tokens; do not introduce an additional CSS framework or shared runtime package.
 
 ## API Contract Usage
 

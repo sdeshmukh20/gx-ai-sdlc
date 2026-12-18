@@ -45,6 +45,7 @@ Create component TDD scope before ticket decomposition. The TDD converts approve
 - Architecture defines component boundaries and integration constraints.
 - Ticket scope must be limited to the approved TDD.
 - Enforce `ticket_agent_scope.tdd_policy` in `.ai-sdlc/config/workflow.yaml` for Ticket-to-TDD mapping and sequencing.
+- Identity scope must own `gx-identity-server`; it must not implement backend REST business logic or frontend application routes.
 
 ## Endpoint Curl Verification
 

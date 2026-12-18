@@ -40,6 +40,11 @@ Every blocking relationship must include:
 - If infrastructure verification requires a running application image, split that work into a separate integration ticket after BE or FE `DEV_DONE` or `DEPLOYED`, as appropriate.
 - Reject dependency cycles between INFRA, BE, and FE tickets.
 
+## Identity Dependency Rules
+
+- IDENTITY Tickets depend on approved infrastructure prerequisites for MySQL and Keycloak runtime availability.
+- FE/BE/Gateway Tickets may depend on a deployed IDENTITY Story for login/PKCE integration.
+
 ## Configuration Contract Validation
 
 - Property name, consumer service, type, classification, approved source, required state, and validation rule are mandatory for newly introduced runtime properties.
