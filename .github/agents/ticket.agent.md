@@ -62,10 +62,13 @@ Use stable ticket IDs and preserve them across reopening or revision cycles.
 
 ## ID and Status Rules
 
-- Allocate ticket IDs sequentially by requirement as `TICKET-NNN`, where `NNN` starts at `001` and increases across Epic, Story, and Subtask artifacts.
+- Allocate Ticket IDs sequentially across the entire system as `TICKET-NNN`; scan every requirement Ticket index and Ticket artifact and use the highest existing numeric ID plus one.
+- Never reuse a Ticket ID from any other requirement or artifact.
 - Do not encode labels as hierarchy levels or add label prefixes to ticket IDs.
 - Record `hierarchy_level` and `labels` separately in the ticket and `ticket-index.yaml`.
 - Allocate TDD IDs sequentially by requirement as `TDD-NNN`, starting at `001`.
+- Record owner approval as the `owner_approval` attribute, never as a label or hierarchy level.
+- Owner approval changes the Ticket lifecycle status from `awaiting_approval` to `APPROVED`; it must record `approved_by: owner` and a UTC ISO 8601 `approved_at`.
 - Epic status: `BACKLOG`, `IN_PROGRESS`, `CLOSED`.
 - Story status: `BACKLOG`, `IN_PROGRESS`, `DEV_DONE`, `DEPLOYED`, `QA`, `QA_DONE`, `CLOSED`.
 - Subtask status: `BACKLOG`, `IN_PROGRESS`, `DEV_DONE`, `CLOSED`.

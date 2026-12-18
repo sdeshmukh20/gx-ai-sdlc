@@ -28,9 +28,10 @@ A Subtask may be created directly under an Epic when the work is a single verifi
 
 ## IDs
 
-- Ticket IDs use sequential requirement-scoped `TICKET-NNN` values.
-- Allocation starts at `001` and proceeds across all hierarchy levels.
-- Ticket IDs never include hierarchy or label prefixes.
+- Ticket IDs use sequential system-wide `TICKET-NNN` values, not requirement-scoped values.
+- Before allocating each Ticket, scan every requirement Ticket index and Ticket artifact, select the highest existing numeric ID, and add one.
+- Never reuse or infer an ID already used in another requirement.
+- Stop and clarify on any collision or allocator ambiguity.
 - Preserve IDs when reopening or revising tickets.
 
 ## Hierarchy Level and Labels
@@ -61,3 +62,11 @@ A Subtask may be created directly under an Epic when the work is a single verifi
 - The `BE_API_SPEC` label is applicable only to `gx-lib-api-*` repositories and Tickets whose implementation scope owns the API specification library.
 - Backend, frontend, Gateway, infrastructure, and validation consumer Tickets must not carry the `BE_API_SPEC` label merely because they consume or validate an API specification artifact.
 - If a Ticket uses `BE_API_SPEC` for another repository, stop and raise a blocking clarification; do not silently relabel or split scope.
+
+## Owner Approval Attribute
+
+- Every Ticket has a separate `owner_approval` attribute; it must never be placed in `labels`.
+- The field contains `status`, `approved_by`, and `approved_at`.
+- Before explicit owner approval: `status: awaiting_approval` and `owner_approval.status: awaiting_owner_approval`.
+- On explicit owner approval: `owner_approval.status: approved`, `approved_by: owner`, `approved_at` is UTC ISO 8601, and Ticket `status: APPROVED`.
+- Approval does not invent or change hierarchy, labels, parent, repository, or implementation scope.

@@ -14,6 +14,11 @@ tickets:
     parent_ticket:
     epic_id:
     status: awaiting_approval
+    owner_approval:
+      status: awaiting_owner_approval
+      approved_by: null
+      approved_at: null
+      is_label: false
     tdd_ids: []
     dependencies:
       - ticket_id:

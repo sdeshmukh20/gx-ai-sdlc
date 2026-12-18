@@ -109,6 +109,25 @@ gx_dependencies:
   catalog: .ai-sdlc/config/gx-dependency.yaml
 ticket_agent_scope:
   mutability: allowlist
+  ticket_id_allocator:
+    scope: system
+    source: .ai-sdlc/config/ticket-lifecycle.yaml
+    next_id_rule: "Highest existing TICKET-NNN across all requirement indexes and Ticket artifacts plus one"
+    collision_action: block_and_clarify
+  owner_approval:
+    field_name: owner_approval
+    is_label: false
+    status_values:
+      - awaiting_owner_approval
+      - approved
+      - rejected
+    approved_by: owner
+    approved_at: ISO_8601_UTC
+    on_approval:
+      ticket_status: APPROVED
+      add_no_label: true
+    on_rejection:
+      ticket_status: awaiting_approval
   sequential_ticket_approval:
     enabled: true
     approval_unit: single_ticket

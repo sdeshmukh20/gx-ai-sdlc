@@ -3,14 +3,32 @@ schema_version: 1
 ids:
   ticket:
     pattern: "TICKET-NNN"
-    scope: requirement
-    allocation: sequential
+    scope: system
+    allocation: sequential_after_highest_generated_ticket
+    allocator_sources:
+      - .ai-sdlc/artifacts/tickets/**/ticket-index.yaml
+      - .ai-sdlc/artifacts/tickets/**/tickets/TICKET-NNN.md
+    next_ticket_rule: "Scan all existing Ticket indexes and Ticket artifacts, take the highest numeric TICKET-NNN, and allocate highest plus one."
+    collision_rule: block_and_clarify_before_creation
   tdd:
     pattern: "TDD-NNN"
     scope: requirement
     allocation: sequential
 
 rules:
+  owner_approval_is_attribute: true
+  owner_approval_field:
+    status_values:
+      - awaiting_owner_approval
+      - approved
+      - rejected
+    approved_by: owner
+    approved_at: ISO_8601_UTC
+    not_a_label: true
+    status_override:
+      before_approval: awaiting_approval
+      on_approval: APPROVED
+      on_rejection: awaiting_approval
   hierarchy_level_is_attribute: true
   hierarchy_levels:
     - EPIC
@@ -41,10 +59,12 @@ rules:
 
 hierarchy_statuses:
   EPIC:
+    - APPROVED
     - BACKLOG
     - IN_PROGRESS
     - CLOSED
   STORY:
+    - APPROVED
     - BACKLOG
     - IN_PROGRESS
     - DEV_DONE
@@ -53,6 +73,7 @@ hierarchy_statuses:
     - QA_DONE
     - CLOSED
   SUBTASK:
+    - APPROVED
     - BACKLOG
     - IN_PROGRESS
     - DEV_DONE
@@ -60,6 +81,8 @@ hierarchy_statuses:
 
 hierarchy_status_transitions:
   EPIC:
+    APPROVED:
+      - BACKLOG
     BACKLOG:
       - IN_PROGRESS
     IN_PROGRESS:
@@ -67,6 +90,8 @@ hierarchy_status_transitions:
       - BACKLOG
     CLOSED: []
   STORY:
+    APPROVED:
+      - BACKLOG
     BACKLOG:
       - IN_PROGRESS
     IN_PROGRESS:
@@ -86,6 +111,8 @@ hierarchy_status_transitions:
       - QA
     CLOSED: []
   SUBTASK:
+    APPROVED:
+      - BACKLOG
     BACKLOG:
       - IN_PROGRESS
     IN_PROGRESS:

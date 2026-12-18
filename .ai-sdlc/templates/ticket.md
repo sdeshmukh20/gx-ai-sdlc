@@ -11,6 +11,11 @@
 - Epic:
 - Repository/Target:
 - Status: BACKLOG
+- Owner Approval:
+  - Status: awaiting_owner_approval | approved | rejected
+  - Approved By:
+  - Approved At:
+  - Not a Label: true
 
 ## Requirement Traceability
 
