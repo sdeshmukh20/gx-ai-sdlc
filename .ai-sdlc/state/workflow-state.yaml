@@ -42,17 +42,20 @@ phases:
     blocking_reason: null
 
   tickets:
-    status: approved
-    artifact: .ai-sdlc/artifacts/tickets/requirement-001/ticket-plan.md
-    ticket_plan: .ai-sdlc/artifacts/tickets/requirement-001/ticket-plan.md
-    ticket_index: .ai-sdlc/artifacts/tickets/requirement-001/ticket-index.yaml
+    status: awaiting_approval
+    requirement_id: requirement-002
+    artifact: .ai-sdlc/artifacts/tickets/requirement-002/ticket-plan.md
+    ticket_plan: .ai-sdlc/artifacts/tickets/requirement-002/ticket-plan.md
+    ticket_index: .ai-sdlc/artifacts/tickets/requirement-002/ticket-index.yaml
     tdd_index: null
-    awaiting_ticket_id: null
+    awaiting_ticket_id: TICKET-001
     approved_ticket_id: null
-    approved_at: "2026-12-15T14:22:07Z"
-    approved_by: owner
+    started_at: "2026-12-19T00:00:00Z"
+    completed_at: null
+    approved_at: null
+    approved_by: null
     reopened: false
-    downstream_review_required: false
+    downstream_review_required: true
     blocking_reason: null
 
   development:

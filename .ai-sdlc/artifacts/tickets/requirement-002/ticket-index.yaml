@@ -1,0 +1,43 @@
+requirement_id: requirement-002
+architecture_version: architecture-v3
+status: awaiting_approval
+sequential_ticket_approval:
+  enabled: true
+  approval_unit: single_ticket
+  no_batch_creation: true
+
+tickets:
+  - ticket_id: TICKET-008
+    title: GX Bank Identity and Authentication Epic
+    requirement_id: requirement-002
+    architecture_version: architecture-v3
+    hierarchy_level: EPIC
+    labels:
+      - IDENTITY
+      - VALIDATION
+    primary_label: IDENTITY
+    parent_ticket: null
+    epic_id: TICKET-008
+    repository: gx-identity-server
+    status: awaiting_approval
+    owner_approval:
+      status: awaiting_owner_approval
+      approved_by: null
+      approved_at: null
+      is_label: false
+    tdd_ids:
+      - TDD-001
+    artifact: .ai-sdlc/artifacts/tickets/requirement-002/tickets/TICKET-008.md
+
+tdds:
+  - tdd_id: TDD-001
+    title: GX Bank Identity and Authentication Technical Scope
+    status: draft
+    artifact: .ai-sdlc/artifacts/tickets/requirement-002/tdds/TDD-001.md
+    ticket_ids:
+      - TICKET-008
+    requirement_id: requirement-002
+    architecture_version: architecture-v3
+
+dependencies:
+  []
