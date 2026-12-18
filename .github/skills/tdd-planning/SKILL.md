@@ -79,9 +79,7 @@ RESPONSE=$(curl -sS -w '\n%{http_code}' -X GET "$BASE_URL/api/resource" \
 # Assert the final status and approved response fields before completing the test.
 ```
 
-## Deployment Manifest Planning
+## Compose Configuration Planning
 
-- A deployable component or INFRA TDD may declare `<repository>/deployment-manifest.yaml`. If present, use the fixed filename, add `# Ticket: TICKET-NNN`, and prohibit additional deployment manifest files.
-- INFRA scope must include infrastructure services/configuration only; no dependent application image build or activation.
-- BE, FE, and Gateway scope must include only the owning service image and self-service runtime configuration.
-- Secret values are prohibited; the manifest and TDD may reference approved secret IDs only.
+- INFRA scope owns `docker-compose.yml`, optional override, `.env.example`, and infrastructure secrets outside Git.
+- BE, FE, and Gateway scope owns only its Dockerfile and application runtime property consumption.

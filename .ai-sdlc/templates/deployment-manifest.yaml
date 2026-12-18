@@ -31,5 +31,4 @@ owner_confirmation:
   approver: ""
   approved_at: ""
 revision:
-  manifest_commit: ""
   immutable: true

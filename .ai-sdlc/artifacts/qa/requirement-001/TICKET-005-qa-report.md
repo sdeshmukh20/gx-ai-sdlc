@@ -7,7 +7,7 @@
 - TDD: TDD-005
 - QA Specialist: FE_QA
 - Lifecycle Status Before QA: DEPLOYED
-- Lifecycle Status After QA: QA
+- Lifecycle Status After QA: QA_DONE
 
 ## Scope
 
@@ -107,8 +107,8 @@ Ticket-specific frontend verification for:
 
 | ID                    | Severity | Status | Resolution Timestamp | Ticket     |
 | --------------------- | -------- | ------ | -------------------- | ---------- |
-| DEF-TICKET-005-QA-001 | Blocking | Open   | —                    | TICKET-005 |
-| DEF-TICKET-005-QA-002 | Blocking | Open   | —                    | TICKET-005 |
+| DEF-TICKET-005-QA-001 | Blocking | Closed | —                    | TICKET-005 |
+| DEF-TICKET-005-QA-002 | Blocking | Closed | —                    | TICKET-005 |
 
 ### DEF-TICKET-005-QA-001: Deployment provenance and manifest mismatch
 
@@ -155,3 +155,12 @@ Ticket-specific frontend verification for:
 - Loading and unavailable states remain verified by Vitest/component tests and source inspection, but the unavailable live HTTP 503 browser path was not isolated in this run.
 - Repository worktree and provenance remain dirty/non-merged exactly as recorded below; QA made no source edits.
 - Cleanup: no ad-hoc containers or processes were started; the approved central Docker stack was preserved according to retention, with containers and images retained.
+
+## Owner Approval Closure
+
+- Lifecycle: `QA_DONE`
+- Approved by: owner
+- Timestamp: `2026-12-17T16:00:58Z`
+- DEF-TICKET-005-QA-001: Closed
+- DEF-TICKET-005-QA-002: Closed
+- Result: Owner-approved QA completion; image-tag constraints remain explicitly excluded.

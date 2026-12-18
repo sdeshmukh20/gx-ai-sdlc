@@ -85,12 +85,7 @@ Use stable ticket IDs and preserve them across reopening or revision cycles.
 - Do not estimate effort or assign owners unless the workflow template or owner explicitly requires it.
 - Record requirement ID and architecture version explicitly on every ticket and TDD entry.
 - Every ticket references the correct parent and repository or configuration target according to the hierarchy and contract skills.
-- Config-only deployable tickets may include a repository-owned deployment manifest at `<repository>/deployment-manifest.yaml`. If present, it must contain `# Ticket: TICKET-NNN`, use the fixed filename, and be the only deployment manifest in the repository.
-- INFRA manifests own infrastructure services, topology, infrastructure properties, and infrastructure secret references only.
-- BE, FE, and Gateway manifests own only their consumer service, component image, self-service properties, and self-service secret references.
 - INFRA tickets must not build or activate application images from dependent repositories.
-- Secret values are prohibited in tickets, TDDs, manifests, and evidence; manifests may contain only secret references.
-- A manifest must match the Ticket ID, owner repository, primary component label, compose profile, and reviewed repository commit.
 
 ## Execution Rules
 

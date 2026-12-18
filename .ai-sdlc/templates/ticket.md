@@ -78,20 +78,6 @@
 - INFRA may deploy property binding: yes | no
 - INFRA must not start or restart application containers: yes | no
 
-### Deployment Manifest (optional)
-
-- Template: `.ai-sdlc/templates/deployment-manifest.yaml`
-- Repository convention: `<repository>/deployment-manifest.yaml`
-- Manifest owner repository:
-- Manifest owner label: INFRA | BE | FE | GATEWAY | not-applicable
-- Deployment type: infra | component | not-applicable
-- Consumer service:
-- Infrastructure dependencies:
-- Component image: required | not-applicable
-- Secret references only: yes
-- Owner confirmation: required | not-required
-- Manifest reviewed in Story PR: yes | not-applicable
-
 ## Dependencies
 
 - Blocking ticket IDs:

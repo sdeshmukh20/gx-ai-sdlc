@@ -57,9 +57,7 @@ Every report must include:
 - Endpoint status/payload/security/correlation
 - Docker health and container behavior
 - Upstream/failure behavior where applicable
-- Deployment manifest matches the deployed image and Ticket.
-- Deployment manifest is exactly `<repository>/deployment-manifest.yaml`, contains the matching Ticket comment, and is the only manifest file.
-- Required non-secret properties are effective in the running application.
+- Docker Compose environment values and required application properties are effective in the running application.
 - Secret references resolve without recording actual secret values.
 - Invalid or missing required configuration fails safely.
 - Required downstream credentials and connectivity are verified when a Ticket changes service use.

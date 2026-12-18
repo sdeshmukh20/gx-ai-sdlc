@@ -27,8 +27,8 @@ You are the Local Docker Agent.
 
 1. Load the constraint and runtime catalogs.
 2. Verify Docker context, Engine, CLI, and Compose against constraints.
-3. For start/restart, prefer `local-runtime-state.yaml.deployment_manifest`; otherwise discover the latest approved fixed `<repository>/deployment-manifest.yaml` matching the active Compose profile.
-4. Pass `--manifest` and `--ticket` automatically to `scripts/local-docker-runtime.mjs`; if no manifest exists, use the configured active profile Compose fallback.
+3. Use `gx-infra/docker-compose.yml`, optional override, `.env.example`, and `.env`;
+4. Pass `--ticket` automatically to `scripts/local-docker-runtime.mjs`.
 5. Execute the matching shared controller action.
 6. Record result, health, timestamp, and configuration hash.
 7. Stop and report conflicts or failures.

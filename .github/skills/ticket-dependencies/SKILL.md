@@ -43,9 +43,8 @@ Every blocking relationship must include:
 ## Configuration Contract Validation
 
 - Property name, consumer service, type, classification, approved source, required state, and validation rule are mandatory for newly introduced runtime properties.
-- Secret properties require a secret reference and must never contain actual secret values in Ticket, TDD, or manifest artifacts.
+- Secret properties require a secret reference outside Git; use owner-approved local `.env` or an external secret provider.
 - An approved default must be explicit and traceable; it must not be silently invented.
-- The BE or FE deployment manifest must test the actual application binding during the component deployment.
 
 ## Validation
 
@@ -56,9 +55,8 @@ Every blocking relationship must include:
 - Reject an INFRA Ticket whose scope is only a property already implemented or application business logic.
 - Record the dependency in both the ticket and `ticket-index.yaml` when bidirectional traceability is used.
 
-## Manifest Ownership and INFRA/No-Cross-Repository-Build Rules
+## Compose and Secret Configuration
 
-- Deployable INFRA, BE, FE, and Gateway Tickets may carry the fixed manifest in the owning repository at `<repository>/deployment-manifest.yaml`. If present, it must start with `# Ticket: TICKET-NNN`; no additional deployment manifest files are permitted.
-- INFRA manifests own infrastructure services and state; they must not build or activate application images in dependent repositories.
-- BE, FE, and Gateway manifests own only their consumer service image and self-service configuration.
-- Dependency manifests must not duplicate infrastructure ownership or secret provisioning.
+- Newly introduced runtime properties must be declared in architecture/TDD and applied manually to `gx-infra` Compose and `.env.example`.
+- Secret properties require external secret references and actual secret values remain outside Git.
+- BE/FE component QA validates the effective application binding during component deployment.

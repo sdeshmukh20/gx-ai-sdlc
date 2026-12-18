@@ -28,55 +28,6 @@ compose:
     gateway: 8081
   backend_host_port: none
 
-deployment_manifests:
-  template: .ai-sdlc/templates/deployment-manifest.yaml
-  repository_convention: "<repository>/deployment-manifest.yaml"
-  fixed_filename: deployment-manifest.yaml
-  one_manifest_per_repository: true
-  ticket_id_comment_required: true
-  optional: true
-  startup_selection:
-    prefer_runtime_state_manifest: true
-    discover_fixed_repository_manifest: true
-    latest_ticket_priority: true
-    fallback_to_profile_compose: true
-  ownership:
-    INFRA: gx-infra
-    BE: gx-api-* | gx-gateway
-    FE: gx-bank-ui
-  secret_values_allowed: false
-  owner_confirmation_required: true
-  redacted_hash_required: true
-  required_fields:
-    - schema_version
-    - ticket_id
-    - environment
-    - compose_profile
-    - repository
-    - owner_label
-    - deployment_type
-    - consumer_service
-    - services
-    - owner_confirmation
-  validation:
-    ticket_must_match: true
-    repository_must_match_ticket: true
-    compose_profile_must_match: true
-    owner_label_must_match_primary_label: true
-    secret_refs_only: true
-    manifest_must_be_reviewed_commit: true
-    infra_must_not_activate_consumer_application: true
-  property_contracts:
-    required_fields:
-      - property_name
-      - consumer_service
-      - type
-      - classification
-      - required
-      - approved_source
-      - validation_rule
-    infra_activation_rule: Add and validate the Compose/environment binding only; do not start or restart the consumer application as an INFRA prerequisite.
-
 retention:
   stop_method: docker_compose_stop
   preserve_containers: true
@@ -114,3 +65,9 @@ secret_resolver:
   property_name_first: true
   secret_ref_fallback: true
   resolved_values_may_persist: false
+
+deployment_authority:
+  compose_file: gx-infra/docker-compose.yml
+  compose_override: gx-infra/docker-compose.override.yml
+  env_example: gx-infra/.env.example
+  env_file: gx-infra/.env

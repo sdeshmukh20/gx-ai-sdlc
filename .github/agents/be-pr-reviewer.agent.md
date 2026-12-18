@@ -24,8 +24,7 @@ You are the BE PR Reviewer.
 - Verify commit format, source/target branches, and evidence.
 - For `gx-api-*` and `gx-gateway` PRs, verify repository-root Dockerfile scope and approved Java base image.
 - Verify Maven package produced the executable JAR copied by the Dockerfile.
-- Verify Docker image build, container health, endpoint, and cleanup evidence before deployment approval.
-- Verify the fixed `<repository>/deployment-manifest.yaml`, Ticket comment, repository ownership, image, and secret references.
+- Verify Dockerfile, image build, container health, endpoint, and Compose configuration only.
 
 ## Central Local Runtime Testing
 

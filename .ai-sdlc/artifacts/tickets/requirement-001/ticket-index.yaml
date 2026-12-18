@@ -105,12 +105,13 @@ tickets:
     repository: gx-bank-ui
     parent_ticket: TICKET-001
     epic_id: TICKET-001
-    status: QA
-    qa_assignment_status: in_progress
+    status: QA_DONE
+    qa_assignment_status: completed
     qa_specialist: FE_QA
+    qa_result: owner_approved
     qa_report: .ai-sdlc/artifacts/qa/requirement-001/TICKET-005-qa-report.md
     qa_defect: DEF-TICKET-005-QA-001,DEF-TICKET-005-QA-002
-    qa_defect_status: open
+    qa_defect_status: closed
     assigned_specialist: FE
     assigned_agent: fe-developer
     assignment_status: completed
@@ -129,7 +130,11 @@ tickets:
     repository: gx-infra
     parent_ticket: TICKET-001
     epic_id: TICKET-001
-    status: DEPLOYED
+    status: QA_DONE
+    qa_assignment_status: completed
+    qa_specialist: INFRA_QA
+    qa_result: owner_waived
+    qa_defect_status: waived_by_owner
     assigned_specialist: INFRA
     assigned_agent: infra-developer
     assignment_status: completed
@@ -148,7 +153,11 @@ tickets:
     repository: gx-infra
     parent_ticket: TICKET-001
     epic_id: TICKET-001
-    status: DEPLOYED
+    status: QA_DONE
+    qa_assignment_status: completed
+    qa_specialist: INFRA_QA
+    qa_result: owner_waived
+    qa_defect_status: waived_by_owner
     assigned_specialist: INFRA
     assigned_agent: infra-developer
     assignment_status: completed

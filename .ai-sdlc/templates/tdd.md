@@ -53,12 +53,9 @@
 - Default: approved | none
 - INFRA Ticket ID: TICKET-NNN | not-applicable
 - INFRA activation boundary: binding-only | deployed-infrastructure | not-applicable
-- BE/FE application activation: required | not-applicable
-- Deployment manifest (optional): `.ai-sdlc/templates/deployment-manifest.yaml`
-- Manifest location: `<repository>/deployment-manifest.yaml`
-- INFRA manifest scope: infrastructure services, topology, infrastructure properties, and infrastructure secret references only
-- BE/FE/Gateway manifest scope: self-service image, self-service properties, and self-service secret references only
-- Application manifest must not provision infrastructure owned by an INFRA Ticket
+- BE/FE/Gateway scope: owning service Dockerfile and application runtime property consumption only.
+- INFRA scope: `gx-infra/docker-compose.yml`, optional override, `.env.example`, and infrastructure secrets outside Git.
+- Application configuration must not provision infrastructure owned by an INFRA Ticket.
 - INFRA Ticket must not build or activate application images from dependent repositories
 
 ## Testing and Verification

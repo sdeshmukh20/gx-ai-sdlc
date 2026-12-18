@@ -21,39 +21,32 @@ Do not copy Docker versions or paths into agent prompts or UI code.
 ## Supported Actions
 
 - `status [--service <compose-service>]`
-- `start [--service <compose-service>] [--manifest <path>] [--ticket <ticket-id>] [--image <image>] [--container <name>]`
+- `start [--service <compose-service>] [--image <image>] [--container <name>]`
 - `stop [--service <compose-service>]`
-- `restart [--service <compose-service>] [--manifest <path>] [--ticket <ticket-id>] [--image <image>] [--container <name>]`
+- `restart [--service <compose-service>] [--image <image>] [--container <name>]`
 
-Without `--service`, the action applies to the active profile. With `--service`, it applies only to that Compose service. Dependencies are never started automatically.
+Infrastructure configuration is manual and owned by `gx-infra`:
 
-## Deployment Manifests
-
-- Ticket manifests use `.ai-sdlc/templates/deployment-manifest.yaml`.
-- Deployment manifests are optional. If present, store them in the owning repository as the fixed `<repository>/deployment-manifest.yaml`; do not create additional manifest files.
-- INFRA manifests own infrastructure services and state; component manifests own only their consumer service image and self-service configuration.
-- A manifest must match `--ticket`, active Compose profile, owning repository, owner label, and consumer service.
-- Component deployment requires the manifest image and must not replace or build another repository image.
-- INFRA deployment may start only services declared in the INFRA manifest and must not activate application containers solely for property binding.
-- Never store actual secret values in manifests or evidence.
-- Resolve secret references only from approved owner/deployment process-environment inputs supplied for the runtime action.
-- Record a redacted configuration hash containing redacted rendered Compose and the manifest; never hash or log secret values themselves.
+- `docker-compose.yml` defines topology.
+- `docker-compose.override.yml` defines approved local overrides.
+- `.env.example` documents variable names and non-secret examples.
+- `.env` supplies local non-secret values and secret values outside Git.
+- `.ai-sdlc/config/local-runtime.yaml` records the active profile and owner-approved runtime settings.
+- `.ai-sdlc/state/local-runtime-state.yaml` records runtime evidence and configuration hash.
 
 ## Execution Sequence
 
-1. Verify the configured Docker context and runtime versions.
-2. Validate the Compose and environment files.
-3. If a manifest is supplied, validate required properties and resolve secret references without persisting resolved values.
-4. Render `docker compose config` and calculate a redacted configuration hash.
-5. Use only `scripts/local-docker-runtime.mjs` for Docker commands.
-6. Update `.ai-sdlc/state/local-runtime-state.yaml` after success/failure.
-7. Record container IDs, image IDs, health, host ports, manifest path, ticket ID, and timestamps.
+1. Verify Docker context and runtime constraints.
+2. Verify `gx-infra` Compose, override, and environment files.
+3. Render Docker Compose using the committed topology and local `.env`.
+4. Calculate a redacted configuration hash.
+5. Start or restart only explicit services through `scripts/local-docker-runtime.mjs`.
+6. Record container IDs, image IDs, health, host ports, source commits, and timestamps.
+7. Never start unrelated application repositories or infer Ticket lifecycle state.
 
 ## INFRA Property Boundary
 
-INFRA deployment may render and record property bindings, but must not start or restart consumer application containers solely to activate them.
-
-The owning BE, FE, or Gateway deployment loads the ticket manifest and starts or restarts the approved consumer image with the property. Infrastructure deployment evidence is separate from application configuration activation and component verification.
+INFRA updates `gx-infra/docker-compose.yml`, optional override, `.env.example`, and reviewed infrastructure source. Application containers consume approved environment values only after the owning component deployment.
 
 ## Retention
 
@@ -73,13 +66,20 @@ Docker runtime state is independent of Ticket and workflow lifecycle. Starting o
 - Use `--service` for active-service operations; do not start dependencies automatically.
 - Agents must not start application containers manually with ad-hoc `docker run` commands.
 
-## Startup Manifest Selection
+## Compose Startup Selection
 
-- For `start` or `restart`, first prefer the runtime-state `deployment_manifest`.
-- Otherwise discover fixed `<repository>/deployment-manifest.yaml` files matching the active Compose profile.
-- Select the highest Ticket ID only from manifests with owner confirmation.
-- Pass the selected manifest and Ticket ID to `scripts/local-docker-runtime.mjs` automatically.
-- If no manifest exists, fall back to the active profile Compose configuration.
+- Use the active `gx-infra/docker-compose.yml` and optional override.
+- Load `.env.example` as the documented template and `.env` as local runtime values.
+- Start only explicitly requested services or the approved active profile.
+
+## Deployment Configuration
+
+- Infrastructure topology and variables are manually maintained in `gx-infra/docker-compose.yml` and optional `docker-compose.override.yml`.
+- `.env.example` documents variable names and approved non-secret examples.
+- `.env` supplies local values and secrets; it must remain ignored and never be committed.
+- Application repositories own Dockerfiles and application configuration consumption.
+- INFRA Tickets update Compose and environment templates before dependent BE/FE/Gateway work starts.
+- Runtime evidence uses `.ai-sdlc/state/local-runtime-state.yaml` and Docker/Compose state only.
 
 ## Central Rule
 

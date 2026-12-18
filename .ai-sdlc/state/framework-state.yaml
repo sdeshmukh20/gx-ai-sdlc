@@ -127,7 +127,6 @@ steps:
     artifact:
       - .github/agents/deployment.agent.md
       - .ai-sdlc/templates/deployment.md
-      - .ai-sdlc/templates/deployment-manifest.yaml
       - .ai-sdlc/config/local-runtime.yaml
       - scripts/local-docker-runtime.mjs
     started_at: "2026-12-17T13:07:14Z"

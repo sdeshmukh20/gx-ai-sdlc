@@ -68,7 +68,7 @@ INFRA deployment records:
 - Merged INFRA commit.
 - Owner confirmation.
 
-The owning BE/FE/Gateway deployment manifest and component deployment activate the property in the application image. INFRA verifies infrastructure scope; the owning component deployment verifies application consumption and downstream connectivity.
+The owning BE/FE/Gateway component activates runtime properties in its application image. INFRA verifies infrastructure scope; component deployment verifies application consumption and downstream connectivity.
 
 ## Observability
 
@@ -117,7 +117,3 @@ Never log `.env` values, private keys, credentials, tokens, or secrets. Grafana,
 
 - Docker operations must use the approved `docker_context` from the constraint catalog.
 - The Colima context uses Engine `27.4.0`; Docker Desktop contexts or other engines are not substitutes.
-
-## Deployment Manifest Ownership
-
-- An INFRA Ticket may include the fixed `<repository>/deployment-manifest.yaml`. If present, it is the only INFRA deployment manifest and must contain the Ticket comment.
