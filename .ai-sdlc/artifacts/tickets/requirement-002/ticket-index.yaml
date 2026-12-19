@@ -130,7 +130,7 @@ tickets:
     parent_ticket: TICKET-008
     epic_id: TICKET-008
     repository: gx-bank-ui
-    status: APPROVED
+    status: IN_PROGRESS
     owner_approval:
       status: approved
       approved_by: owner
@@ -139,6 +139,13 @@ tickets:
     tdd_ids:
       - TDD-004
     artifact: .ai-sdlc/artifacts/tickets/requirement-002/tickets/TICKET-011.md
+    pr_merge_record:
+      pr_number: 3
+      merge_commit: 9bf2762a4ab3d6d9e819ebd12b70de21b322047d
+      head_branch: story/TICKET-011-frontend-auth
+      base_epic_branch: feature/TICKET-008-identity
+      merge_timestamp: "2026-12-19T09:44:59Z"
+      merge_url: https://github.com/sdeshmukh20/gx-bank-ui/pull/3
 
   - ticket_id: TICKET-012
     title: Implement Gateway OIDC CORS and Protected-Route Policy

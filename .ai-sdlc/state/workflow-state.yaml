@@ -61,19 +61,19 @@ phases:
 
   development:
     status: in_progress
-    artifact: .ai-sdlc/artifacts/development/requirement-002/TICKET-010-evidence.md
+    artifact: .ai-sdlc/artifacts/development/requirement-002/development-plan-draft.md
     artifact_version: 1
-    started_at: "2026-12-19T05:23:23Z"
-    completed_at: "2026-12-19T07:04:40Z"
+    started_at: "2026-12-19T07:04:40Z"
+    completed_at: null
     approved_at: "2026-12-19T07:04:40Z"
     approved_by: owner
     reopened: false
     downstream_review_required: false
     blocking_reason: null
-    assigned_ticket_id: TICKET-010
-    specialist_agent: IDENTITY
-    ticket_status: DEPLOYED
-    last_event_at: "2026-12-19T07:04:40Z"
+    assigned_ticket_id: TICKET-011
+    specialist_agent: FE
+    ticket_status: IN_PROGRESS
+    last_event_at: "2026-12-19T07:23:07Z"
 
   deployment:
     status: deployed
@@ -491,6 +491,19 @@ approval_events:
     lifecycle_status_after_approval: APPROVED
     owner_approval_status: approved
     owner_approval_is_label: false
+  - event: ticket-011-pr-merged
+    requirement_id: requirement-002
+    phase: development
+    ticket_id: TICKET-011
+    pr_number: 3
+    merge_commit: 9bf2762a4ab3d6d9e819ebd12b70de21b322047d
+    head_branch: story/TICKET-011-frontend-auth
+    base_epic_branch: feature/TICKET-008-identity
+    merge_timestamp: "2026-12-19T09:44:59Z"
+    merge_url: https://github.com/sdeshmukh20/gx-bank-ui/pull/3
+    lifecycle_status_before: DEV_DONE
+    lifecycle_status_after: DEV_DONE
+    deployment_status: pending_owner_confirmation
   - event: ticket-012-approved
     requirement_id: requirement-002
     phase: tickets

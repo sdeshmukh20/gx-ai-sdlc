@@ -10,7 +10,7 @@
 - Parent Ticket: TICKET-008
 - Epic: TICKET-008
 - Repository/Target: gx-bank-ui
-- Status: APPROVED
+- Status: IN_PROGRESS
 - Owner Approval:
   - Status: approved
   - Approved By: owner
@@ -153,3 +153,11 @@ Implement browser OIDC Authorization Code Flow with PKCE in `gx-bank-ui` for rea
 
 - TDD ID: TDD-004
 - TDD artifact: .ai-sdlc/artifacts/tickets/requirement-002/tdds/TDD-004.md
+
+- PR Merge Record:
+  - PR: https://github.com/sdeshmukh20/gx-bank-ui/pull/3
+  - PR Number: 3
+  - Merge Commit: 9bf2762a4ab3d6d9e819ebd12b70de21b322047d
+  - Source Branch: story/TICKET-011-frontend-auth
+  - Target Epic Branch: feature/TICKET-008-identity
+  - Merge Timestamp: 2026-12-19T09:44:59Z
