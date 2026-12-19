@@ -3,10 +3,10 @@ schema_version: 1
 workflow:
   id: ai-sdlc-local
   status: in_progress
-  current_phase: qa
-  active_agent: QA Coordinator
-  last_completed_phase: release_notes
-  last_event_at: '2026-12-19T20:01:47Z'
+  current_phase: release_notes
+  active_agent: Release Notes Evidence Agent
+  last_completed_phase: qa
+  last_event_at: '2026-12-19T20:26:23Z'
 phases:
   requirement:
     status: awaiting_approval
@@ -98,30 +98,30 @@ phases:
     health_endpoint: /actuator/health
     health_status: UP
   qa:
-    status: QA_DONE
-    active_ticket_id: TICKET-009
-    specialist_agent: INFRA_QA
-    artifact: ".ai-sdlc/artifacts/qa/requirement-002/TICKET-009-qa-report.md"
-    artifact_version: 2
-    started_at: '2026-12-20T00:00:00Z'
+    status: skipped
+    active_ticket_id:
+    specialist_agent:
+    artifact: ".ai-sdlc/artifacts/qa/requirement-002/TICKET-010-qa-report.md"
+    artifact_version: 1
+    started_at:
     completed_at: '2026-12-20T00:00:00Z'
-    approved_at:
-    approved_by:
+    approved_at: '2026-12-20T00:00:00Z'
+    approved_by: owner
     reopened: false
-    downstream_review_required: false
-    blocking_reason:
+    downstream_review_required: true
+    blocking_reason: "TICKET-010 Identity QA was explicitly skipped by owner instruction. The ticket remains DEPLOYED and is excluded from QA_DONE and release closure evidence."
   release_notes:
     status: awaiting_approval
     requirement_id: requirement-002
     artifact: ".ai-sdlc/artifacts/release-notes/requirement-002/release-notes.md"
-    artifact_version: 1
-    started_at: '2026-12-20T00:00:00Z'
-    completed_at:
+    artifact_version: 2
+    started_at: '2026-12-19T20:26:23Z'
+    completed_at: '2026-12-19T20:26:23Z'
     approved_at:
     approved_by:
     reopened: false
     downstream_review_required: false
-    blocking_reason: "Release readiness blocked: TICKET-009 and TICKET-010 are DEPLOYED but not QA_DONE; no owner release, closure, tag, or push approval exists; independent Epic feature-branch/tag verification remains incomplete."
+    blocking_reason: "Release evidence reconciled. TICKET-009 is QA_DONE. TICKET-010 remains DEPLOYED and TICKET-010 Identity QA was explicitly skipped by owner instruction; no QA was started or run and no QA_DONE transition occurred. TICKET-010 is a documented release blocker/scope exclusion. No Story, Epic, tag, merge, or closure action is approved."
 clarifications:
 - id: Q-001
   requirement_id: requirement-001
