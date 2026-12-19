@@ -10,7 +10,7 @@
 - Parent Ticket: TICKET-008
 - Epic: TICKET-008
 - Repository/Target: gx-bank-ui
-- Status: IN_PROGRESS
+- Status: QA_DONE
 - Owner Approval:
   - Status: approved
   - Approved By: owner

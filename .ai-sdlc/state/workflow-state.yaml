@@ -1,526 +1,697 @@
+---
 schema_version: 1
-
 workflow:
   id: ai-sdlc-local
   status: in_progress
-  current_phase: tickets
-  active_agent: ticket-agent
-  last_completed_phase: architecture
-  last_event_at: "2026-12-19T00:00:00Z"
-
+  current_phase: requirement
+  active_agent: Requirement
+  last_completed_phase: qa
+  last_event_at: '2026-12-20T00:00:00Z'
 phases:
   requirement:
-    status: approved
-    requirement_id: requirement-002
-    original_prompt: .ai-sdlc/artifacts/requirements/requirement-002-original.txt
-    refined_draft: .ai-sdlc/artifacts/requirements/requirement-002-draft.md
-    artifact_version: 1
-    started_at: "2026-12-18T17:03:28Z"
-    completed_at: "2026-12-18T17:52:35Z"
-    approved_at: "2026-12-18T18:18:48Z"
-    approved_by: owner
+    status: awaiting_approval
+    requirement_id: requirement-003
+    original_prompt: ".ai-sdlc/artifacts/requirements/requirement-003-original.txt"
+    refined_draft: ".ai-sdlc/artifacts/requirements/requirement-003-draft.md"
+    artifact_version: 2
+    started_at: '2026-12-20T00:00:00Z'
+    completed_at: '2026-12-20T00:00:00Z'
+    approved_at:
+    approved_by:
     reopened: false
     downstream_review_required: false
-    blocking_reason: null
-
+    blocking_reason:
   architecture:
     status: approved
     requirement_id: requirement-002
     artifact_version: 3
-    overview: .ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/overview.md
-    infra: .ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/infra.md
-    backend: .ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/backend.md
-    frontend: .ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/frontend.md
-    api_contract_impact: .ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/api-contract-impact.yaml
-    current_architecture: .ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/overview.md
-    activated_at: "2026-12-19T00:00:00Z"
-    started_at: "2026-12-19T00:00:00Z"
-    completed_at: "2026-12-19T00:00:00Z"
-    approved_at: "2026-12-18T18:41:57Z"
+    overview: ".ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/overview.md"
+    infra: ".ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/infra.md"
+    backend: ".ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/backend.md"
+    frontend: ".ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/frontend.md"
+    api_contract_impact: ".ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/api-contract-impact.yaml"
+    current_architecture: ".ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/overview.md"
+    activated_at: '2026-12-19T00:00:00Z'
+    started_at: '2026-12-19T00:00:00Z'
+    completed_at: '2026-12-19T00:00:00Z'
+    approved_at: '2026-12-18T18:41:57Z'
     approved_by: owner
     reopened: true
     downstream_review_required: true
-    blocking_reason: null
-
+    blocking_reason:
   tickets:
     status: approved
     requirement_id: requirement-002
-    artifact: .ai-sdlc/artifacts/tickets/requirement-002/ticket-plan.md
-    ticket_plan: .ai-sdlc/artifacts/tickets/requirement-002/ticket-plan.md
-    ticket_index: .ai-sdlc/artifacts/tickets/requirement-002/ticket-index.yaml
-    tdd_index: null
-    awaiting_ticket_id: null
+    artifact: ".ai-sdlc/artifacts/tickets/requirement-002/ticket-plan.md"
+    ticket_plan: ".ai-sdlc/artifacts/tickets/requirement-002/ticket-plan.md"
+    ticket_index: ".ai-sdlc/artifacts/tickets/requirement-002/ticket-index.yaml"
+    tdd_index:
+    awaiting_ticket_id:
     approved_ticket_id: TICKET-013
-    started_at: "2026-12-19T00:00:00Z"
-    completed_at: "2026-12-19T00:00:00Z"
-    approved_at: "2026-12-19T00:00:00Z"
+    started_at: '2026-12-19T00:00:00Z'
+    completed_at: '2026-12-19T00:00:00Z'
+    approved_at: '2026-12-19T00:00:00Z'
     approved_by: owner
     reopened: false
     downstream_review_required: false
-    blocking_reason: null
-
+    blocking_reason:
   development:
     status: in_progress
-    artifact: .ai-sdlc/artifacts/development/requirement-002/development-plan-draft.md
+    artifact: ".ai-sdlc/artifacts/development/requirement-002/development-plan-draft.md"
     artifact_version: 1
-    started_at: "2026-12-19T07:04:40Z"
-    completed_at: null
-    approved_at: "2026-12-19T07:04:40Z"
+    started_at: '2026-12-19T07:04:40Z'
+    completed_at:
+    approved_at: '2026-12-19T07:04:40Z'
     approved_by: owner
     reopened: false
     downstream_review_required: false
-    blocking_reason: null
-    assigned_ticket_id: TICKET-011
-    specialist_agent: FE
+    blocking_reason:
+    assigned_ticket_id: TICKET-013
+    specialist_agent: BE
     ticket_status: IN_PROGRESS
-    last_event_at: "2026-12-19T07:23:07Z"
-
+    last_event_at: '2026-12-19T17:31:51Z'
+    reopened: false
+    downstream_review_required: false
+    reopening_reason:
+    pr_number:
+    pr_status:
+    pr_merge_commit:
   deployment:
     status: deployed
-    ticket_id: TICKET-010
-    artifact: .ai-sdlc/artifacts/development/requirement-002/TICKET-010-evidence.md
+    ticket_id: TICKET-013
+    artifact: ".ai-sdlc/artifacts/development/requirement-002/TICKET-013-evidence.md"
     artifact_version: 1
-    started_at: "2026-12-19T07:04:40Z"
-    completed_at: "2026-12-19T07:04:40Z"
-    approved_at: "2026-12-19T07:04:40Z"
+    started_at: '2026-12-19T17:42:43Z'
+    completed_at: '2026-12-19T17:42:43Z'
+    approved_at: '2026-12-19T17:42:43Z'
     approved_by: owner
     reopened: false
     downstream_review_required: false
-    blocking_reason: null
-    image: gx-identity-server:ticket-010
-    mysql_image: mysql:8.0.44
-    issuer: http://localhost:8180/realms/gxbank
-    redacted_configuration_hash: b861797df7e3a3de5dc8b6de4f28be0ba99ac2886fa2786125b063ce8ab73a3a
-
+    blocking_reason:
+    pr_number: 3
+    merge_commit: fbd6034e9a381b270db18462498e3cd13af2e59e
+    base_epic_branch: feature/TICKET-008-identity
+    merge_url: https://github.com/sdeshmukh20/gx-api-account/pull/3
+    image: gx-api-account:ticket-013-local
+    container: gx-api-account-ticket-013
+    host_port: none
+    health_endpoint: /actuator/health
+    health_status: UP
   qa:
-    status: completed
-    active_ticket_id: null
-    artifact: .ai-sdlc/artifacts/qa/requirement-001/TICKET-005-qa-report.md
+    status: QA_DONE
+    active_ticket_id: TICKET-013
+    specialist_agent: BE_QA
+    artifact: ".ai-sdlc/artifacts/qa/requirement-002/TICKET-013-qa-report.md"
     artifact_version: 1
-    started_at: "2026-12-17T14:47:38Z"
-    completed_at: "2026-12-17T16:00:58Z"
-    approved_at: "2026-12-17T16:00:58Z"
+    started_at: '2026-12-19T17:42:43Z'
+    completed_at: '2026-12-19T17:42:43Z'
+    approved_at: '2026-12-19T17:42:43Z'
     approved_by: owner
     reopened: false
     downstream_review_required: false
-    blocking_reason: null
-
+    blocking_reason:
   release_notes:
     status: completed
-    artifact: .ai-sdlc/artifacts/release-notes/requirement-001/release-notes.md
+    artifact: ".ai-sdlc/artifacts/release-notes/requirement-001/release-notes.md"
     artifact_version: 1
-    started_at: "2026-12-18T16:30:24Z"
-    completed_at: "2026-12-18T16:39:33Z"
-    approved_at: "2026-12-18T16:34:24Z"
+    started_at: '2026-12-18T16:30:24Z'
+    completed_at: '2026-12-18T16:39:33Z'
+    approved_at: '2026-12-18T16:34:24Z'
     approved_by: owner
     reopened: false
     downstream_review_required: false
-    blocking_reason: null
-
+    blocking_reason:
 clarifications:
-  - id: Q-001
-    requirement_id: requirement-001
-    question: Which dashboard route or page should display the message?
-    status: resolved
-    resolution: Home page
-  - id: Q-002
-    requirement_id: requirement-001
-    question: Should the source text remain exact or be corrected?
-    status: resolved
-    resolution: Correct branding; display "Hello, this is GX Bank"
-  - id: Q-003
-    requirement_id: requirement-001
-    question: Static frontend text or backend REST API?
-    status: resolved
-    resolution: Backend REST API
-  - id: Q-004
-    requirement_id: requirement-001
-    question: Must anonymous access remain available for every environment?
-    status: resolved
-    resolution: All environments
-  - id: Q-005
-    requirement_id: requirement-001
-    question: Dynamic update or static until redeployment?
-    status: resolved
-    resolution: Static until redeployment
-  - id: Q-002-001
-    requirement_id: requirement-002
-    question: What exact GX realm name should be used in realm JSON and all identity issuer configuration?
-    status: resolved
-    resolution: gxbank
-  - id: Q-002-002
-    requirement_id: requirement-002
-    question: What exact public browser client ID, redirect URIs, and post-logout redirect URIs should be configured?
-    status: resolved
-    resolution: Public browser client gxweb; Vite origin preference http://localhost:5173 for redirect and post-logout redirect configuration. Exact route suffixes remain implementation details to be activated from the approved architecture.
-  - id: Q-002-003
-    requirement_id: requirement-002
-    question: What exact Keycloak host port and browser-visible issuer base URL should Compose publish and expose?
-    status: resolved
-    resolution: Architecture-v3 approved host port 8180 and browser issuer http://localhost:8180/realms/gxbank; runtime-profile activation remains a separate explicit action.
-  - id: Q-002-004
-    requirement_id: requirement-002
-    question: What exact MySQL internal and optional host publication policy should be used for identity persistence?
-    status: resolved
-    resolution: Architecture-v3 approved direct host access on host port 3307 mapped to container port 3306 (3307:3306), exposed on host and gx-app-network; runtime-profile activation remains a separate explicit action.
-  - id: Q-002-005
-    requirement_id: requirement-002
-    question: What exact post-registration success or login continuation route should be used?
-    status: resolved
-    resolution: Continue to the Keycloak login page after successful registration.
-
+- id: Q-001
+  requirement_id: requirement-001
+  question: Which dashboard route or page should display the message?
+  status: resolved
+  resolution: Home page
+- id: Q-002
+  requirement_id: requirement-001
+  question: Should the source text remain exact or be corrected?
+  status: resolved
+  resolution: Correct branding; display "Hello, this is GX Bank"
+- id: Q-003
+  requirement_id: requirement-001
+  question: Static frontend text or backend REST API?
+  status: resolved
+  resolution: Backend REST API
+- id: Q-004
+  requirement_id: requirement-001
+  question: Must anonymous access remain available for every environment?
+  status: resolved
+  resolution: All environments
+- id: Q-005
+  requirement_id: requirement-001
+  question: Dynamic update or static until redeployment?
+  status: resolved
+  resolution: Static until redeployment
+- id: Q-002-001
+  requirement_id: requirement-002
+  question: What exact GX realm name should be used in realm JSON and all identity issuer configuration?
+  status: resolved
+  resolution: gxbank
+- id: Q-002-002
+  requirement_id: requirement-002
+  question: What exact public browser client ID, redirect URIs, and post-logout redirect URIs should be configured?
+  status: resolved
+  resolution: Public browser client gxweb; Vite origin preference http://localhost:5173 for redirect and post-logout redirect configuration. Exact route suffixes remain implementation details to be activated from the approved architecture.
+- id: Q-002-003
+  requirement_id: requirement-002
+  question: What exact Keycloak host port and browser-visible issuer base URL should Compose publish and expose?
+  status: resolved
+  resolution: Architecture-v3 approved host port 8180 and browser issuer http://localhost:8180/realms/gxbank; runtime-profile activation remains a separate explicit action.
+- id: Q-002-004
+  requirement_id: requirement-002
+  question: What exact MySQL internal and optional host publication policy should be used for identity persistence?
+  status: resolved
+  resolution: Architecture-v3 approved direct host access on host port 3307 mapped to container port 3306 (3307:3306), exposed on host and gx-app-network; runtime-profile activation remains a separate explicit action.
+- id: Q-002-005
+  requirement_id: requirement-002
+  question: What exact post-registration success or login continuation route should be used?
+  status: resolved
+  resolution: Continue to the Keycloak login page after successful registration.
+- id: Q-003-001
+  requirement_id: requirement-003
+  question: Who is allowed to create a bank account in the MVP, and may account creation occur in this requirement or only for pre-provisioned accounts?
+  status: resolved
+  resolution: Only an Admin or an authorized backend registration flow may create accounts. Customers cannot create accounts.
+- id: Q-003-002
+  requirement_id: requirement-003
+  question: How and when does an Admin assign a bank account to a customer: during registration, after account creation, through a separate assignment action, or through pre-provisioned mapping?
+  status: resolved
+  resolution: Registration automatically creates and assigns the customer's first account. For an existing registered customer, subsequent account creation and assignment are separate Admin operations.
+- id: Q-003-003
+  requirement_id: requirement-003
+  question: May one customer own multiple accounts, and may an account be reassigned or unassigned?
+  status: resolved
+  resolution: Multiple accounts per customer are allowed. Assignment is unique and ownership is immutable; reassignment and unassignment are prohibited.
+- id: Q-003-004
+  requirement_id: requirement-003
+  question: What initial balance, currency, account status, and active/frozen state are required for a newly created or assigned account?
+  status: resolved
+  resolution: Initial balance is INR 10000, currency is INR, and the account is active.
+- id: Q-003-005
+  requirement_id: requirement-003
+  question: What does customer lock prevent: login only, all APIs, customer reads, or reads plus transaction operations?
+  status: resolved
+  resolution: Customer lock prevents login and all customer APIs.
+- id: Q-003-006
+  requirement_id: requirement-003
+  question: What does account freeze prevent, and how does it differ from customer lock?
+  status: resolved
+  resolution: Account freeze prevents all account activity, including customer reads and account operations.
+- id: Q-003-007
+  requirement_id: requirement-003
+  question: Which role transitions are allowed, and must role assignment automatically affect account access?
+  status: resolved
+  resolution: An identity has exactly one mutually exclusive role: CUSTOMER or ADMIN. Admin role operations atomically assign the selected role and remove the conflicting role.
+- id: Q-003-008
+  requirement_id: requirement-003
+  question: Which audit fields and reason requirements are mandatory for assignment, role, lock, and freeze operations?
+  status: resolved
+  resolution: Audit records include actor, target, action, reason, and timestamp.
+- id: Q-003-009
+  requirement_id: requirement-003
+  question: Which application API is authoritative for account creation, assignment, lock, freeze, and role operations?
+  status: resolved
+  resolution: The dedicated gx-api-banking service owns banking APIs.
+- id: Q-003-010
+  requirement_id: requirement-003
+  question: What exact account-number format should be used if uniqueness alone is not sufficient?
+  status: unresolved
+  resolution:
 failure_events:
-  - event: ticket-006-build-blocked
-    requirement_id: requirement-001
-    ticket_id: TICKET-006
-    phase: development
-    occurred_at: "2026-12-16T21:45:00Z"
-    status: IN_PROGRESS
-    reason: Docker Engine could not verify Docker Hub TLS certificate while pulling node:20.11.1-bookworm-slim
-    evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-006-evidence.md
-    resolution: Owner or environment approval is required to restore Docker Desktop registry trust or authorize an exact approved runtime source
-  - event: ticket-006-engine-version-blocked
-    requirement_id: requirement-001
-    ticket_id: TICKET-006
-    phase: development
-    occurred_at: "2026-12-16T22:10:00Z"
-    status: IN_PROGRESS
-    reason: Docker Desktop restart restored Docker Hub TLS trust but Docker Engine changed from 27.4.0 to 29.4.3, conflicting with the exact constraints catalog.
-    evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-006-evidence.md
-    resolution: Resolved by restoring Docker context colima with Engine 27.4.0; context constraint is now explicitly approved and cataloged.
-  - event: ticket-002-qa-blocked
-    requirement_id: requirement-001
-    ticket_id: TICKET-002
-    phase: qa
-    occurred_at: "2026-12-17T14:29:35Z"
-    status: RESOLVED
-    reason: "Deployed merge commit provenance cannot be verified in the checked-out contract repository; HEAD and working-tree scope mismatch the deployment evidence"
-    evidence: .ai-sdlc/artifacts/qa/requirement-001/TICKET-002-qa-report.md
-    resolution: "Repository remediation verified exact merge HEAD 1f07583cfb99c074f766bba684565cea8b6efc91, clean worktree, and all contract QA checks; DEF-TICKET-002-QA-001 closed"
+- event: ticket-006-build-blocked
+  requirement_id: requirement-001
+  ticket_id: TICKET-006
+  phase: development
+  occurred_at: '2026-12-16T21:45:00Z'
+  status: IN_PROGRESS
+  reason: Docker Engine could not verify Docker Hub TLS certificate while pulling
+    node:20.11.1-bookworm-slim
+  evidence: ".ai-sdlc/artifacts/development/requirement-001/TICKET-006-evidence.md"
+  resolution: Owner or environment approval is required to restore Docker Desktop
+    registry trust or authorize an exact approved runtime source
+- event: ticket-006-engine-version-blocked
+  requirement_id: requirement-001
+  ticket_id: TICKET-006
+  phase: development
+  occurred_at: '2026-12-16T22:10:00Z'
+  status: IN_PROGRESS
+  reason: Docker Desktop restart restored Docker Hub TLS trust but Docker Engine changed
+    from 27.4.0 to 29.4.3, conflicting with the exact constraints catalog.
+  evidence: ".ai-sdlc/artifacts/development/requirement-001/TICKET-006-evidence.md"
+  resolution: Resolved by restoring Docker context colima with Engine 27.4.0; context
+    constraint is now explicitly approved and cataloged.
+- event: ticket-002-qa-blocked
+  requirement_id: requirement-001
+  ticket_id: TICKET-002
+  phase: qa
+  occurred_at: '2026-12-17T14:29:35Z'
+  status: RESOLVED
+  reason: Deployed merge commit provenance cannot be verified in the checked-out contract
+    repository; HEAD and working-tree scope mismatch the deployment evidence
+  evidence: ".ai-sdlc/artifacts/qa/requirement-001/TICKET-002-qa-report.md"
+  resolution: Repository remediation verified exact merge HEAD 1f07583cfb99c074f766bba684565cea8b6efc91,
+    clean worktree, and all contract QA checks; DEF-TICKET-002-QA-001 closed
+- event: ticket-012-qa-blocked
+  requirement_id: requirement-002
+  ticket_id: TICKET-012
+  phase: qa
+  occurred_at: '2026-12-19T17:00:41Z'
+  status: RESOLVED
+  reason: Maven upstream unavailable integration test timed out during the initial QA run
+  evidence: ".ai-sdlc/artifacts/qa/requirement-002/TICKET-012-qa-report.md"
+  resolution: Repaired PR 4 merged; deterministic Maven retest passed 5 tests; DEF-TICKET-012-QA-001 closed
 approval_events:
-  - event: requirement-001-approved
-    requirement_id: requirement-001
-    phase: requirement
-    approved_by: owner
-    approved_at: "2026-12-13T16:39:22Z"
-  - event: runtime-and-docker-base-approved
-    scope: project_constraints
-    requirement_id: null
-    approved_by: owner
-    approved_at: "2026-12-14T07:09:32Z"
-    source: .ai-sdlc/config/constraints.yaml
-  - event: rollback-to-sa-draft
-    requirement_id: requirement-001
-    phase: architecture
-    approved_by: owner
-    approved_at: "2026-12-15T06:39:46Z"
-    reason: Previous architecture and ticket artifacts were rolled back for regeneration from the approved requirement.
-  - event: architecture-v1-approved
-    requirement_id: requirement-001
-    phase: architecture
-    approved_by: owner
-    approved_at: "2026-12-15T11:59:36Z"
-  - event: ticket-001-approved
-    requirement_id: requirement-001
-    phase: tickets
-    approved_by: owner
-    approved_at: "2026-12-15T12:36:09Z"
-    ticket_id: TICKET-001
-    status: in_progress
-  - event: requirement-001-ticket-set-approved
-    requirement_id: requirement-001
-    phase: tickets
-    approved_by: owner
-    approved_at: "2026-12-15T13:09:04Z"
-  - event: requirement-001-ticket-set-reopened
-    requirement_id: requirement-001
-    phase: tickets
-    approved_by: owner
-    approved_at: "2026-12-15T13:58:10Z"
-    reason: Add INFRA prerequisite Story TICKET-007 before TICKET-003 backend development and deployment.
-  - event: ticket-007-approved
-    requirement_id: requirement-001
-    phase: tickets
-    approved_by: owner
-    approved_at: "2026-12-15T14:05:41Z"
-    ticket_id: TICKET-007
-    lifecycle_status_after_approval: BACKLOG
-    prerequisite_state: OPEN_PENDING_DEPLOYED_EVIDENCE
-  - event: requirement-001-reopened-ticket-set-approved
-    requirement_id: requirement-001
-    phase: tickets
-    approved_by: owner
-    approved_at: "2026-12-15T14:22:07Z"
-    ticket_ids:
-      - TICKET-001
-      - TICKET-002
-      - TICKET-003
-      - TICKET-004
-      - TICKET-005
-      - TICKET-006
-      - TICKET-007
-  - event: ticket-004-dev-done
-    requirement_id: requirement-001
-    phase: development
-    approved_by: owner
-    approved_at: "2026-12-16T02:18:00Z"
-    ticket_id: TICKET-004
-    status: dev_done
-  - event: ticket-004-deployed
-    requirement_id: requirement-001
-    phase: deployment
-    approved_by: owner
-    approved_at: "2026-12-16T21:00:00Z"
-    ticket_id: TICKET-004
-    status: deployed
-    pr_number: 1
-    pr_merge_commit: e80da3eac5e818abf9ddfe894152ec12a2149371
-    evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-004-Docker-evidence.md
-  - event: ticket-004-qa-done
-    requirement_id: requirement-001
-    phase: qa
-    approved_by: owner
-    approved_at: "2026-12-16T20:11:28Z"
-    ticket_id: TICKET-004
-    status: QA_DONE
-    qa_report: .ai-sdlc/artifacts/qa/requirement-001/TICKET-004-qa-report.md
-  - event: ticket-005-deployed
-    requirement_id: requirement-001
-    phase: deployment
-    approved_by: owner
-    approved_at: "2026-12-16T21:20:00Z"
-    ticket_id: TICKET-005
-    status: deployed
-    pr_number: 1
-    pr_merge_commit: a846d4d751d481238b3977eaf1e18d57daee0d4b
-    evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-005-evidence.md
-  - event: ticket-006-blocked
-    requirement_id: requirement-001
-    phase: development
-    approved_by: owner
-    approved_at: "2026-12-16T21:45:00Z"
-    ticket_id: TICKET-006
-    status: in_progress
-    reason: Build blocked due to dependency on INFRA changes in TICKET-007
-  - event: docker-context-colima-approved
-    requirement_id: requirement-001
-    phase: constraints
-    approved_by: owner
-    approved_at: "2026-12-16T22:30:00Z"
-    docker_context: colima
-    docker_engine: "27.4.0"
-    docker_cli: "29.1.1"
-    docker_compose: "2.39.2"
-    reason: Preserve exact Docker Engine 27.4.0 and existing Colima image cache
-  - event: ticket-006-deployed
-    requirement_id: requirement-001
-    phase: deployment
-    approved_by: owner
-    approved_at: "2026-12-16T22:05:00Z"
-    ticket_id: TICKET-006
-    status: deployed
-    pr_number: 1
-    pr_merge_commit: fbdb4a34e60b3148f4fe23d78df6fae3b54a5bd4
-    evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-006-evidence.md
-  - event: qa-ticket-003-activated
-    requirement_id: requirement-001
-    phase: qa
-    approved_by: owner
-    approved_at: "2026-12-16T15:14:05Z"
-    ticket_id: TICKET-003
-    qa_specialist: BE_QA
-    status: in_progress
-  - event: qa-ticket-003-completed
-    requirement_id: requirement-001
-    phase: qa
-    approved_by: owner
-    approved_at: "2026-12-16T15:21:14Z"
-    ticket_id: TICKET-003
-    qa_specialist: BE_QA
-    status: QA_DONE
-    result: PASS
-    evidence: .ai-sdlc/artifacts/qa/requirement-001/TICKET-003-qa-report.md
-  - event: ticket-002-qa-completed
-    requirement_id: requirement-001
-    phase: qa
-    approved_by: owner
-    approved_at: "2026-12-17T14:35:52Z"
-    ticket_id: TICKET-002
-    qa_specialist: BE_API_SPEC_QA
-    status: QA_DONE
-    result: PASS
-    defect_id: DEF-TICKET-002-QA-001
-    defect_status: closed
-    repository: gx-lib-api-account
-    merge_commit: 1f07583cfb99c074f766bba684565cea8b6efc91
-    evidence: .ai-sdlc/artifacts/qa/requirement-001/TICKET-002-qa-report.md
-  - event: infra-tickets-owner-qa-waived
-    requirement_id: requirement-001
-    phase: qa
-    approved_by: owner
-    approved_at: "2026-12-17T15:58:07Z"
-    ticket_ids:
-      - TICKET-006
-      - TICKET-007
-    status: QA_DONE
-    result: owner_waived
-    reason: Explicit owner request to mark infrastructure Tickets QA_DONE without separate INFRA QA reports.
-  - event: ticket-005-qa-done
-    requirement_id: requirement-001
-    phase: qa
-    approved_by: owner
-    approved_at: "2026-12-17T16:00:58Z"
-    ticket_id: TICKET-005
-    status: QA_DONE
-    qa_result: owner_approved
-    qa_report: .ai-sdlc/artifacts/qa/requirement-001/TICKET-005-qa-report.md
-    defects_closed:
-      - DEF-TICKET-005-QA-001
-      - DEF-TICKET-005-QA-002
-  - event: requirement-001-release-content-approved
-    requirement_id: requirement-001
-    phase: release_notes
-    approved_by: owner
-    approved_at: "2026-12-18T16:34:24Z"
-    epic_ticket_id: TICKET-001
-    epic_status: CLOSED
-    closed_tickets:
-      - TICKET-002
-      - TICKET-003
-      - TICKET-004
-      - TICKET-005
-      - TICKET-006
-      - TICKET-007
-    tag_creation_status: approved
-    tag_push_status: approved
-  - event: requirement-002-approved
-    requirement_id: requirement-002
-    phase: requirement
-    approved_by: owner
-    approved_at: "2026-12-18T18:18:48Z"
-    artifact: .ai-sdlc/artifacts/requirements/requirement-002-draft.md
-    next_phase: architecture
-    next_phase_action: explicit_owner_instruction_required
-  - event: architecture-v3-approved
-    requirement_id: requirement-002
-    phase: architecture
-    approved_by: owner
-    approved_at: "2026-12-18T18:41:57Z"
-    artifact_version: 3
-    artifact: .ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/overview.md
-    reopening_change: direct_host_access_to_mysql
-    next_action: explicit_activation_and_runtime_profile_update_required
-  - event: architecture-v3-activated
-    requirement_id: requirement-002
-    phase: architecture
-    activated_by: owner
-    activated_at: "2026-12-19T00:00:00Z"
-    artifact_version: 3
-    artifact: .ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/overview.md
-  - event: ticket-008-approved
-    requirement_id: requirement-002
-    phase: tickets
-    approved_by: owner
-    approved_at: "2026-12-19T00:00:00Z"
-    ticket_id: TICKET-008
-    lifecycle_status_after_approval: APPROVED
-    owner_approval_status: approved
-    owner_approval_is_label: false
-  - event: ticket-009-approved
-    requirement_id: requirement-002
-    phase: tickets
-    approved_by: owner
-    approved_at: "2026-12-19T00:00:00Z"
-    ticket_id: TICKET-009
-    lifecycle_status_after_approval: APPROVED
-    owner_approval_status: approved
-    owner_approval_is_label: false
-  - event: ticket-009-pr-merged
-    requirement_id: requirement-002
-    phase: development
-    ticket_id: TICKET-009
-    pr_number: 2
-    merge_commit: 7fcd86fe3ac47ccd8ad423c06ad41b9128127ab6
-    head_branch: story/TICKET-009-local-infra
-    base_epic_branch: feature/TICKET-008-identity
-    merge_timestamp: "2026-12-18T20:37:28Z"
-    merge_url: https://github.com/sdeshmukh20/gx-infra/pull/2
-    lifecycle_status_before: DEV_DONE
-    lifecycle_status_after: DEV_DONE
-    deployment_status: pending_owner_confirmation
-  - event: ticket-009-follow-up-pr-merged
-    requirement_id: requirement-002
-    phase: development
-    ticket_id: TICKET-009
-    pr_number: 3
-    merge_commit: 38618ed375051032a280d759baea92392f41845b
-    head_branch: story/TICKET-009-local-infra
-    base_epic_branch: feature/TICKET-008-identity
-    merge_url: https://github.com/sdeshmukh20/gx-infra/pull/3
-    lifecycle_status_before: DEPLOYED
-    lifecycle_status_after: DEPLOYED
-    redeployment_source: Epic branch feature/TICKET-008-identity
-  - event: ticket-010-approved
-    requirement_id: requirement-002
-    phase: tickets
-    approved_by: owner
-    approved_at: "2026-12-19T00:00:00Z"
-    ticket_id: TICKET-010
-    lifecycle_status_after_approval: APPROVED
-    owner_approval_status: approved
-    owner_approval_is_label: false
-  - event: ticket-010-pr-merged
-    requirement_id: requirement-002
-    phase: development
-    ticket_id: TICKET-010
-    pr_number: 1
-    merge_commit: 0dd9d668b9cef229309e539eac2819037b3ebd48
-    head_branch: story/TICKET-010-identity
-    base_epic_branch: feature/TICKET-008-identity
-    merge_timestamp: "2026-12-19T06:54:54Z"
-    merge_url: https://github.com/sdeshmukh20/gx-identity-server/pull/1
-    lifecycle_status_before: DEV_DONE
-    lifecycle_status_after: DEV_DONE
-    deployment_status: not_deployed
-  - event: ticket-011-approved
-    requirement_id: requirement-002
-    phase: tickets
-    approved_by: owner
-    approved_at: "2026-12-19T00:00:00Z"
-    ticket_id: TICKET-011
-    lifecycle_status_after_approval: APPROVED
-    owner_approval_status: approved
-    owner_approval_is_label: false
-  - event: ticket-011-pr-merged
-    requirement_id: requirement-002
-    phase: development
-    ticket_id: TICKET-011
-    pr_number: 3
-    merge_commit: 9bf2762a4ab3d6d9e819ebd12b70de21b322047d
-    head_branch: story/TICKET-011-frontend-auth
-    base_epic_branch: feature/TICKET-008-identity
-    merge_timestamp: "2026-12-19T09:44:59Z"
-    merge_url: https://github.com/sdeshmukh20/gx-bank-ui/pull/3
-    lifecycle_status_before: DEV_DONE
-    lifecycle_status_after: DEV_DONE
-    deployment_status: pending_owner_confirmation
-  - event: ticket-012-approved
-    requirement_id: requirement-002
-    phase: tickets
-    approved_by: owner
-    approved_at: "2026-12-19T00:00:00Z"
-    ticket_id: TICKET-012
-    lifecycle_status_after_approval: APPROVED
-    owner_approval_status: approved
-    owner_approval_is_label: false
-  - event: ticket-013-approved
-    requirement_id: requirement-002
-    phase: tickets
-    approved_by: owner
-    approved_at: "2026-12-19T00:00:00Z"
-    ticket_id: TICKET-013
-    lifecycle_status_after_approval: APPROVED
-    owner_approval_status: approved
-    is_label: false
-
-local_runtime: .ai-sdlc/state/local-runtime-state.yaml
+- event: requirement-001-approved
+  requirement_id: requirement-001
+  phase: requirement
+  approved_by: owner
+  approved_at: '2026-12-13T16:39:22Z'
+- event: runtime-and-docker-base-approved
+  scope: project_constraints
+  requirement_id:
+  approved_by: owner
+  approved_at: '2026-12-14T07:09:32Z'
+  source: ".ai-sdlc/config/constraints.yaml"
+- event: rollback-to-sa-draft
+  requirement_id: requirement-001
+  phase: architecture
+  approved_by: owner
+  approved_at: '2026-12-15T06:39:46Z'
+  reason: Previous architecture and ticket artifacts were rolled back for regeneration
+    from the approved requirement.
+- event: architecture-v1-approved
+  requirement_id: requirement-001
+  phase: architecture
+  approved_by: owner
+  approved_at: '2026-12-15T11:59:36Z'
+- event: ticket-001-approved
+  requirement_id: requirement-001
+  phase: tickets
+  approved_by: owner
+  approved_at: '2026-12-15T12:36:09Z'
+  ticket_id: TICKET-001
+  status: in_progress
+- event: requirement-001-ticket-set-approved
+  requirement_id: requirement-001
+  phase: tickets
+  approved_by: owner
+  approved_at: '2026-12-15T13:09:04Z'
+- event: requirement-001-ticket-set-reopened
+  requirement_id: requirement-001
+  phase: tickets
+  approved_by: owner
+  approved_at: '2026-12-15T13:58:10Z'
+  reason: Add INFRA prerequisite Story TICKET-007 before TICKET-003 backend development
+    and deployment.
+- event: ticket-007-approved
+  requirement_id: requirement-001
+  phase: tickets
+  approved_by: owner
+  approved_at: '2026-12-15T14:05:41Z'
+  ticket_id: TICKET-007
+  lifecycle_status_after_approval: BACKLOG
+  prerequisite_state: OPEN_PENDING_DEPLOYED_EVIDENCE
+- event: requirement-001-reopened-ticket-set-approved
+  requirement_id: requirement-001
+  phase: tickets
+  approved_by: owner
+  approved_at: '2026-12-15T14:22:07Z'
+  ticket_ids:
+  - TICKET-001
+  - TICKET-002
+  - TICKET-003
+  - TICKET-004
+  - TICKET-005
+  - TICKET-006
+  - TICKET-007
+- event: ticket-004-dev-done
+  requirement_id: requirement-001
+  phase: development
+  approved_by: owner
+  approved_at: '2026-12-16T02:18:00Z'
+  ticket_id: TICKET-004
+  status: dev_done
+- event: ticket-004-deployed
+  requirement_id: requirement-001
+  phase: deployment
+  approved_by: owner
+  approved_at: '2026-12-16T21:00:00Z'
+  ticket_id: TICKET-004
+  status: deployed
+  pr_number: 1
+  pr_merge_commit: e80da3eac5e818abf9ddfe894152ec12a2149371
+  evidence: ".ai-sdlc/artifacts/development/requirement-001/TICKET-004-Docker-evidence.md"
+- event: ticket-004-qa-done
+  requirement_id: requirement-001
+  phase: qa
+  approved_by: owner
+  approved_at: '2026-12-16T20:11:28Z'
+  ticket_id: TICKET-004
+  status: QA_DONE
+  qa_report: ".ai-sdlc/artifacts/qa/requirement-001/TICKET-004-qa-report.md"
+- event: ticket-005-deployed
+  requirement_id: requirement-001
+  phase: deployment
+  approved_by: owner
+  approved_at: '2026-12-16T21:20:00Z'
+  ticket_id: TICKET-005
+  status: deployed
+  pr_number: 1
+  pr_merge_commit: a846d4d751d481238b3977eaf1e18d57daee0d4b
+  evidence: ".ai-sdlc/artifacts/development/requirement-001/TICKET-005-evidence.md"
+- event: ticket-006-blocked
+  requirement_id: requirement-001
+  phase: development
+  approved_by: owner
+  approved_at: '2026-12-16T21:45:00Z'
+  ticket_id: TICKET-006
+  status: in_progress
+  reason: Build blocked due to dependency on INFRA changes in TICKET-007
+- event: docker-context-colima-approved
+  requirement_id: requirement-001
+  phase: constraints
+  approved_by: owner
+  approved_at: '2026-12-16T22:30:00Z'
+  docker_context: colima
+  docker_engine: 27.4.0
+  docker_cli: 29.1.1
+  docker_compose: 2.39.2
+  reason: Preserve exact Docker Engine 27.4.0 and existing Colima image cache
+- event: ticket-006-deployed
+  requirement_id: requirement-001
+  phase: deployment
+  approved_by: owner
+  approved_at: '2026-12-16T22:05:00Z'
+  ticket_id: TICKET-006
+  status: deployed
+  pr_number: 1
+  pr_merge_commit: fbdb4a34e60b3148f4fe23d78df6fae3b54a5bd4
+  evidence: ".ai-sdlc/artifacts/development/requirement-001/TICKET-006-evidence.md"
+- event: qa-ticket-003-activated
+  requirement_id: requirement-001
+  phase: qa
+  approved_by: owner
+  approved_at: '2026-12-16T15:14:05Z'
+  ticket_id: TICKET-003
+  qa_specialist: BE_QA
+  status: in_progress
+- event: qa-ticket-003-completed
+  requirement_id: requirement-001
+  phase: qa
+  approved_by: owner
+  approved_at: '2026-12-16T15:21:14Z'
+  ticket_id: TICKET-003
+  qa_specialist: BE_QA
+  status: QA_DONE
+  result: PASS
+  evidence: ".ai-sdlc/artifacts/qa/requirement-001/TICKET-003-qa-report.md"
+- event: ticket-002-qa-completed
+  requirement_id: requirement-001
+  phase: qa
+  approved_by: owner
+  approved_at: '2026-12-17T14:35:52Z'
+  ticket_id: TICKET-002
+  qa_specialist: BE_API_SPEC_QA
+  status: QA_DONE
+  result: PASS
+  defect_id: DEF-TICKET-002-QA-001
+  defect_status: closed
+  repository: gx-lib-api-account
+  merge_commit: 1f07583cfb99c074f766bba684565cea8b6efc91
+  evidence: ".ai-sdlc/artifacts/qa/requirement-001/TICKET-002-qa-report.md"
+- event: infra-tickets-owner-qa-waived
+  requirement_id: requirement-001
+  phase: qa
+  approved_by: owner
+  approved_at: '2026-12-17T15:58:07Z'
+  ticket_ids:
+  - TICKET-006
+  - TICKET-007
+  status: QA_DONE
+  result: owner_waived
+  reason: Explicit owner request to mark infrastructure Tickets QA_DONE without separate
+    INFRA QA reports.
+- event: ticket-005-qa-done
+  requirement_id: requirement-001
+  phase: qa
+  approved_by: owner
+  approved_at: '2026-12-17T16:00:58Z'
+  ticket_id: TICKET-005
+  status: QA_DONE
+  qa_result: owner_approved
+  qa_report: ".ai-sdlc/artifacts/qa/requirement-001/TICKET-005-qa-report.md"
+  defects_closed:
+  - DEF-TICKET-005-QA-001
+  - DEF-TICKET-005-QA-002
+- event: requirement-001-release-content-approved
+  requirement_id: requirement-001
+  phase: release_notes
+  approved_by: owner
+  approved_at: '2026-12-18T16:34:24Z'
+  epic_ticket_id: TICKET-001
+  epic_status: CLOSED
+  closed_tickets:
+  - TICKET-002
+  - TICKET-003
+  - TICKET-004
+  - TICKET-005
+  - TICKET-006
+  - TICKET-007
+  tag_creation_status: approved
+  tag_push_status: approved
+- event: requirement-002-approved
+  requirement_id: requirement-002
+  phase: requirement
+  approved_by: owner
+  approved_at: '2026-12-18T18:18:48Z'
+  artifact: ".ai-sdlc/artifacts/requirements/requirement-002-draft.md"
+  next_phase: architecture
+  next_phase_action: explicit_owner_instruction_required
+- event: architecture-v3-approved
+  requirement_id: requirement-002
+  phase: architecture
+  approved_by: owner
+  approved_at: '2026-12-18T18:41:57Z'
+  artifact_version: 3
+  artifact: ".ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/overview.md"
+  reopening_change: direct_host_access_to_mysql
+  next_action: explicit_activation_and_runtime_profile_update_required
+- event: architecture-v3-activated
+  requirement_id: requirement-002
+  phase: architecture
+  activated_by: owner
+  activated_at: '2026-12-19T00:00:00Z'
+  artifact_version: 3
+  artifact: ".ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/overview.md"
+- event: ticket-008-approved
+  requirement_id: requirement-002
+  phase: tickets
+  approved_by: owner
+  approved_at: '2026-12-19T00:00:00Z'
+  ticket_id: TICKET-008
+  lifecycle_status_after_approval: APPROVED
+  owner_approval_status: approved
+  owner_approval_is_label: false
+- event: ticket-009-approved
+  requirement_id: requirement-002
+  phase: tickets
+  approved_by: owner
+  approved_at: '2026-12-19T00:00:00Z'
+  ticket_id: TICKET-009
+  lifecycle_status_after_approval: APPROVED
+  owner_approval_status: approved
+  owner_approval_is_label: false
+- event: ticket-009-pr-merged
+  requirement_id: requirement-002
+  phase: development
+  ticket_id: TICKET-009
+  pr_number: 2
+  merge_commit: 7fcd86fe3ac47ccd8ad423c06ad41b9128127ab6
+  head_branch: story/TICKET-009-local-infra
+  base_epic_branch: feature/TICKET-008-identity
+  merge_timestamp: '2026-12-18T20:37:28Z'
+  merge_url: https://github.com/sdeshmukh20/gx-infra/pull/2
+  lifecycle_status_before: DEV_DONE
+  lifecycle_status_after: DEV_DONE
+  deployment_status: pending_owner_confirmation
+- event: ticket-009-follow-up-pr-merged
+  requirement_id: requirement-002
+  phase: development
+  ticket_id: TICKET-009
+  pr_number: 3
+  merge_commit: 38618ed375051032a280d759baea92392f41845b
+  head_branch: story/TICKET-009-local-infra
+  base_epic_branch: feature/TICKET-008-identity
+  merge_url: https://github.com/sdeshmukh20/gx-infra/pull/3
+  lifecycle_status_before: DEPLOYED
+  lifecycle_status_after: DEPLOYED
+  redeployment_source: Epic branch feature/TICKET-008-identity
+- event: ticket-010-approved
+  requirement_id: requirement-002
+  phase: tickets
+  approved_by: owner
+  approved_at: '2026-12-19T00:00:00Z'
+  ticket_id: TICKET-010
+  lifecycle_status_after_approval: APPROVED
+  owner_approval_status: approved
+  owner_approval_is_label: false
+- event: ticket-010-pr-merged
+  requirement_id: requirement-002
+  phase: development
+  ticket_id: TICKET-010
+  pr_number: 1
+  merge_commit: 0dd9d668b9cef229309e539eac2819037b3ebd48
+  head_branch: story/TICKET-010-identity
+  base_epic_branch: feature/TICKET-008-identity
+  merge_timestamp: '2026-12-19T06:54:54Z'
+  merge_url: https://github.com/sdeshmukh20/gx-identity-server/pull/1
+  lifecycle_status_before: DEV_DONE
+  lifecycle_status_after: DEV_DONE
+  deployment_status: not_deployed
+- event: ticket-011-approved
+  requirement_id: requirement-002
+  phase: tickets
+  approved_by: owner
+  approved_at: '2026-12-19T00:00:00Z'
+  ticket_id: TICKET-011
+  lifecycle_status_after_approval: APPROVED
+  owner_approval_status: approved
+  owner_approval_is_label: false
+- event: ticket-011-pr-merged
+  requirement_id: requirement-002
+  phase: development
+  ticket_id: TICKET-011
+  pr_number: 3
+  merge_commit: 9bf2762a4ab3d6d9e819ebd12b70de21b322047d
+  head_branch: story/TICKET-011-frontend-auth
+  base_epic_branch: feature/TICKET-008-identity
+  merge_timestamp: '2026-12-19T09:44:59Z'
+  merge_url: https://github.com/sdeshmukh20/gx-bank-ui/pull/3
+  lifecycle_status_before: DEV_DONE
+  lifecycle_status_after: DEV_DONE
+  deployment_status: pending_owner_confirmation
+- event: ticket-012-approved
+  requirement_id: requirement-002
+  phase: tickets
+  approved_by: owner
+  approved_at: '2026-12-19T00:00:00Z'
+  ticket_id: TICKET-012
+  lifecycle_status_after_approval: APPROVED
+  owner_approval_status: approved
+  owner_approval_is_label: false
+- event: ticket-013-approved
+  requirement_id: requirement-002
+  phase: tickets
+  approved_by: owner
+  approved_at: '2026-12-19T00:00:00Z'
+  ticket_id: TICKET-013
+  lifecycle_status_after_approval: APPROVED
+  owner_approval_status: approved
+  is_label: false
+- event: ticket-012-reopened-for-defect
+  requirement_id: requirement-002
+  phase: development
+  approved_by: owner
+  approved_at: '2026-12-19T17:06:59Z'
+  ticket_id: TICKET-012
+  lifecycle_status_before: DEV_DONE
+  lifecycle_status_after: IN_PROGRESS
+  defect_id: DEF-TICKET-012-QA-001
+  defect_status: OPEN
+  reason: Deterministic Maven unavailable-upstream timeout defect remediation
+- event: ticket-012-defect-fix-dev-done
+  requirement_id: requirement-002
+  phase: development
+  approved_by: owner
+  approved_at: '2026-12-19T17:06:59Z'
+  ticket_id: TICKET-012
+  lifecycle_status_before: IN_PROGRESS
+  lifecycle_status_after: DEV_DONE
+  defect_id: DEF-TICKET-012-QA-001
+  defect_status: OPEN
+  commit: 2bb5eeade16755cfcb8d45936921aacc8fdc452c
+  pr_number: 4
+  pr_status: OPEN
+  pr_url: https://github.com/sdeshmukh20/gx-gateway/pull/4
+- event: ticket-012-pr-merged
+  requirement_id: requirement-002
+  phase: development
+  approved_by: owner
+  approved_at: '2026-12-19T17:11:26Z'
+  ticket_id: TICKET-012
+  pr_number: 4
+  pr_status: MERGED
+  merge_commit: f9b38572c535e050a1c6b6f8a6d2cbb7c82dd0b3
+  base_epic_branch: feature/TICKET-008-identity
+  pr_url: https://github.com/sdeshmukh20/gx-gateway/pull/4
+- event: ticket-012-deployed
+  requirement_id: requirement-002
+  phase: deployment
+  approved_by: owner
+  approved_at: '2026-12-19T17:13:07Z'
+  ticket_id: TICKET-012
+  lifecycle_status_before: DEV_DONE
+  lifecycle_status_after: DEPLOYED
+  owner_confirmation: approved
+  pr_number: 4
+  merge_commit: f9b38572c535e050a1c6b6f8a6d2cbb7c82dd0b3
+  image: gx-gateway:ticket-012-local
+  container: gx-gateway-ticket-012
+  host_port: 8081
+  health_endpoint: /actuator/health
+  health_status: UP
+- event: ticket-012-defect-closed
+  requirement_id: requirement-002
+  phase: qa
+  approved_by: owner
+  approved_at: '2026-12-19T17:13:07Z'
+  ticket_id: TICKET-012
+  defect_id: DEF-TICKET-012-QA-001
+  defect_status: CLOSED
+  resolution: Deterministic Maven unavailable-upstream timeout remediation passed 5 tests with 0 failures/errors and produced a JAR
+- event: ticket-012-qa-completed
+  requirement_id: requirement-002
+  phase: qa
+  approved_by: owner
+  approved_at: '2026-12-19T17:13:07Z'
+  ticket_id: TICKET-012
+  qa_specialist: BE_QA
+  lifecycle_status_before: DEPLOYED
+  lifecycle_status_after: QA_DONE
+  result: PASS
+  defect_id: DEF-TICKET-012-QA-001
+  defect_status: closed
+  evidence: ".ai-sdlc/artifacts/qa/requirement-002/TICKET-012-qa-report.md"
+- event: ticket-013-deployed
+  requirement_id: requirement-002
+  phase: deployment
+  approved_by: owner
+  approved_at: '2026-12-19T17:42:43Z'
+  ticket_id: TICKET-013
+  lifecycle_status_before: DEV_DONE
+  lifecycle_status_after: DEPLOYED
+  pr_number: 3
+  merge_commit: fbd6034e9a381b270db18462498e3cd13af2e59e
+  base_epic_branch: feature/TICKET-008-identity
+  merge_url: https://github.com/sdeshmukh20/gx-api-account/pull/3
+  image: gx-api-account:ticket-013-local
+  container: gx-api-account-ticket-013
+  host_port: none
+  health_endpoint: /actuator/health
+  health_status: UP
+- event: ticket-013-qa-completed
+  requirement_id: requirement-002
+  phase: qa
+  approved_by: owner
+  approved_at: '2026-12-19T17:42:43Z'
+  ticket_id: TICKET-013
+  qa_specialist: BE_QA
+  lifecycle_status_before: DEPLOYED
+  lifecycle_status_after: QA_DONE
+  result: PASS
+  evidence: ".ai-sdlc/artifacts/qa/requirement-002/TICKET-013-qa-report.md"

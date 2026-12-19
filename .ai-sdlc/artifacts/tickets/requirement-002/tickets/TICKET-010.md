@@ -136,6 +136,7 @@ Implement the dedicated custom identity server for `gxbank`: Keycloak `26.0.5`, 
 
 - TDD ID: TDD-003
 - TDD artifact: .ai-sdlc/artifacts/tickets/requirement-002/tdds/TDD-003.md
+
 ## Story Pull Request Merge
 
 - PR Number: 1

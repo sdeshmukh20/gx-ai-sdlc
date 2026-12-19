@@ -10,12 +10,29 @@
 - Parent Ticket: TICKET-008
 - Epic: TICKET-008
 - Repository/Target: gx-gateway
-- Status: APPROVED
+- Status: QA_DONE
 - Owner Approval:
   - Status: approved
   - Approved By: owner
-  - Approved At: 2026-12-19T00:00:00Z
-  - is_label: false
+  - Approved At: 2026-12-19T17:13:07Z
+- Lifecycle: QA_DONE
+- Reopened:
+  - Status: true
+  - Reopened By: owner
+  - Reopened At: 2026-12-19T17:06:59Z
+  - Reason: Reopen TICKET-012 for deterministic Maven timeout defect remediation
+  - Defect: DEF-TICKET-012-QA-001
+  - Defect Status: CLOSED
+- Deployment:
+  - Status: DEPLOYED
+  - Owner Confirmation: approved
+  - Image: gx-gateway:ticket-012-local
+  - Container: gx-gateway-ticket-012
+  - Host Port: 8081
+  - Health: /actuator/health UP
+- PR:
+  - Number: 4
+  - Merge Commit: f9b38572c535e050a1c6b6f8a6d2cbb7c82dd0b3
 
 ## Requirement Traceability
 
