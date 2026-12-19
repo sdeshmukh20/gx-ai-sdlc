@@ -17,9 +17,9 @@
 
 ## Test Summary
 
-| Suite | Executed | Passed | Failed | Blocked |
-| ----- | -------: | -----: | -----: | -------: |
-| Identity QA | 0 | 0 | 0 | 0 |
+| Suite       | Executed | Passed | Failed | Blocked |
+| ----------- | -------: | -----: | -----: | ------: |
+| Identity QA |        0 |      0 |      0 |       0 |
 
 ## Defects
 

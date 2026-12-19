@@ -30,16 +30,16 @@
 
 ## Test Summary
 
-| Suite | Executed | Passed | Failed | Blocked |
-| --- | ---: | ---: | ---: | ---: |
-| Docker context/constraints | 1 | 1 | 0 | 0 |
-| Repository provenance | 1 | 1 | 0 | 0 |
-| Compose static validation with `.env` | 1 | 1 | 0 | 0 |
-| Compose static validation with `.env.example` | 1 | 1 | 0 | 0 |
-| Network/topology/ports | 1 | 1 | 0 | 0 |
-| Health/startup ordering | 1 | 1 | 0 | 0 |
-| Secret/template validation | 1 | 1 | 0 | 0 |
-| Activation/cleanup boundary | 1 | 1 | 0 | 0 |
+| Suite                                         | Executed | Passed | Failed | Blocked |
+| --------------------------------------------- | -------: | -----: | -----: | ------: |
+| Docker context/constraints                    |        1 |      1 |      0 |       0 |
+| Repository provenance                         |        1 |      1 |      0 |       0 |
+| Compose static validation with `.env`         |        1 |      1 |      0 |       0 |
+| Compose static validation with `.env.example` |        1 |      1 |      0 |       0 |
+| Network/topology/ports                        |        1 |      1 |      0 |       0 |
+| Health/startup ordering                       |        1 |      1 |      0 |       0 |
+| Secret/template validation                    |        1 |      1 |      0 |       0 |
+| Activation/cleanup boundary                   |        1 |      1 |      0 |       0 |
 
 ## Unit and Integration Tests
 
@@ -87,8 +87,8 @@ Hashes were produced from the exact current Epic source and Docker CLI `29.1.1`:
 
 ## Defects
 
-| ID | Severity | Status | Ticket | Resolution |
-| --- | --- | --- | --- | --- |
+| ID                    | Severity | Status   | Ticket     | Resolution                                                                                                                                                                                                            |
+| --------------------- | -------- | -------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | DEF-TICKET-009-QA-001 | Blocking | RESOLVED | TICKET-009 | Epic branch is clean and exactly up to date with origin, follow-up merge 38618ed is ancestor, cleanup merge PR 4 merge 91092b2 is HEAD, `.env` is ignored, and both Compose environment variants render successfully. |
 
 ## Blockers

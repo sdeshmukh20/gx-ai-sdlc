@@ -43,12 +43,12 @@ Verified only `gx-api-account` bearer validation for TICKET-013. No contract, so
 
 ## Test Summary
 
-| Suite | Executed | Passed | Failed | Blocked |
-| ----- | -------: | -----: | -----: | ------: |
-| Maven Surefire | 8 | 8 | 0 | 0 |
-| Public dashboard integration | 6 | 6 | 0 | 0 |
-| Public dashboard controller | 1 | 1 | 0 | 0 |
-| Dashboard service | 1 | 1 | 0 | 0 |
+| Suite                        | Executed | Passed | Failed | Blocked |
+| ---------------------------- | -------: | -----: | -----: | ------: |
+| Maven Surefire               |        8 |      8 |      0 |       0 |
+| Public dashboard integration |        6 |      6 |      0 |       0 |
+| Public dashboard controller  |        1 |      1 |      0 |       0 |
+| Dashboard service            |        1 |      1 |      0 |       0 |
 
 ## Unit Tests
 
@@ -95,9 +95,9 @@ Verified only `gx-api-account` bearer validation for TICKET-013. No contract, so
 
 ## Defects
 
-| ID | Severity | Status | Ticket |
-| --- | -------- | ------ | ------ |
-| None | - | - | - |
+| ID   | Severity | Status | Ticket |
+| ---- | -------- | ------ | ------ |
+| None | -        | -      | -      |
 
 ## Result
 
