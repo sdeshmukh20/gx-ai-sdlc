@@ -41,7 +41,7 @@ tickets:
     parent_ticket: TICKET-008
     epic_id: TICKET-008
     repository: gx-infra
-    status: DEPLOYED
+    status: QA_DONE
     owner_approval:
       status: approved
       approved_by: owner
@@ -79,6 +79,15 @@ tickets:
         scope; no containers started"
       cleanup_or_retention_evidence: No containers started or retained as runtime activation
       evidence: ".ai-sdlc/artifacts/development/requirement-002/TICKET-009-evidence.md"
+    qa:
+      status: QA_DONE
+      specialist: INFRA_QA
+      report: ".ai-sdlc/artifacts/qa/requirement-002/TICKET-009-qa-report.md"
+      started_at: "2026-12-20T00:00:00Z"
+      completed_at: "2026-12-20T00:00:00Z"
+      result: passed
+      defect_id: DEF-TICKET-009-QA-001
+      defect_status: RESOLVED
   - ticket_id: TICKET-010
     title: Implement Custom Identity Server and gxbank Realm
     requirement_id: requirement-002

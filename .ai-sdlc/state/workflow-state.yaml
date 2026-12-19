@@ -3,10 +3,10 @@ schema_version: 1
 workflow:
   id: ai-sdlc-local
   status: in_progress
-  current_phase: requirement
-  active_agent: Requirement
-  last_completed_phase: qa
-  last_event_at: '2026-12-20T00:00:00Z'
+  current_phase: qa
+  active_agent: QA Coordinator
+  last_completed_phase: release_notes
+  last_event_at: '2026-12-19T20:01:47Z'
 phases:
   requirement:
     status: awaiting_approval
@@ -99,28 +99,29 @@ phases:
     health_status: UP
   qa:
     status: QA_DONE
-    active_ticket_id: TICKET-013
-    specialist_agent: BE_QA
-    artifact: ".ai-sdlc/artifacts/qa/requirement-002/TICKET-013-qa-report.md"
-    artifact_version: 1
-    started_at: '2026-12-19T17:42:43Z'
-    completed_at: '2026-12-19T17:42:43Z'
-    approved_at: '2026-12-19T17:42:43Z'
-    approved_by: owner
+    active_ticket_id: TICKET-009
+    specialist_agent: INFRA_QA
+    artifact: ".ai-sdlc/artifacts/qa/requirement-002/TICKET-009-qa-report.md"
+    artifact_version: 2
+    started_at: '2026-12-20T00:00:00Z'
+    completed_at: '2026-12-20T00:00:00Z'
+    approved_at:
+    approved_by:
     reopened: false
     downstream_review_required: false
     blocking_reason:
   release_notes:
-    status: completed
-    artifact: ".ai-sdlc/artifacts/release-notes/requirement-001/release-notes.md"
+    status: awaiting_approval
+    requirement_id: requirement-002
+    artifact: ".ai-sdlc/artifacts/release-notes/requirement-002/release-notes.md"
     artifact_version: 1
-    started_at: '2026-12-18T16:30:24Z'
-    completed_at: '2026-12-18T16:39:33Z'
-    approved_at: '2026-12-18T16:34:24Z'
-    approved_by: owner
+    started_at: '2026-12-20T00:00:00Z'
+    completed_at:
+    approved_at:
+    approved_by:
     reopened: false
     downstream_review_required: false
-    blocking_reason:
+    blocking_reason: "Release readiness blocked: TICKET-009 and TICKET-010 are DEPLOYED but not QA_DONE; no owner release, closure, tag, or push approval exists; independent Epic feature-branch/tag verification remains incomplete."
 clarifications:
 - id: Q-001
   requirement_id: requirement-001
@@ -265,6 +266,16 @@ failure_events:
   reason: Maven upstream unavailable integration test timed out during the initial QA run
   evidence: ".ai-sdlc/artifacts/qa/requirement-002/TICKET-012-qa-report.md"
   resolution: Repaired PR 4 merged; deterministic Maven retest passed 5 tests; DEF-TICKET-012-QA-001 closed
+- event: ticket-009-qa-blocked
+  requirement_id: requirement-002
+  ticket_id: TICKET-009
+  phase: qa
+  occurred_at: '2026-12-20T00:00:00Z'
+  status: RESOLVED
+  reason: Initial QA found dirty source and configuration evidence mismatches; rerun verified remediation and reproducible approved follow-up source.
+  evidence: ".ai-sdlc/artifacts/qa/requirement-002/TICKET-009-qa-report.md"
+  defect_id: DEF-TICKET-009-QA-001
+  resolution: Epic branch feature/TICKET-008-identity is clean and exactly up to date with origin; 38618ed is ancestor; cleanup PR 4 merge 91092b2 is HEAD; .env is ignored; Docker constraints and both Compose environment renders pass; DEF-TICKET-009-QA-001 resolved and TICKET-009 moved to QA_DONE.
 approval_events:
 - event: requirement-001-approved
   requirement_id: requirement-001
