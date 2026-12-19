@@ -83,4 +83,18 @@
 - Keycloak Docker health: healthy
 - OIDC discovery: HTTP 200; issuer, authorization, and token endpoints resolved
 - Browser login endpoint: HTTP 302
-- Redacted/effective Compose configuration hash: 5cf69b8238fc694824b3e662c63eab656a72581fcab3ed56ed033b31ff047664
+- Redacted/effective Compose configuration hash: b861797df7e3a3de5dc8b6de4f28be0ba99ac2886fa2786125b063ce8ab73a3a
+
+## Epic-Branch Redeployment Record
+
+- INFRA follow-up PR: https://github.com/sdeshmukh20/gx-infra/pull/3
+- INFRA follow-up merge commit: 38618ed375051032a280d759baea92392f41845b
+- Source Epic branch: feature/TICKET-008-identity
+- Redeployment source: gx-infra Epic branch commit 38618ed375051032a280d759baea92392f41845b
+- Redeployed custom image: gx-identity-server:ticket-010
+- Redeployed MySQL image: mysql:8.0.44
+- Docker Compose config-hash: b861797df7e3a3de5dc8b6de4f28be0ba99ac2886fa2786125b063ce8ab73a3
+- MySQL health: healthy
+- Keycloak Docker health: healthy
+- OIDC issuer: http://localhost:8180/realms/gxbank
+- Issuer discovery: HTTP 200

@@ -58,6 +58,12 @@ tickets:
       base_epic_branch: feature/TICKET-008-identity
       merge_timestamp: "2026-12-18T20:37:28Z"
       merge_url: https://github.com/sdeshmukh20/gx-infra/pull/2
+    follow_up_pr_merge_record:
+      pr_number: 3
+      merge_commit: 38618ed375051032a280d759baea92392f41845b
+      head_branch: story/TICKET-009-local-infra
+      base_epic_branch: feature/TICKET-008-identity
+      merge_url: https://github.com/sdeshmukh20/gx-infra/pull/3
     deployment:
       status: DEPLOYED
       scope: binding-only infrastructure; no runtime activation occurred
@@ -106,7 +112,7 @@ tickets:
       owner_confirmed_by: owner
       owner_confirmed_at: "2026-12-19T07:04:40Z"
       deployed_component_or_binding_proof: gx-identity-server:ticket-010 and gx-mysql-keycloak:8.0.44 running locally
-      redacted_configuration_hash: 5cf69b8238fc694824b3e662c63eab656a72581fcab3ed56ed033b31ff047664
+      redacted_configuration_hash: b861797df7e3a3de5dc8b6de4f28be0ba99ac2886fa2786125b063ce8ab73a3a
       runtime_activation: true
       health_or_activation_verification: MySQL healthy; Keycloak Docker healthy; gxbank issuer discovery returned 200; login endpoint returned 302
       cleanup_or_retention_evidence: Containers retained for subsequent identity integration according to local runtime retention policy

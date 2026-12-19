@@ -65,3 +65,13 @@
 - Cleanup/retention: no container start or application activation occurred; existing runtime state is unchanged.
 - Epic branch: feature/TICKET-008-identity
 - Story branch: story/TICKET-009-local-infra
+
+## Follow-up Compose PR Merge
+
+- PR: https://github.com/sdeshmukh20/gx-infra/pull/3
+- PR number: 3
+- Follow-up merge commit: 38618ed375051032a280d759baea92392f41845b
+- Source branch: story/TICKET-009-local-infra
+- Target Epic branch: feature/TICKET-008-identity
+- Scope: custom Keycloak image, Bash health probe, and Compose runtime bindings
+- Redeployment source: Epic branch feature/TICKET-008-identity at merge commit 38618ed375051032a280d759baea92392f41845b
