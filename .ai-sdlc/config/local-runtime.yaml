@@ -4,15 +4,15 @@ approved_by: owner
 approved_at: "2026-12-16T15:30:00Z"
 
 profile:
-  active_profile_id: ticket-006
-  source_ticket: TICKET-006
-  source_pr_merge_commit: fbdb4a34e60b3148f4fe23d78df6fae3b54a5bd4
+  active_profile_id: ticket-010
+  source_ticket: TICKET-010
+  source_pr_merge_commit: 0dd9d668b9cef229309e539eac2819037b3ebd48
   compose_project: gx-app
 
 workspace:
   root: /Users/sdeshmukh/DEV/HEX-TASK/gx-ai-sdlc-workspace
   compose_file: /Users/sdeshmukh/DEV/HEX-TASK/gx-ai-sdlc-workspace/code_base/gx-infra/docker-compose.yml
-  env_file: /Users/sdeshmukh/DEV/HEX-TASK/gx-ai-sdlc-workspace/code_base/gx-infra/.env.example
+  env_file: /Users/sdeshmukh/DEV/HEX-TASK/gx-ai-sdlc-workspace/code_base/gx-infra/.env
 
 docker:
   constraint_catalog: .ai-sdlc/config/constraints.yaml
@@ -23,9 +23,13 @@ compose:
     - gx-api-account
     - gx-gateway
     - gx-bank-ui
+    - gx-mysql-keycloak
+    - gx-identity-server
   host_ports:
     frontend: 5173
     gateway: 8081
+    identity: 8180
+    mysql: 3307
   backend_host_port: none
   service_port_authority:
     rule: "The approved architecture owns requirement-specific service/container/host port decisions; gx-infra Compose and .env implement those decisions; this runtime catalog owns the active local profile and centralized validation table."
@@ -56,12 +60,12 @@ compose:
       container_port: 8080
       host_port: 8180
       exposure: host
-      source: "requirement-002 architecture-v2 recommendation; awaiting architecture approval"
+      source: "requirement-002 architecture-v3 approved; TICKET-010 deployment profile"
     gx-mysql-keycloak:
       container_port: 3306
-      host_port: null
-      exposure: compose-network
-      source: "requirement-002 architecture-v2 recommendation; awaiting architecture approval"
+      host_port: 3307
+      exposure: host
+      source: "requirement-002 architecture-v3 approved; TICKET-010 deployment profile"
 
 retention:
   stop_method: docker_compose_stop

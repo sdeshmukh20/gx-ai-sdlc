@@ -52,3 +52,16 @@
 - Target Epic branch: feature/TICKET-008-identity
 - Merge timestamp: 2026-12-18T20:37:28Z
 - Lifecycle result: PR merged; deployment remains separate and TICKET-009 remains DEV_DONE until owner-confirmed deployment evidence is recorded.
+
+## Owner Deployment Confirmation
+- Deployment status: DEPLOYED
+- Owner confirmed by: owner
+- Owner confirmed at: 2026-12-18T20:47:02Z
+- Deployment kind: binding-only infrastructure artifact availability
+- Runtime activation: not performed
+- Deployed/binding proof: `gx-infra` PR 2 merge commit 7fcd86fe3ac47ccd8ad423c06ad41b9128127ab6 is the retained merge; rendered Compose configuration is owner-confirmed available for binding-only infrastructure scope.
+- Redacted/effective configuration SHA-256: `99c9222e27c4ba52dd04077c3ce0c8d4333dceab2596e1ef9f8d0ff06f664cdc`
+- Health/activation verification: not applicable and explicitly excluded because this Ticket is binding-only; no container health claim is made.
+- Cleanup/retention: no container start or application activation occurred; existing runtime state is unchanged.
+- Epic branch: feature/TICKET-008-identity
+- Story branch: story/TICKET-009-local-infra

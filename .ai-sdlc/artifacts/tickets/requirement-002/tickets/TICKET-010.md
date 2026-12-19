@@ -10,12 +10,19 @@
 - Parent Ticket: TICKET-008
 - Epic: TICKET-008
 - Repository/Target: gx-identity-server
-- Status: APPROVED
+- Status: DEPLOYED
 - Owner Approval:
   - Status: approved
   - Approved By: owner
   - Approved At: 2026-12-19T00:00:00Z
   - is_label: false
+- Deployment:
+  - Owner Confirmed: true
+  - Owner Confirmed At: 2026-12-19T07:04:40Z
+  - Redacted Configuration Hash: 5cf69b8238fc694824b3e662c63eab656a72581fcab3ed56ed033b31ff047664
+  - Health: MySQL healthy; Keycloak Docker healthy
+  - OIDC Issuer: http://localhost:8180/realms/gxbank
+  - Login Endpoint: HTTP 302
 
 ## Requirement Traceability
 
@@ -129,3 +136,12 @@ Implement the dedicated custom identity server for `gxbank`: Keycloak `26.0.5`, 
 
 - TDD ID: TDD-003
 - TDD artifact: .ai-sdlc/artifacts/tickets/requirement-002/tdds/TDD-003.md
+## Story Pull Request Merge
+
+- PR Number: 1
+- Merge Commit: `0dd9d668b9cef229309e539eac2819037b3ebd48`
+- Source Branch: `story/TICKET-010-identity`
+- Base Epic Branch: `feature/TICKET-008-identity`
+- Merge Timestamp: 2026-12-19T06:54:54Z
+- PR URL: https://github.com/sdeshmukh20/gx-identity-server/pull/1
+- Lifecycle Status: DEV_DONE (merge does not imply deployment)

@@ -61,30 +61,36 @@ phases:
 
   development:
     status: in_progress
-    artifact: .ai-sdlc/artifacts/development/requirement-001/development-plan-draft.md
+    artifact: .ai-sdlc/artifacts/development/requirement-002/TICKET-010-evidence.md
     artifact_version: 1
-    started_at: "2026-12-15T00:00:00Z"
-    completed_at: "2026-12-16T15:14:05Z"
-    approved_at: null
-    approved_by: null
-    reopened: false
-    downstream_review_required: false
-    blocking_reason: null
-    assigned_ticket_id: TICKET-009
-    specialist_agent: INFRA
-    ticket_status: DEV_DONE
-
-  deployment:
-    status: deployed
-    artifact: .ai-sdlc/artifacts/development/requirement-001/TICKET-004-Docker-evidence.md
-    artifact_version: 1
-    started_at: "2026-12-16T20:53:24Z"
-    completed_at: "2026-12-16T21:00:00Z"
-    approved_at: "2026-12-16T21:00:00Z"
+    started_at: "2026-12-19T05:23:23Z"
+    completed_at: "2026-12-19T07:04:40Z"
+    approved_at: "2026-12-19T07:04:40Z"
     approved_by: owner
     reopened: false
     downstream_review_required: false
     blocking_reason: null
+    assigned_ticket_id: TICKET-010
+    specialist_agent: IDENTITY
+    ticket_status: DEPLOYED
+    last_event_at: "2026-12-19T07:04:40Z"
+
+  deployment:
+    status: deployed
+    ticket_id: TICKET-010
+    artifact: .ai-sdlc/artifacts/development/requirement-002/TICKET-010-evidence.md
+    artifact_version: 1
+    started_at: "2026-12-19T07:04:40Z"
+    completed_at: "2026-12-19T07:04:40Z"
+    approved_at: "2026-12-19T07:04:40Z"
+    approved_by: owner
+    reopened: false
+    downstream_review_required: false
+    blocking_reason: null
+    image: gx-identity-server:ticket-010
+    mysql_image: mysql:8.0.44
+    issuer: http://localhost:8180/realms/gxbank
+    redacted_configuration_hash: 5cf69b8238fc694824b3e662c63eab656a72581fcab3ed56ed033b31ff047664
 
   qa:
     status: completed
@@ -442,6 +448,23 @@ approval_events:
     lifecycle_status_before: DEV_DONE
     lifecycle_status_after: DEV_DONE
     deployment_status: pending_owner_confirmation
+  - event: ticket-009-owner-deployment-confirmed
+    requirement_id: requirement-002
+    phase: deployment
+    ticket_id: TICKET-009
+    approved_by: owner
+    approved_at: "2026-12-18T20:47:02Z"
+    lifecycle_status_before: DEV_DONE
+    lifecycle_status_after: DEPLOYED
+    deployment_scope: binding-only infrastructure
+    runtime_activation_occurred: false
+    pr_number: 2
+    merge_commit: 7fcd86fe3ac47ccd8ad423c06ad41b9128127ab6
+    head_branch: story/TICKET-009-local-infra
+    base_epic_branch: feature/TICKET-008-identity
+    merge_timestamp: "2026-12-18T20:37:28Z"
+    merge_url: https://github.com/sdeshmukh20/gx-infra/pull/2
+    evidence: .ai-sdlc/artifacts/development/requirement-002/TICKET-009-evidence.md
   - event: ticket-010-approved
     requirement_id: requirement-002
     phase: tickets
@@ -451,6 +474,19 @@ approval_events:
     lifecycle_status_after_approval: APPROVED
     owner_approval_status: approved
     owner_approval_is_label: false
+  - event: ticket-010-pr-merged
+    requirement_id: requirement-002
+    phase: development
+    ticket_id: TICKET-010
+    pr_number: 1
+    merge_commit: 0dd9d668b9cef229309e539eac2819037b3ebd48
+    head_branch: story/TICKET-010-identity
+    base_epic_branch: feature/TICKET-008-identity
+    merge_timestamp: "2026-12-19T06:54:54Z"
+    merge_url: https://github.com/sdeshmukh20/gx-identity-server/pull/1
+    lifecycle_status_before: DEV_DONE
+    lifecycle_status_after: DEV_DONE
+    deployment_status: not_deployed
   - event: ticket-011-approved
     requirement_id: requirement-002
     phase: tickets

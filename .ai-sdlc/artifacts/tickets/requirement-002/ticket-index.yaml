@@ -42,7 +42,7 @@ tickets:
     parent_ticket: TICKET-008
     epic_id: TICKET-008
     repository: gx-infra
-    status: DEV_DONE
+    status: DEPLOYED
     owner_approval:
       status: approved
       approved_by: owner
@@ -58,6 +58,18 @@ tickets:
       base_epic_branch: feature/TICKET-008-identity
       merge_timestamp: "2026-12-18T20:37:28Z"
       merge_url: https://github.com/sdeshmukh20/gx-infra/pull/2
+    deployment:
+      status: DEPLOYED
+      scope: binding-only infrastructure; no runtime activation occurred
+      owner_confirmed: true
+      owner_confirmed_by: owner
+      owner_confirmed_at: "2026-12-18T20:47:02Z"
+      deployed_component_or_binding_proof: Approved Compose topology and redacted/effective configuration binding available in gx-infra merge
+      redacted_configuration_hash: 99c9222e27c4ba52dd04077c3ce0c8d4333dceab2596e1ef9f8d0ff06f664cdc
+      runtime_activation: false
+      health_or_activation_verification: "Not applicable: binding-only infrastructure scope; no containers started"
+      cleanup_or_retention_evidence: No containers started or retained as runtime activation
+      evidence: .ai-sdlc/artifacts/development/requirement-002/TICKET-009-evidence.md
 
   - ticket_id: TICKET-010
     title: Implement Custom Identity Server and gxbank Realm
@@ -71,7 +83,7 @@ tickets:
     parent_ticket: TICKET-008
     epic_id: TICKET-008
     repository: gx-identity-server
-    status: APPROVED
+    status: DEPLOYED
     owner_approval:
       status: approved
       approved_by: owner
@@ -80,6 +92,25 @@ tickets:
     tdd_ids:
       - TDD-003
     artifact: .ai-sdlc/artifacts/tickets/requirement-002/tickets/TICKET-010.md
+    pr_merge_record:
+      pr_number: 1
+      merge_commit: 0dd9d668b9cef229309e539eac2819037b3ebd48
+      head_branch: story/TICKET-010-identity
+      base_epic_branch: feature/TICKET-008-identity
+      merge_timestamp: "2026-12-19T06:54:54Z"
+      merge_url: https://github.com/sdeshmukh20/gx-identity-server/pull/1
+    deployment:
+      status: DEPLOYED
+      scope: custom Keycloak 26.0.5 identity runtime
+      owner_confirmed: true
+      owner_confirmed_by: owner
+      owner_confirmed_at: "2026-12-19T07:04:40Z"
+      deployed_component_or_binding_proof: gx-identity-server:ticket-010 and gx-mysql-keycloak:8.0.44 running locally
+      redacted_configuration_hash: 5cf69b8238fc694824b3e662c63eab656a72581fcab3ed56ed033b31ff047664
+      runtime_activation: true
+      health_or_activation_verification: MySQL healthy; Keycloak Docker healthy; gxbank issuer discovery returned 200; login endpoint returned 302
+      cleanup_or_retention_evidence: Containers retained for subsequent identity integration according to local runtime retention policy
+      evidence: .ai-sdlc/artifacts/development/requirement-002/TICKET-010-evidence.md
 
   - ticket_id: TICKET-011
     title: Implement Frontend OIDC PKCE Authentication
