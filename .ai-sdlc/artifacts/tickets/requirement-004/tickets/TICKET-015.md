@@ -10,12 +10,16 @@
 - Parent Ticket: TICKET-014
 - Epic: TICKET-014
 - Repository/Target: gx-lib-api-account
-- Status: APPROVED
+- Status: DEV_DONE
 - Owner Approval:
   - Status: approved
   - Approved By: owner
   - Approved At: 2026-12-20T09:25:01Z
   - Is Label: false
+- Evidence: .ai-sdlc/artifacts/development/requirement-004/TICKET-015-evidence.md
+- Commit: fdf601167d09a4d7198e24fd446d7bdcb692d215
+- Pull Request: https://github.com/sdeshmukh20/gx-lib-api-account/pull/2
+- Pull Request Number: 2
 
 ## Requirement Traceability
 

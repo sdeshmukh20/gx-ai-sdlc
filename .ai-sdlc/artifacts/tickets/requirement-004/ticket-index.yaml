@@ -6,7 +6,7 @@ auto_approval:
   enabled: true
   approval_unit: single_ticket
   approved_by: owner
-  approved_at: '2026-12-20T09:25:01Z'
+  approved_at: "2026-12-20T09:25:01Z"
   no_batch_creation: false
   owner_instruction: approve_and_create_all_remaining_tickets
 sequential_ticket_approval:
@@ -25,11 +25,11 @@ tickets:
     parent_ticket:
     epic_id: TICKET-014
     repository: gx-api-account
-    status: APPROVED
+    status: BACKLOG
     owner_approval:
       status: approved
       approved_by: owner
-      approved_at: '2026-12-20T09:19:45Z'
+      approved_at: "2026-12-20T09:19:45Z"
       is_label: false
     tdd_ids: [TDD-001]
     artifact: .ai-sdlc/artifacts/tickets/requirement-004/tickets/TICKET-014.md
@@ -43,14 +43,21 @@ tickets:
     parent_ticket: TICKET-014
     epic_id: TICKET-014
     repository: gx-lib-api-account
-    status: APPROVED
+    status: DEV_DONE
+    assignment:
+      specialist_agent: BE_API_SPEC
+      epic_branch: feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries
+      story_branch: story/TICKET-015-gx-account-beneficiary-contract
     owner_approval:
       status: approved
       approved_by: owner
-      approved_at: '2026-12-20T09:25:01Z'
+      approved_at: "2026-12-20T09:25:01Z"
       is_label: false
     tdd_ids: [TDD-002]
     artifact: .ai-sdlc/artifacts/tickets/requirement-004/tickets/TICKET-015.md
+    evidence: .ai-sdlc/artifacts/development/requirement-004/TICKET-015-evidence.md
+    commit: fdf601167d09a4d7198e24fd446d7bdcb692d215
+    pr_number: 2
   - ticket_id: TICKET-016
     title: Provision Banking Database Infrastructure
     requirement_id: requirement-004
@@ -61,11 +68,11 @@ tickets:
     parent_ticket: TICKET-014
     epic_id: TICKET-014
     repository: gx-infra
-    status: APPROVED
+    status: BACKLOG
     owner_approval:
       status: approved
       approved_by: owner
-      approved_at: '2026-12-20T09:25:01Z'
+      approved_at: "2026-12-20T09:25:01Z"
       is_label: false
     tdd_ids: [TDD-003]
     artifact: .ai-sdlc/artifacts/tickets/requirement-004/tickets/TICKET-016.md
@@ -79,11 +86,11 @@ tickets:
     parent_ticket: TICKET-014
     epic_id: TICKET-014
     repository: gx-identity-server
-    status: APPROVED
+    status: BACKLOG
     owner_approval:
       status: approved
       approved_by: owner
-      approved_at: '2026-12-20T09:25:01Z'
+      approved_at: "2026-12-20T09:25:01Z"
       is_label: false
     tdd_ids: [TDD-004]
     artifact: .ai-sdlc/artifacts/tickets/requirement-004/tickets/TICKET-017.md
@@ -97,11 +104,11 @@ tickets:
     parent_ticket: TICKET-014
     epic_id: TICKET-014
     repository: gx-api-account
-    status: APPROVED
+    status: BACKLOG
     owner_approval:
       status: approved
       approved_by: owner
-      approved_at: '2026-12-20T09:25:01Z'
+      approved_at: "2026-12-20T09:25:01Z"
       is_label: false
     tdd_ids: [TDD-005]
     artifact: .ai-sdlc/artifacts/tickets/requirement-004/tickets/TICKET-018.md
@@ -115,11 +122,11 @@ tickets:
     parent_ticket: TICKET-014
     epic_id: TICKET-014
     repository: gx-gateway
-    status: APPROVED
+    status: BACKLOG
     owner_approval:
       status: approved
       approved_by: owner
-      approved_at: '2026-12-20T09:25:01Z'
+      approved_at: "2026-12-20T09:25:01Z"
       is_label: false
     tdd_ids: [TDD-006]
     artifact: .ai-sdlc/artifacts/tickets/requirement-004/tickets/TICKET-019.md
@@ -133,11 +140,11 @@ tickets:
     parent_ticket: TICKET-014
     epic_id: TICKET-014
     repository: gx-bank-ui
-    status: APPROVED
+    status: BACKLOG
     owner_approval:
       status: approved
       approved_by: owner
-      approved_at: '2026-12-20T09:25:01Z'
+      approved_at: "2026-12-20T09:25:01Z"
       is_label: false
     tdd_ids: [TDD-007]
     artifact: .ai-sdlc/artifacts/tickets/requirement-004/tickets/TICKET-020.md
@@ -151,11 +158,11 @@ tickets:
     parent_ticket: TICKET-014
     epic_id: TICKET-014
     repository: validation-target-set
-    status: APPROVED
+    status: BACKLOG
     owner_approval:
       status: approved
       approved_by: owner
-      approved_at: '2026-12-20T09:25:01Z'
+      approved_at: "2026-12-20T09:25:01Z"
       is_label: false
     tdd_ids: [TDD-008]
     artifact: .ai-sdlc/artifacts/tickets/requirement-004/tickets/TICKET-021.md
