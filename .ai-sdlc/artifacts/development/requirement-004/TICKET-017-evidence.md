@@ -8,10 +8,21 @@
 - Repository: gx-identity-server
 - Story branch: story/TICKET-017-identity-banking-bootstrap
 - Epic branch: feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries
-- Status: DEV_DONE candidate
+- Status: DEV_DONE candidate — PR merge stage complete
 - Recorded at: 2026-12-20T11:46:41Z
-- Commit: not created; commit approval is required
-- Pull request: not created; pull-request approval is required
+- Commit: f7ba7cce0ba0c8c6bdba4bf20631b06348f9358f
+- Evidence commit: ac61d44c9f9bf237f1777dd91ee3131b7a5e4507
+- Pull request: #4 — MERGED
+
+## PR and Merge Provenance
+
+- Pull request: https://github.com/sdeshmukh20/gx-identity-server/pull/4
+- Source branch: `story/TICKET-017-identity-banking-bootstrap`
+- Base branch: `feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries`
+- Merge commit: `4016af9c1b57fe694e8aaa98fbd981ce39494861`
+- Merge timestamp: `2026-12-20T11:55:05Z`
+- Mergeability: `MERGEABLE` before merge; final PR state `MERGED`.
+- Reviewer action: comment added; no approval action attempted or recorded.
 
 ## Implementation
 

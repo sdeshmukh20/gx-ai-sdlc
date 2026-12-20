@@ -106,7 +106,11 @@ tickets:
     parent_ticket: TICKET-014
     epic_id: TICKET-014
     repository: gx-identity-server
-    status: BACKLOG
+    status: DEV_DONE
+    assignment:
+      specialist_agent: IDENTITY
+      epic_branch: feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries
+      story_branch: story/TICKET-017-identity-banking-bootstrap
     owner_approval:
       status: approved
       approved_by: owner
@@ -114,6 +118,16 @@ tickets:
       is_label: false
     tdd_ids: [TDD-004]
     artifact: .ai-sdlc/artifacts/tickets/requirement-004/tickets/TICKET-017.md
+    evidence: .ai-sdlc/artifacts/development/requirement-004/TICKET-017-evidence.md
+    commit: f7ba7cce0ba0c8c6bdba4bf20631b06348f9358f
+    pr_number: 4
+    pr_state: MERGED
+    merge_commit: 4016af9c1b57fe694e8aaa98fbd981ce39494861
+    head_branch: story/TICKET-017-identity-banking-bootstrap
+    base_epic_branch: feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries
+    merge_timestamp: "2026-12-20T11:55:05Z"
+    merge_url: https://github.com/sdeshmukh20/gx-identity-server/pull/4
+    evidence_commit: ac61d44c9f9bf237f1777dd91ee3131b7a5e4507
   - ticket_id: TICKET-018
     title: Implement Banking Accounts and Beneficiaries Backend
     requirement_id: requirement-004
