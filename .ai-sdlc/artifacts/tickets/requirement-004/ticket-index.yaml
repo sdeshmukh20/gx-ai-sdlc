@@ -1,0 +1,203 @@
+schema_version: 1
+requirement_id: requirement-004
+architecture_version: architecture-v1
+status: approved
+auto_approval:
+  enabled: true
+  approval_unit: single_ticket
+  approved_by: owner
+  approved_at: '2026-12-20T09:25:01Z'
+  no_batch_creation: false
+  owner_instruction: approve_and_create_all_remaining_tickets
+sequential_ticket_approval:
+  enabled: true
+  approval_unit: single_ticket
+  no_batch_creation: false
+
+tickets:
+  - ticket_id: TICKET-014
+    title: GX Bank Role-Aware Accounts and Beneficiaries Epic
+    requirement_id: requirement-004
+    architecture_version: architecture-v1
+    hierarchy_level: EPIC
+    labels: [BE, FE, GATEWAY, INFRA, BE_API_SPEC, IDENTITY, VALIDATION]
+    primary_label: BE
+    parent_ticket:
+    epic_id: TICKET-014
+    repository: gx-api-account
+    status: APPROVED
+    owner_approval:
+      status: approved
+      approved_by: owner
+      approved_at: '2026-12-20T09:19:45Z'
+      is_label: false
+    tdd_ids: [TDD-001]
+    artifact: .ai-sdlc/artifacts/tickets/requirement-004/tickets/TICKET-014.md
+  - ticket_id: TICKET-015
+    title: GX Account and Beneficiary API Contract Story
+    requirement_id: requirement-004
+    architecture_version: architecture-v1
+    hierarchy_level: STORY
+    labels: [BE_API_SPEC, VALIDATION]
+    primary_label: BE_API_SPEC
+    parent_ticket: TICKET-014
+    epic_id: TICKET-014
+    repository: gx-lib-api-account
+    status: APPROVED
+    owner_approval:
+      status: approved
+      approved_by: owner
+      approved_at: '2026-12-20T09:25:01Z'
+      is_label: false
+    tdd_ids: [TDD-002]
+    artifact: .ai-sdlc/artifacts/tickets/requirement-004/tickets/TICKET-015.md
+  - ticket_id: TICKET-016
+    title: Provision Banking Database Infrastructure
+    requirement_id: requirement-004
+    architecture_version: architecture-v1
+    hierarchy_level: STORY
+    labels: [INFRA, CONFIG, VALIDATION]
+    primary_label: INFRA
+    parent_ticket: TICKET-014
+    epic_id: TICKET-014
+    repository: gx-infra
+    status: APPROVED
+    owner_approval:
+      status: approved
+      approved_by: owner
+      approved_at: '2026-12-20T09:25:01Z'
+      is_label: false
+    tdd_ids: [TDD-003]
+    artifact: .ai-sdlc/artifacts/tickets/requirement-004/tickets/TICKET-016.md
+  - ticket_id: TICKET-017
+    title: Reconcile Identity Roles and Banking Bootstrap Subjects
+    requirement_id: requirement-004
+    architecture_version: architecture-v1
+    hierarchy_level: STORY
+    labels: [IDENTITY, CONFIG, TEST-DATA, VALIDATION]
+    primary_label: IDENTITY
+    parent_ticket: TICKET-014
+    epic_id: TICKET-014
+    repository: gx-identity-server
+    status: APPROVED
+    owner_approval:
+      status: approved
+      approved_by: owner
+      approved_at: '2026-12-20T09:25:01Z'
+      is_label: false
+    tdd_ids: [TDD-004]
+    artifact: .ai-sdlc/artifacts/tickets/requirement-004/tickets/TICKET-017.md
+  - ticket_id: TICKET-018
+    title: Implement Banking Accounts and Beneficiaries Backend
+    requirement_id: requirement-004
+    architecture_version: architecture-v1
+    hierarchy_level: STORY
+    labels: [BE, VALIDATION]
+    primary_label: BE
+    parent_ticket: TICKET-014
+    epic_id: TICKET-014
+    repository: gx-api-account
+    status: APPROVED
+    owner_approval:
+      status: approved
+      approved_by: owner
+      approved_at: '2026-12-20T09:25:01Z'
+      is_label: false
+    tdd_ids: [TDD-005]
+    artifact: .ai-sdlc/artifacts/tickets/requirement-004/tickets/TICKET-018.md
+  - ticket_id: TICKET-019
+    title: Configure Banking Gateway Routes and CORS
+    requirement_id: requirement-004
+    architecture_version: architecture-v1
+    hierarchy_level: STORY
+    labels: [GATEWAY, VALIDATION]
+    primary_label: GATEWAY
+    parent_ticket: TICKET-014
+    epic_id: TICKET-014
+    repository: gx-gateway
+    status: APPROVED
+    owner_approval:
+      status: approved
+      approved_by: owner
+      approved_at: '2026-12-20T09:25:01Z'
+      is_label: false
+    tdd_ids: [TDD-006]
+    artifact: .ai-sdlc/artifacts/tickets/requirement-004/tickets/TICKET-019.md
+  - ticket_id: TICKET-020
+    title: Implement Role-Aware Banking Frontend
+    requirement_id: requirement-004
+    architecture_version: architecture-v1
+    hierarchy_level: STORY
+    labels: [FE, VALIDATION]
+    primary_label: FE
+    parent_ticket: TICKET-014
+    epic_id: TICKET-014
+    repository: gx-bank-ui
+    status: APPROVED
+    owner_approval:
+      status: approved
+      approved_by: owner
+      approved_at: '2026-12-20T09:25:01Z'
+      is_label: false
+    tdd_ids: [TDD-007]
+    artifact: .ai-sdlc/artifacts/tickets/requirement-004/tickets/TICKET-020.md
+  - ticket_id: TICKET-021
+    title: Validate Cross-Component Banking Integration
+    requirement_id: requirement-004
+    architecture_version: architecture-v1
+    hierarchy_level: SUBTASK
+    labels: [VALIDATION, TEST-DATA]
+    primary_label: VALIDATION
+    parent_ticket: TICKET-014
+    epic_id: TICKET-014
+    repository: validation-target-set
+    status: APPROVED
+    owner_approval:
+      status: approved
+      approved_by: owner
+      approved_at: '2026-12-20T09:25:01Z'
+      is_label: false
+    tdd_ids: [TDD-008]
+    artifact: .ai-sdlc/artifacts/tickets/requirement-004/tickets/TICKET-021.md
+
+dependencies:
+  blocking:
+    - ticket_id: TICKET-015
+      relationship: ENABLES
+      required_lifecycle_state: approved_contract_artifact_available
+      affected_ticket_ids: [TICKET-018, TICKET-019, TICKET-020]
+    - ticket_id: TICKET-016
+      relationship: BLOCKS
+      required_lifecycle_state: DEPLOYED
+      affected_ticket_ids: [TICKET-018]
+    - ticket_id: TICKET-017
+      relationship: ENABLES
+      required_lifecycle_state: DEPLOYED
+      affected_ticket_ids: [TICKET-018, TICKET-019, TICKET-020]
+    - ticket_id: TICKET-018
+      relationship: BLOCKS
+      required_lifecycle_state: DEPLOYED
+      affected_ticket_ids: [TICKET-019, TICKET-020, TICKET-021]
+    - ticket_id: TICKET-019
+      relationship: BLOCKS
+      required_lifecycle_state: DEPLOYED
+      affected_ticket_ids: [TICKET-020, TICKET-021]
+    - ticket_id: TICKET-020
+      relationship: BLOCKS
+      required_lifecycle_state: DEPLOYED
+      affected_ticket_ids: [TICKET-021]
+  enables:
+    - blocking_ticket_id: TICKET-015
+      affected_ticket_ids: [TICKET-018, TICKET-019, TICKET-020]
+    - blocking_ticket_id: TICKET-016
+      affected_ticket_ids: [TICKET-018]
+    - blocking_ticket_id: TICKET-017
+      affected_ticket_ids: [TICKET-018, TICKET-019, TICKET-020]
+    - blocking_ticket_id: TICKET-018
+      affected_ticket_ids: [TICKET-019, TICKET-020]
+    - blocking_ticket_id: TICKET-019
+      affected_ticket_ids: [TICKET-020]
+cycle_check:
+  algorithm: directed_dependency_graph
+  result: acyclic
+  validation_only_edges_excluded: true

@@ -1,0 +1,292 @@
+schema_version: 1
+requirement_id: requirement-004
+architecture_version: architecture-v1
+status: approved
+approved_by: owner
+approved_at: '2026-12-20T09:13:42Z'
+
+contract:
+  artifact: com.gx:gx-lib-api-account:<approved-version>
+  jar_resource: openapi/gx-api-account.yaml
+  change_type: minor_or_patch_contract_extension
+
+new_operations:
+  - operation_id: createAccount
+    method: POST
+    path: /api/accounts
+    artifact_version: approved-contract-version
+    affected_repositories:
+      - gx-lib-api-account
+      - gx-api-account
+      - gx-gateway
+      - gx-bank-ui
+    compatibility: backward_compatible_addition
+    required_ticket_scope: contract_owner_and_backend_admin_account_creation_and_frontend_admin_screen
+    authorization:
+      role: ADMIN
+      ownership: selected_registered_customer_target
+    error_responses:
+      - http_status: 400
+        meaning: validation_failure
+      - http_status: 401
+        meaning: authentication_failure
+      - http_status: 403
+        meaning: authorization_or_ownership_failure
+      - http_status: 404
+        meaning: selected_customer_missing
+      - http_status: 409
+        meaning: account_number_or_assignment_conflict
+      - http_status: 422
+        meaning: unprocessable_validation_failure
+      - http_status: 500
+        meaning: sanitized_generic_failure
+  - operation_id: getCustomerAccounts
+    method: GET
+    path: /api/accounts
+    artifact_version: approved-contract-version
+    affected_repositories:
+      - gx-lib-api-account
+      - gx-api-account
+      - gx-gateway
+      - gx-bank-ui
+    compatibility: backward_compatible_addition
+    required_ticket_scope: contract_owner_and_backend_customer_account_view_and_frontend_customer_screen
+    authorization:
+      role: CUSTOMER
+      ownership: authenticated_customer_subject
+    error_responses:
+      - http_status: 401
+        meaning: authentication_failure
+      - http_status: 403
+        meaning: authorization_or_ownership_failure
+      - http_status: 404
+        meaning: no_resource_or_missing_account_scope
+      - http_status: 500
+        meaning: sanitized_generic_failure
+  - operation_id: addBeneficiary
+    method: POST
+    path: /api/beneficiaries
+    artifact_version: approved-contract-version
+    affected_repositories:
+      - gx-lib-api-account
+      - gx-api-account
+      - gx-gateway
+      - gx-bank-ui
+    compatibility: backward_compatible_addition
+    required_ticket_scope: contract_owner_and_backend_beneficiary_add_and_frontend_add_form
+    authorization:
+      role: CUSTOMER
+      ownership: authenticated_customer_subject
+    error_responses:
+      - http_status: 400
+        meaning: validation_failure
+      - http_status: 401
+        meaning: authentication_failure
+      - http_status: 403
+        meaning: authorization_or_ownership_failure
+      - http_status: 404
+        meaning: missing_internal_beneficiary_reference
+      - http_status: 409
+        meaning: duplicate_or_conflicting_beneficiary
+      - http_status: 422
+        meaning: unprocessable_validation_failure
+      - http_status: 500
+        meaning: sanitized_generic_failure
+  - operation_id: getCustomerBeneficiaries
+    method: GET
+    path: /api/beneficiaries
+    artifact_version: approved-contract-version
+    affected_repositories:
+      - gx-lib-api-account
+      - gx-api-account
+      - gx-gateway
+      - gx-bank-ui
+    compatibility: backward_compatible_addition
+    required_ticket_scope: contract_owner_and_backend_beneficiary_view_and_frontend_view_screen
+    authorization:
+      role: CUSTOMER
+      ownership: authenticated_customer_subject
+    error_responses:
+      - http_status: 401
+        meaning: authentication_failure
+      - http_status: 403
+        meaning: authorization_or_ownership_failure
+      - http_status: 404
+        meaning: missing_beneficiary_resource
+      - http_status: 500
+        meaning: sanitized_generic_failure
+
+changed_operations: []
+
+affected_shared_components:
+  - component: Account
+    change: additive_account_fields
+    fields:
+      - accountNumber
+      - currency
+      - balance
+      - status
+      - customerSubjectId
+    consumed_by_operations:
+      - createAccount
+      - getCustomerAccounts
+    reassessment_required_repositories:
+      - gx-lib-api-account
+      - gx-api-account
+      - gx-gateway
+      - gx-bank-ui
+    out_of_scope_repositories: []
+  - component: Beneficiary
+    change: new_reusable_beneficiary_component
+    fields:
+      - beneficiaryName
+      - accountHolderName
+      - accountNumber
+      - ifsc
+      - nickname
+    consumed_by_operations:
+      - addBeneficiary
+      - getCustomerBeneficiaries
+    reassessment_required_repositories:
+      - gx-lib-api-account
+      - gx-api-account
+      - gx-gateway
+      - gx-bank-ui
+    out_of_scope_repositories: []
+  - component: ErrorResponse
+    change: new_reusable_error_component
+    fields:
+      - name: code
+        type: string
+        required: true
+      - name: message
+        type: string
+        required: true
+      - name: field
+        type: string
+        required: false
+      - name: requestId
+        type: string
+        required: true
+    business_code_pattern: ER_###
+    http_status_mapping:
+      400: validation
+      422: validation
+      401: authentication
+      403: authorization_or_ownership
+      404: missing
+      409: conflict
+      500: sanitized_generic_error
+    consumed_by_operations:
+      - createAccount
+      - getCustomerAccounts
+      - addBeneficiary
+      - getCustomerBeneficiaries
+    reassessment_required_repositories:
+      - gx-lib-api-account
+      - gx-api-account
+      - gx-gateway
+      - gx-bank-ui
+    out_of_scope_repositories:
+      - gx-identity-server
+      - gx-infra
+
+centralized_error_handling:
+  reusable_component: ErrorResponse
+  every_response_header: X-Request-ID
+  backend_exception:
+    type: BusinessException
+    argument: ErrorCode
+  backend_handler: "@RestControllerAdvice/global handler"
+  catalog_source: JSON_or_source_controlled_files
+  database_error_catalog: false
+  sanitized_500: true
+
+impact_summary:
+  requires_contract_ticket: true
+  affected_repositories:
+    - gx-lib-api-account
+    - gx-api-account
+    - gx-gateway
+    - gx-bank-ui
+    - gx-identity-server
+    - gx-infra
+  affected_downstream_endpoints:
+    - POST /api/accounts
+    - GET /api/accounts
+    - POST /api/beneficiaries
+    - GET /api/beneficiaries
+  compatibility: backward_compatible_additive_operations
+  regression_scope: role_and_object_authorization_account_beneficiary_contract_error_handling_request_id_and_inr_only
+
+rationale:
+  - Requirement-004 adds customer account view and internal beneficiary add/view operations plus an ADMIN account creation operation.
+  - Account and beneficiary reusable components are new or additive shared contract components for requirement-004.
+  - ErrorResponse is reusable across all four operations and defines exactly code, message, optional field, and requestId.
+  - 400/422, 401, 403, 404, 409, and 500 are mapped consistently; 500 is sanitized and every response includes X-Request-ID.
+  - Identity protocol registration/login/logout operations remain owned by Keycloak and are not added to the GX REST contract.
+  - Edit/delete beneficiary, external beneficiary, transfer, and payment operations are excluded and require no contract operation.
+  - Role assignment behavior remains mutually exclusive and is part of identity/banking authorization implementation, not a new public Keycloak or account transfer contract in this architecture artifact.
+
+repository_dependencies:
+  categories:
+    - contract_owner
+    - contract_consumer
+    - http_upstream_consumer
+    - validation_only
+  repositories:
+    gx-lib-api-account:
+      role: contract_owner
+      depends_on: []
+      validates:
+        - gx-api-account
+        - gx-gateway
+        - gx-bank-ui
+    gx-api-account:
+      role: contract_consumer
+      depends_on:
+        - repository: gx-lib-api-account
+          category: contract_consumer
+      validates:
+        - gx-gateway
+        - gx-bank-ui
+    gx-gateway:
+      role: http_upstream_consumer
+      depends_on:
+        - repository: gx-api-account
+          category: http_upstream_consumer
+        - repository: gx-identity-server
+          category: http_upstream_consumer
+      validates:
+        - gx-bank-ui
+    gx-bank-ui:
+      role: contract_consumer
+      depends_on:
+        - repository: gx-gateway
+          category: http_upstream_consumer
+        - repository: gx-identity-server
+          category: http_upstream_consumer
+        - repository: gx-lib-api-account
+          category: contract_consumer
+      validates: []
+    gx-identity-server:
+      role: validation_only
+      depends_on: []
+      validates:
+        - gx-bank-ui
+        - gx-gateway
+        - gx-api-account
+        - gx-infra
+    gx-infra:
+      role: validation_only
+      depends_on: []
+      validates:
+        - gx-identity-server
+        - gx-api-account
+        - gx-gateway
+        - gx-bank-ui
+
+cycle_check:
+  algorithm: directed_dependency_graph
+  result: acyclic
+  validation_only_edges_excluded: true

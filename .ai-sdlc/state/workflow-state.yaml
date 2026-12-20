@@ -3,58 +3,59 @@ schema_version: 1
 workflow:
   id: ai-sdlc-local
   status: in_progress
-  current_phase: release_notes
-  active_agent: Release Notes Evidence Agent
-  last_completed_phase: qa
-  last_event_at: '2026-12-19T20:26:23Z'
+  current_phase: architecture
+  active_agent: Solution Architect Agent
+  last_completed_phase: architecture
+  last_event_at: '2026-12-20T09:19:45Z'
 phases:
   requirement:
-    status: awaiting_approval
-    requirement_id: requirement-003
-    original_prompt: ".ai-sdlc/artifacts/requirements/requirement-003-original.txt"
-    refined_draft: ".ai-sdlc/artifacts/requirements/requirement-003-draft.md"
-    artifact_version: 2
-    started_at: '2026-12-20T00:00:00Z'
-    completed_at: '2026-12-20T00:00:00Z'
-    approved_at:
-    approved_by:
+    status: approved
+    requirement_id: requirement-004
+    original_prompt: ".ai-sdlc/artifacts/requirements/requirement-004-original.txt"
+    refined_draft: ".ai-sdlc/artifacts/requirements/requirement-004-draft.md"
+    artifact_version: 1
+    started_at: '2026-12-20T08:18:49Z'
+    completed_at: '2026-12-20T08:23:50Z'
+    approved_at: '2026-12-20T08:28:15Z'
+    approved_by: owner
     reopened: false
     downstream_review_required: false
     blocking_reason:
   architecture:
     status: approved
-    requirement_id: requirement-002
-    artifact_version: 3
-    overview: ".ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/overview.md"
-    infra: ".ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/infra.md"
-    backend: ".ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/backend.md"
-    frontend: ".ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/frontend.md"
-    api_contract_impact: ".ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/api-contract-impact.yaml"
-    current_architecture: ".ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/overview.md"
-    activated_at: '2026-12-19T00:00:00Z'
-    started_at: '2026-12-19T00:00:00Z'
-    completed_at: '2026-12-19T00:00:00Z'
-    approved_at: '2026-12-18T18:41:57Z'
-    approved_by: owner
-    reopened: true
-    downstream_review_required: true
-    blocking_reason:
-  tickets:
-    status: approved
-    requirement_id: requirement-002
-    artifact: ".ai-sdlc/artifacts/tickets/requirement-002/ticket-plan.md"
-    ticket_plan: ".ai-sdlc/artifacts/tickets/requirement-002/ticket-plan.md"
-    ticket_index: ".ai-sdlc/artifacts/tickets/requirement-002/ticket-index.yaml"
-    tdd_index:
-    awaiting_ticket_id:
-    approved_ticket_id: TICKET-013
-    started_at: '2026-12-19T00:00:00Z'
-    completed_at: '2026-12-19T00:00:00Z'
-    approved_at: '2026-12-19T00:00:00Z'
+    requirement_id: requirement-004
+    artifact_version: 1
+    overview: ".ai-sdlc/artifacts/architecture/requirements/requirement-004/architecture-v1/overview.md"
+    infra: ".ai-sdlc/artifacts/architecture/requirements/requirement-004/architecture-v1/infra.md"
+    backend: ".ai-sdlc/artifacts/architecture/requirements/requirement-004/architecture-v1/backend.md"
+    frontend: ".ai-sdlc/artifacts/architecture/requirements/requirement-004/architecture-v1/frontend.md"
+    api_contract_impact: ".ai-sdlc/artifacts/architecture/requirements/requirement-004/architecture-v1/api-contract-impact.yaml"
+    current_architecture: ".ai-sdlc/artifacts/architecture/architecture-current.md"
+    activated_at: '2026-12-20T09:13:42Z'
+    started_at: '2026-12-20T08:28:15Z'
+    completed_at: '2026-12-20T09:13:42Z'
+    approved_at: '2026-12-20T09:13:42Z'
     approved_by: owner
     reopened: false
     downstream_review_required: false
     blocking_reason:
+  tickets:
+    status: approved
+    requirement_id: requirement-004
+    artifact: ".ai-sdlc/artifacts/tickets/requirement-004/ticket-plan.md"
+    ticket_plan: ".ai-sdlc/artifacts/tickets/requirement-004/ticket-plan.md"
+    ticket_index: ".ai-sdlc/artifacts/tickets/requirement-004/ticket-index.yaml"
+    tdd_index: ".ai-sdlc/artifacts/tickets/requirement-004/tdds/TDD-001.md"
+    awaiting_ticket_id:
+    approved_ticket_id: TICKET-021
+    started_at: '2026-12-20T09:17:36Z'
+    completed_at: '2026-12-20T09:25:01Z'
+    approved_at: '2026-12-20T09:25:01Z'
+    approved_by: owner
+    reopened: false
+    downstream_review_required: false
+    blocking_reason:
+    last_event_at: '2026-12-20T09:25:01Z'
   development:
     status: in_progress
     artifact: ".ai-sdlc/artifacts/development/requirement-002/development-plan-draft.md"
@@ -180,7 +181,7 @@ clarifications:
   resolution: Only an Admin or an authorized backend registration flow may create accounts. Customers cannot create accounts.
 - id: Q-003-002
   requirement_id: requirement-003
-  question: How and when does an Admin assign a bank account to a customer: during registration, after account creation, through a separate assignment action, or through pre-provisioned mapping?
+  question: "How and when does an Admin assign a bank account to a customer: during registration, after account creation, through a separate assignment action, or through pre-provisioned mapping?"
   status: resolved
   resolution: Registration automatically creates and assigns the customer's first account. For an existing registered customer, subsequent account creation and assignment are separate Admin operations.
 - id: Q-003-003
@@ -195,7 +196,7 @@ clarifications:
   resolution: Initial balance is INR 10000, currency is INR, and the account is active.
 - id: Q-003-005
   requirement_id: requirement-003
-  question: What does customer lock prevent: login only, all APIs, customer reads, or reads plus transaction operations?
+  question: "What does customer lock prevent: login only, all APIs, customer reads, or reads plus transaction operations?"
   status: resolved
   resolution: Customer lock prevents login and all customer APIs.
 - id: Q-003-006
@@ -207,7 +208,7 @@ clarifications:
   requirement_id: requirement-003
   question: Which role transitions are allowed, and must role assignment automatically affect account access?
   status: resolved
-  resolution: An identity has exactly one mutually exclusive role: CUSTOMER or ADMIN. Admin role operations atomically assign the selected role and remove the conflicting role.
+  resolution: "An identity has exactly one mutually exclusive role: CUSTOMER or ADMIN. Admin role operations atomically assign the selected role and remove the conflicting role."
 - id: Q-003-008
   requirement_id: requirement-003
   question: Which audit fields and reason requirements are mandatory for assignment, role, lock, and freeze operations?
@@ -223,6 +224,41 @@ clarifications:
   question: What exact account-number format should be used if uniqueness alone is not sufficient?
   status: unresolved
   resolution:
+- id: Q-004-001
+  requirement_id: requirement-004
+  question: If a user has no bank account, may an ADMIN create an account for an existing registered CUSTOMER, or should account creation occur only during customer registration?
+  status: resolved
+  resolution: Both registration and later account creation for an existing registered CUSTOMER are in scope.
+- id: Q-004-002
+  requirement_id: requirement-004
+  question: What fields must a beneficiary contain, including whether beneficiary name, account holder name, account number, IFSC, nickname, or another field set is required?
+  status: resolved
+  resolution: Store beneficiary name, account holder name, account number, IFSC, and nickname.
+- id: Q-004-003
+  requirement_id: requirement-004
+  question: What exact account-number format should newly created accounts use?
+  status: resolved
+  resolution: Use exactly 12 numeric digits.
+- id: Q-004-004
+  requirement_id: requirement-004
+  question: Are beneficiaries internal GX Bank beneficiaries only, external bank beneficiaries, or both, and are they used for transfers or only stored for later selection?
+  status: resolved
+  resolution: Beneficiaries are internal GX Bank beneficiaries only; external beneficiary and transfer scope is excluded.
+- id: Q-004-005
+  requirement_id: requirement-004
+  question: May a customer edit or delete a beneficiary after adding it, and if so what authorization and audit rules apply?
+  status: resolved
+  resolution: The MVP includes add and view only; edit and delete are excluded.
+- id: Q-004-006
+  requirement_id: requirement-004
+  question: May one identity hold multiple roles or must ADMIN and CUSTOMER remain mutually exclusive, and may an ADMIN also own customer accounts?
+  status: resolved
+  resolution: ADMIN and CUSTOMER are mutually exclusive; an identity has one role, and an Admin is separate from a customer account owner.
+- id: Q-004-007
+  requirement_id: requirement-004
+  question: What balance, status, and active/frozen values apply to a newly created account, and how do they interact with approved requirement-003 account freeze decisions?
+  status: resolved
+  resolution: New accounts start with INR 10000 and active status, preserving the approved requirement-003 account policy.
 failure_events:
 - event: ticket-006-build-blocked
   requirement_id: requirement-001
@@ -706,3 +742,25 @@ approval_events:
   lifecycle_status_after: QA_DONE
   result: PASS
   evidence: ".ai-sdlc/artifacts/qa/requirement-002/TICKET-013-qa-report.md"
+- event: requirement-004-approved
+  requirement_id: requirement-004
+  phase: requirement
+  approved_by: owner
+  approved_at: '2026-12-20T08:28:15Z'
+- event: architecture-v1-approved
+  requirement_id: requirement-004
+  phase: architecture
+  approved_by: owner
+  approved_at: '2026-12-20T09:13:42Z'
+  artifact_version: 1
+  artifact: ".ai-sdlc/artifacts/architecture/requirements/requirement-004/architecture-v1/overview.md"
+  owner_approval: "approved"
+  next_action: explicit_activation_required
+- event: architecture-v1-activated
+  requirement_id: requirement-004
+  phase: architecture
+  activated_by: owner
+  activated_at: '2026-12-20T09:13:42Z'
+  artifact_version: 1
+  artifact: ".ai-sdlc/artifacts/architecture/requirements/requirement-004/architecture-v1/overview.md"
+  ticket_phase: review_required

@@ -1,16 +1,16 @@
 # Current Architecture
 
 - Status: active
-- Current Requirement: requirement-002
-- Architecture Version: architecture-v3
-- Overview: .ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/overview.md
-- Infra: .ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/infra.md
-- Backend: .ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/backend.md
-- Frontend: .ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/frontend.md
-- API Contract Impact: .ai-sdlc/artifacts/architecture/requirements/requirement-002/architecture-v3/api-contract-impact.yaml
+- Current Requirement: requirement-004
+- Architecture Version: architecture-v1
+- Overview: .ai-sdlc/artifacts/architecture/requirements/requirement-004/architecture-v1/overview.md
+- Infra: .ai-sdlc/artifacts/architecture/requirements/requirement-004/architecture-v1/infra.md
+- Backend: .ai-sdlc/artifacts/architecture/requirements/requirement-004/architecture-v1/backend.md
+- Frontend: .ai-sdlc/artifacts/architecture/requirements/requirement-004/architecture-v1/frontend.md
+- API Contract Impact: .ai-sdlc/artifacts/architecture/requirements/requirement-004/architecture-v1/api-contract-impact.yaml
 - Approved By: owner
-- Approved At: "2026-12-18T18:41:57Z"
-- Activated At: "2026-12-19T00:00:00Z"
+- Approved At: "2026-12-20T09:13:42Z"
+- Activated At: "2026-12-20T09:13:42Z"
 - Git Commit: pending
 
 ## Document Map
@@ -23,4 +23,4 @@
 
 ## Scope
 
-Architecture-v3 is active for requirement-002 and applies to identity, OIDC, Gateway, frontend, backend, and MySQL host-publication implementation work under its approved architecture scope.
+Architecture-v1 is active for requirement-004 and applies to role-aware account creation, customer account view, internal beneficiary add/view, banking persistence, Gateway, frontend, and identity integration work under its approved architecture scope.

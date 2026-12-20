@@ -1,0 +1,1 @@
+want to have admin and customer roles, user could be either admin or customer. admin should able to add account for user. user should able to view accounts, should able to add beneficiaries, view benefciries. bank supported currancey is INR only.
