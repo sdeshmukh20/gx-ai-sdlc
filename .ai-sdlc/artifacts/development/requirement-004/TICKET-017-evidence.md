@@ -1,0 +1,64 @@
+# TICKET-017 Development Evidence
+
+- Requirement: requirement-004
+- Architecture: architecture-v1
+- TDD: TDD-004
+- Ticket: TICKET-017
+- Specialist: IDENTITY
+- Repository: gx-identity-server
+- Story branch: story/TICKET-017-identity-banking-bootstrap
+- Epic branch: feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries
+- Status: DEV_DONE candidate
+- Recorded at: 2026-12-20T11:46:41Z
+- Commit: not created; commit approval is required
+- Pull request: not created; pull-request approval is required
+
+## Implementation
+
+- Preserved realm `gxbank`, public client `gxweb`, Authorization Code Flow, PKCE S256, registration, duplicate-email rejection, login/logout theme, and existing redirect baseline.
+- Added exactly two realm roles: `ADMIN` and `CUSTOMER`; both are non-composite realm roles.
+- Added one synthetic `ADMIN` identity and three synthetic `CUSTOMER` identities.
+- Added stable Keycloak subject UUIDs and unique source-controlled `bankingKey` attributes for backend reconciliation.
+- Added an `gxweb` realm-role protocol mapper emitting `realm_access.roles` in access tokens.
+- Added no passwords, private keys, client secrets, bearer tokens, or real personal data.
+
+## Stable Reconciliation Data
+
+| Identity             | Subject ID                             | Banking Key       | Role       |
+| -------------------- | -------------------------------------- | ----------------- | ---------- |
+| synthetic-admin      | `4a9a0de0-8c9d-4d5d-9a8a-000000000001` | `GX-ADMIN-001`    | `ADMIN`    |
+| synthetic-customer-1 | `4a9a0de0-8c9d-4d5d-9a8a-000000000101` | `GX-CUSTOMER-001` | `CUSTOMER` |
+| synthetic-customer-2 | `4a9a0de0-8c9d-4d5d-9a8a-000000000102` | `GX-CUSTOMER-002` | `CUSTOMER` |
+| synthetic-customer-3 | `4a9a0de0-8c9d-4d5d-9a8a-000000000103` | `GX-CUSTOMER-003` | `CUSTOMER` |
+
+## Exact Toolchain Evidence
+
+- Node.js: `20.11.1`
+- npm: `10.2.4`
+- Tailwind CSS: `3.4.17`
+- Keycloak image constraint: `26.0.5`
+- MySQL constraint: `8.0.44`
+
+## Build and Test Evidence
+
+- `npm ci --ignore-scripts`: passed.
+- `npm run build`: passed; Tailwind CSS compiled to `themes/gx/login/resources/css/theme.css`.
+- `npm test`: passed; 9 tests, 0 failures.
+- `npm run validate`: passed; `Identity configuration validation passed`.
+
+## Negative and Scope Checks
+
+- Tested exact role set is only `ADMIN` and `CUSTOMER`.
+- Tested exactly one `ADMIN` and exactly three `CUSTOMER` synthetic identities.
+- Tested conflicting `ADMIN`/`CUSTOMER` assignment is rejected.
+- Tested role claim mapper is included for `gxweb` access tokens.
+- Tested stable subject and banking-key uniqueness.
+- Tested no embedded password, private key, client secret, or real `.com/.net/.org` personal-domain value.
+- No Docker container deployment or ad-hoc runtime process was run.
+- No banking JPA, Liquibase, schema, REST API, account, beneficiary, Gateway, frontend, contract, POC, or infrastructure source was changed.
+
+## Working-Tree Scope
+
+- `realm/gxbank-realm.json`
+- `scripts/validate-config.mjs`
+- `test/config.test.mjs`
