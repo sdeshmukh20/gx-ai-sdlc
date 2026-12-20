@@ -9,14 +9,14 @@
 
 ## Approved Hierarchy
 
-- TICKET-014: GX Bank Role-Aware Accounts and Beneficiaries Epic — APPROVED
-  - TICKET-015: GX Account and Beneficiary API Contract Story — `gx-lib-api-account` — APPROVED
-  - TICKET-016: Provision Banking Database Infrastructure — `gx-infra` — APPROVED
-  - TICKET-017: Reconcile Identity Roles and Banking Bootstrap Subjects — `gx-identity-server` — APPROVED
-  - TICKET-018: Implement Banking Accounts and Beneficiaries Backend — `gx-api-account` — APPROVED
-  - TICKET-019: Configure Banking Gateway Routes and CORS — `gx-gateway` — APPROVED
-  - TICKET-020: Implement Role-Aware Banking Frontend — `gx-bank-ui` — APPROVED
-  - TICKET-021: Validate Cross-Component Banking Integration — direct Epic SUBTASK — APPROVED
+- TICKET-014: GX Bank Role-Aware Accounts and Beneficiaries Epic — BACKLOG
+  - TICKET-015: GX Account and Beneficiary API Contract Story — `gx-lib-api-account` — BACKLOG
+  - TICKET-016: Provision Banking Database Infrastructure — `gx-infra` — DEV_DONE
+  - TICKET-017: Reconcile Identity Roles and Banking Bootstrap Subjects — `gx-identity-server` — BACKLOG
+  - TICKET-018: Implement Banking Accounts and Beneficiaries Backend — `gx-api-account` — BACKLOG
+  - TICKET-019: Configure Banking Gateway Routes and CORS — `gx-gateway` — BACKLOG
+  - TICKET-020: Implement Role-Aware Banking Frontend — `gx-bank-ui` — BACKLOG
+  - TICKET-021: Validate Cross-Component Banking Integration — direct Epic SUBTASK — BACKLOG
 
 ## TDD Mappings
 

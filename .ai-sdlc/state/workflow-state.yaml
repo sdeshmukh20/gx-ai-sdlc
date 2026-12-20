@@ -6,7 +6,7 @@ workflow:
   current_phase: development
   active_agent: Development Coordinator
   last_completed_phase: architecture
-  last_event_at: "2026-12-20T10:19:39Z"
+  last_event_at: "2026-12-20T11:29:27Z"
 phases:
   requirement:
     status: approved
@@ -68,13 +68,21 @@ phases:
     reopened: false
     downstream_review_required: false
     blocking_reason:
-    assigned_ticket_id: TICKET-015
-    specialist_agent: BE_API_SPEC
+    assigned_ticket_id: TICKET-016
+    specialist_agent: INFRA
     ticket_status: DEV_DONE
-    story_commit: fdf601167d09a4d7198e24fd446d7bdcb692d215
-    story_pr_number: 2
-    evidence: .ai-sdlc/artifacts/development/requirement-004/TICKET-015-evidence.md
-    last_event_at: "2026-12-20T10:55:25Z"
+    story_commit: f3346f82b40929486f4c8f5c86b95a554e0f1490
+    story_pr_number: 5
+    story_pr_state: MERGED
+    story_merge_commit: a98cab7c0fed274f387d1b6721c2ebb535fa198d
+    story_merge_timestamp: "2026-12-20T11:28:14Z"
+    story_merge_url: https://github.com/sdeshmukh20/gx-infra/pull/5
+    deployed_artifact:
+    deployed_resource:
+    deployment_confirmation:
+    evidence_commit:
+    evidence: .ai-sdlc/artifacts/development/requirement-004/TICKET-016-evidence.md
+    last_event_at: "2026-12-20T11:09:51Z"
   deployment:
     status: deployed
     ticket_id: TICKET-013
@@ -257,6 +265,11 @@ clarifications:
     question: What balance, status, and active/frozen values apply to a newly created account, and how do they interact with approved requirement-003 account freeze decisions?
     status: resolved
     resolution: New accounts start with INR 10000 and active status, preserving the approved requirement-003 account policy.
+  - id: Q-004-008
+    requirement_id: requirement-004
+    question: What approved external local secret or process-environment values should resolve GX_BANKING_DB_ROOT_PASSWORD, GX_BANKING_DB_USERNAME, and GX_BANKING_DB_PASSWORD for TICKET-016 deployment?
+    status: unresolved
+    resolution:
 failure_events:
   - event: ticket-006-build-blocked
     requirement_id: requirement-001
@@ -782,3 +795,12 @@ approval_events:
     specialist_agent: BE_API_SPEC
     epic_branch: feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries
     story_branch: story/TICKET-015-gx-account-beneficiary-contract
+  - event: ticket-016-deployment-blocked
+    requirement_id: requirement-004
+    ticket_id: TICKET-016
+    phase: deployment
+    occurred_at: "2026-12-20T11:29:27Z"
+    status: BLOCKED
+    reason: Banking MySQL initialization exited because the approved local .env resolved GX_BANKING_DB_USERNAME to the template placeholder and process environment secret variables were missing.
+    evidence: ".ai-sdlc/artifacts/development/requirement-004/TICKET-016-evidence.md"
+    resolution: Provide approved external secret/process-environment values, rerun scoped deployment, verify health, and then transition DEV_DONE to DEPLOYED.

@@ -25,6 +25,7 @@ compose:
     - gx-bank-ui
     - gx-mysql-keycloak
     - gx-identity-server
+    - gx-mysql-banking
   host_ports:
     frontend: 5173
     gateway: 8081
@@ -66,6 +67,11 @@ compose:
       host_port: 3307
       exposure: host
       source: "requirement-002 architecture-v3 approved; TICKET-010 deployment profile"
+    gx-mysql-banking:
+      container_port: 3306
+      host_port: null
+      exposure: compose-network
+      source: "requirement-004 architecture-v1 approved; TICKET-016 deployment profile"
 
 retention:
   stop_method: docker_compose_stop

@@ -25,7 +25,7 @@ tickets:
     parent_ticket:
     epic_id: TICKET-014
     repository: gx-api-account
-    status: BACKLOG
+    status: IN_PROGRESS
     owner_approval:
       status: approved
       approved_by: owner
@@ -43,7 +43,7 @@ tickets:
     parent_ticket: TICKET-014
     epic_id: TICKET-014
     repository: gx-lib-api-account
-    status: DEV_DONE
+    status: DEPLOYED
     assignment:
       specialist_agent: BE_API_SPEC
       epic_branch: feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries
@@ -58,6 +58,13 @@ tickets:
     evidence: .ai-sdlc/artifacts/development/requirement-004/TICKET-015-evidence.md
     commit: fdf601167d09a4d7198e24fd446d7bdcb692d215
     pr_number: 2
+    pr_state: MERGED
+    merge_commit: c617ec2da0716d26fc979b31023466e4e9dda2bd
+    head_branch: story/TICKET-015-gx-account-beneficiary-contract
+    base_epic_branch: feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries
+    merge_timestamp: "2026-12-20T11:05:32Z"
+    merge_url: https://github.com/sdeshmukh20/gx-lib-api-account/pull/2
+    evidence_commit: 151765eda2729a36e0807935d9dde977b1dde6e8
   - ticket_id: TICKET-016
     title: Provision Banking Database Infrastructure
     requirement_id: requirement-004
@@ -68,7 +75,11 @@ tickets:
     parent_ticket: TICKET-014
     epic_id: TICKET-014
     repository: gx-infra
-    status: BACKLOG
+    status: DEV_DONE
+    assignment:
+      specialist_agent: INFRA
+      epic_branch: feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries
+      story_branch: story/TICKET-016-bank-db
     owner_approval:
       status: approved
       approved_by: owner
@@ -76,6 +87,15 @@ tickets:
       is_label: false
     tdd_ids: [TDD-003]
     artifact: .ai-sdlc/artifacts/tickets/requirement-004/tickets/TICKET-016.md
+    evidence: .ai-sdlc/artifacts/development/requirement-004/TICKET-016-evidence.md
+    commit: f3346f82b40929486f4c8f5c86b95a554e0f1490
+    pr_number: 5
+    pr_state: MERGED
+    merge_commit: a98cab7c0fed274f387d1b6721c2ebb535fa198d
+    head_branch: story/TICKET-016-bank-db
+    base_epic_branch: feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries
+    merge_timestamp: "2026-12-20T11:28:14Z"
+    merge_url: https://github.com/sdeshmukh20/gx-infra/pull/5
   - ticket_id: TICKET-017
     title: Reconcile Identity Roles and Banking Bootstrap Subjects
     requirement_id: requirement-004
