@@ -10,11 +10,8 @@
 - Parent Ticket: none
 - Epic: TICKET-014
 - Repository/Target: gx-api-account
-- Status: APPROVED
+- Status: IN_PROGRESS
 - Owner Approval:
-  - Status: approved
-  - Approved By: owner
-  - Approved At: 2026-12-20T09:19:45Z
 
 ## Requirement Traceability
 

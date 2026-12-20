@@ -10,24 +10,37 @@
 - Parent Ticket: TICKET-014
 - Epic: TICKET-014
 - Repository/Target: gx-identity-server
-- Status: APPROVED
+- Status: DEPLOYED
 - Owner Approval:
   - Status: approved
   - Approved By: owner
   - Approved At: 2026-12-20T09:25:01Z
   - Is Label: false
+- Owner Deployment Confirmation:
+  - Status: approved
+  - Approved By: owner
+  - Confirmed At: 2026-12-20T12:18:13Z
+  - Scope: gx-identity-server:ticket-017 running and healthy; gxbank issuer discovery successful
+- Assignment:
+  - Specialist Agent: IDENTITY
+  - Epic Branch: feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries
+  - Story Branch: story/TICKET-017-identity-banking-bootstrap
 
 ## Requirement Traceability
+
 - Requirement IDs: requirement-004
 - Architecture decisions: architecture-v1 overview, backend, infra, and frontend sections
 - Contract impact artifact: `.ai-sdlc/artifacts/architecture/requirements/requirement-004/architecture-v1/api-contract-impact.yaml`
 - Contract artifact and version: none; role/bootstrap reconciliation is identity scope
 
 ## Description
+
 Reconcile exactly one mutually exclusive `ADMIN` or `CUSTOMER` realm role and stable customer subject identities for requirement-004 banking seed and authorization behavior, preserving `gxbank`/`gxweb` and PKCE.
 
 ## Scope
+
 ### In Scope
+
 - Realm role representation ensuring one authoritative role per identity.
 - Synthetic ADMIN and three CUSTOMER identities/users for demo/local bootstrap reconciliation.
 - Stable Keycloak subject IDs or stable reconciled customer keys; never mutable usernames/display names.
@@ -35,18 +48,21 @@ Reconcile exactly one mutually exclusive `ADMIN` or `CUSTOMER` realm role and st
 - Identity reconciliation tests for role transitions, conflicting role rejection, and token claim shape.
 
 ### Out of Scope
+
 - Banking JPA, Liquibase, accounts, beneficiaries, or audit implementation.
 - Public OpenAPI operations or reusable banking schemas.
 - Gateway route implementation, frontend screen implementation, or banking persistence.
 - Realm credentials or real personal data in Git.
 
 ## API and Contract Details
+
 - Operation ID: not-applicable
 - Method: not-applicable
 - Path: not-applicable
 - Shared component impact: none
 
 ## Implementation Tasks
+
 - [ ] Ensure realm `gxbank` exposes exactly one role state (`ADMIN` or `CUSTOMER`) for each synthetic identity.
 - [ ] Configure public client `gxweb` role claims without changing the approved PKCE/redirect baseline.
 - [ ] Provide stable subject/key reconciliation inputs for backend seed/bootstrap scope.
@@ -54,12 +70,14 @@ Reconcile exactly one mutually exclusive `ADMIN` or `CUSTOMER` realm role and st
 - [ ] Add synthetic test identities and reversible cleanup, never real credentials or personal data.
 
 ## Prerequisites
+
 - TICKET-014 and TDD-001 approved.
 - TICKET-010/requirement-002 identity runtime remains DEPLOYED or independently available for issuer/JWK verification.
 - Exact Keycloak `26.0.5`, Tailwind `3.4.17`, realm `gxbank`, client `gxweb`, and MySQL `8.0.44` constraints remain authoritative.
 - `gx-identity-server` on `main` and clean before development.
 
 ## Configuration or Test Data
+
 - Target: realm JSON, role mappers, synthetic demo/local reconciliation configuration, and identity tests.
 - Authentication: Authorization Code Flow with PKCE; synthetic identities/tokens only.
 - Seed: one ADMIN, three CUSTOMER identities/users, stable subject IDs/customer reconciliation keys.
@@ -67,6 +85,7 @@ Reconcile exactly one mutually exclusive `ADMIN` or `CUSTOMER` realm role and st
 - Secrets: no realm secrets, private keys, bearer tokens, passwords, or personal data.
 
 ## Dependencies
+
 - Blocking ticket IDs:
   - TICKET-010 relationship BLOCKS, required state DEPLOYED, affected TICKET-017
 - Enables:
@@ -76,6 +95,7 @@ Reconcile exactly one mutually exclusive `ADMIN` or `CUSTOMER` realm role and st
 - Repository dependency cycle: acyclic.
 
 ## Acceptance Criteria
+
 - [ ] TICKET-017 is a direct Story child of TICKET-014 and targets only `gx-identity-server`.
 - [ ] Each synthetic identity has exactly one of `ADMIN` or `CUSTOMER`; conflicting roles are prevented or reconciled atomically.
 - [ ] Realm/client remains `gxbank`/`gxweb`; PKCE and approved issuer behavior remain unchanged.
@@ -84,6 +104,7 @@ Reconcile exactly one mutually exclusive `ADMIN` or `CUSTOMER` realm role and st
 - [ ] TDD-004 maps exactly to TICKET-017.
 
 ## Verification
+
 - Build command: approved identity build, Maven/npm/test commands for `gx-identity-server` after approval.
 - Test command: realm JSON validation and synthetic browser/token role-claim tests.
 - Deployment/health command: identity deployment and issuer/JWK activation through separate deployment lifecycle.
@@ -92,6 +113,7 @@ Reconcile exactly one mutually exclusive `ADMIN` or `CUSTOMER` realm role and st
 - Negative and rollback: simultaneous roles, stale role claims, username mutation, wrong issuer/client, secret leakage, and reconciliation failure.
 
 ## Definition of Done
+
 - [ ] Exactly one role representation is complete.
 - [ ] Synthetic identities and stable reconciliation keys are complete.
 - [ ] Realm/client/PKCE compatibility passes or is blocked with evidence.
@@ -99,5 +121,6 @@ Reconcile exactly one mutually exclusive `ADMIN` or `CUSTOMER` realm role and st
 - [ ] Traceability and TDD mapping are complete.
 
 ## TDD Mapping
+
 - TDD ID: TDD-004
 - TDD artifact: `.ai-sdlc/artifacts/tickets/requirement-004/tdds/TDD-004.md`

@@ -32,18 +32,18 @@ The architecture is additive to approved requirements 002 and 003. It does not s
 
 ## Requirements Traceability
 
-| Requirement | Architecture Decision | Component Evidence |
-| --- | --- | --- |
-| FR-001/C-004-011 | ADMIN and CUSTOMER are mutually exclusive authorization roles; an ADMIN identity is not a customer account owner. | `backend.md`, `frontend.md` |
-| FR-002/C-004-001 | An authenticated ADMIN may create and assign an account for a registered or existing registered CUSTOMER. | `backend.md`, `api-contract-impact.yaml` |
-| FR-003 | CUSTOMER account reads are principal-bound and exclude accounts owned by another customer. | `backend.md`, `frontend.md` |
-| FR-004/C-004-008 | Authenticated CUSTOMER may add internal beneficiaries with beneficiary name, account holder name, account number, IFSC, and nickname. | `backend.md`, `frontend.md`, `api-contract-impact.yaml` |
-| FR-005 | CUSTOMER beneficiary reads are owner-bound and return only the authenticated customer's records. | `backend.md`, `frontend.md` |
-| FR-006/C-004-005/C-004-012 | Account and beneficiary scope is INR only; new accounts start active with INR 10000. | `backend.md`, `infra.md` |
-| C-004-003 | Account numbers are exactly 12 numeric digits and unique. | `backend.md`, `api-contract-impact.yaml` |
-| C-004-009/C-004-010 | Internal beneficiaries only; no external beneficiary, edit, delete, transfer, or payment behavior. | `overview.md`, `backend.md`, `frontend.md` |
-| NFR-001/NFR-002 | Gateway/backend authentication and service authorization enforce role and object ownership. | `backend.md` |
-| NFR-003 | Invalid, duplicate, unauthorized, and forbidden operations use sanitized stable errors and no data leakage. | `backend.md`, `frontend.md`, `api-contract-impact.yaml` |
+| Requirement                | Architecture Decision                                                                                                                 | Component Evidence                                      |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| FR-001/C-004-011           | ADMIN and CUSTOMER are mutually exclusive authorization roles; an ADMIN identity is not a customer account owner.                     | `backend.md`, `frontend.md`                             |
+| FR-002/C-004-001           | An authenticated ADMIN may create and assign an account for a registered or existing registered CUSTOMER.                             | `backend.md`, `api-contract-impact.yaml`                |
+| FR-003                     | CUSTOMER account reads are principal-bound and exclude accounts owned by another customer.                                            | `backend.md`, `frontend.md`                             |
+| FR-004/C-004-008           | Authenticated CUSTOMER may add internal beneficiaries with beneficiary name, account holder name, account number, IFSC, and nickname. | `backend.md`, `frontend.md`, `api-contract-impact.yaml` |
+| FR-005                     | CUSTOMER beneficiary reads are owner-bound and return only the authenticated customer's records.                                      | `backend.md`, `frontend.md`                             |
+| FR-006/C-004-005/C-004-012 | Account and beneficiary scope is INR only; new accounts start active with INR 10000.                                                  | `backend.md`, `infra.md`                                |
+| C-004-003                  | Account numbers are exactly 12 numeric digits and unique.                                                                             | `backend.md`, `api-contract-impact.yaml`                |
+| C-004-009/C-004-010        | Internal beneficiaries only; no external beneficiary, edit, delete, transfer, or payment behavior.                                    | `overview.md`, `backend.md`, `frontend.md`              |
+| NFR-001/NFR-002            | Gateway/backend authentication and service authorization enforce role and object ownership.                                           | `backend.md`                                            |
+| NFR-003                    | Invalid, duplicate, unauthorized, and forbidden operations use sanitized stable errors and no data leakage.                           | `backend.md`, `frontend.md`, `api-contract-impact.yaml` |
 
 ## Component Map
 

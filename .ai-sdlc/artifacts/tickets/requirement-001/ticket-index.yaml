@@ -16,7 +16,7 @@ tickets:
       - VALIDATION
     primary_label: BE_API_SPEC
     repository: gx-lib-api-account
-    status: CLOSED
+    status: BACKLOG
     tdd_ids:
       - TDD-001
     requirement_id: requirement-001
@@ -32,12 +32,7 @@ tickets:
     repository: gx-lib-api-account
     parent_ticket: TICKET-001
     epic_id: TICKET-001
-    status: CLOSED
-    qa_assignment_status: completed
-    qa_specialist: BE_API_SPEC_QA
-    qa_report: .ai-sdlc/artifacts/qa/requirement-001/TICKET-002-qa-report.md
-    qa_defect: DEF-TICKET-002-QA-001
-    qa_defect_status: closed
+    status: DEPLOYED
     assigned_specialist: BE_API_SPEC
     assigned_agent: be-api-spec-developer
     assignment_status: completed
@@ -57,7 +52,7 @@ tickets:
     repository: gx-api-account
     parent_ticket: TICKET-001
     epic_id: TICKET-001
-    status: CLOSED
+    status: QA_DONE
     qa_assignment_status: assigned
     qa_specialist: BE_QA
     qa_report: .ai-sdlc/artifacts/qa/requirement-001/TICKET-003-qa-report.md
@@ -82,7 +77,7 @@ tickets:
     repository: gx-gateway
     parent_ticket: TICKET-001
     epic_id: TICKET-001
-    status: CLOSED
+    status: QA_DONE
     qa_assignment_status: assigned
     qa_specialist: BE_QA
     qa_report: .ai-sdlc/artifacts/qa/requirement-001/TICKET-004-qa-report.md
@@ -105,13 +100,7 @@ tickets:
     repository: gx-bank-ui
     parent_ticket: TICKET-001
     epic_id: TICKET-001
-    status: CLOSED
-    qa_assignment_status: completed
-    qa_specialist: FE_QA
-    qa_result: owner_approved
-    qa_report: .ai-sdlc/artifacts/qa/requirement-001/TICKET-005-qa-report.md
-    qa_defect: DEF-TICKET-005-QA-001,DEF-TICKET-005-QA-002
-    qa_defect_status: closed
+    status: DEPLOYED
     assigned_specialist: FE
     assigned_agent: fe-developer
     assignment_status: completed
@@ -130,11 +119,7 @@ tickets:
     repository: gx-infra
     parent_ticket: TICKET-001
     epic_id: TICKET-001
-    status: CLOSED
-    qa_assignment_status: completed
-    qa_specialist: INFRA_QA
-    qa_result: owner_waived
-    qa_defect_status: waived_by_owner
+    status: DEPLOYED
     assigned_specialist: INFRA
     assigned_agent: infra-developer
     assignment_status: completed
@@ -153,11 +138,7 @@ tickets:
     repository: gx-infra
     parent_ticket: TICKET-001
     epic_id: TICKET-001
-    status: CLOSED
-    qa_assignment_status: completed
-    qa_specialist: INFRA_QA
-    qa_result: owner_waived
-    qa_defect_status: waived_by_owner
+    status: DEPLOYED
     assigned_specialist: INFRA
     assigned_agent: infra-developer
     assignment_status: completed

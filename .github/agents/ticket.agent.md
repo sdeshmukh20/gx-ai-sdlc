@@ -62,13 +62,10 @@ Use stable ticket IDs and preserve them across reopening or revision cycles.
 
 ## ID and Status Rules
 
-- Allocate Ticket IDs sequentially across the entire system as `TICKET-NNN`; scan every requirement Ticket index and Ticket artifact and use the highest existing numeric ID plus one.
-- Never reuse a Ticket ID from any other requirement or artifact.
+- Allocate ticket IDs sequentially by requirement as `TICKET-NNN`, where `NNN` starts at `001` and increases across Epic, Story, and Subtask artifacts.
 - Do not encode labels as hierarchy levels or add label prefixes to ticket IDs.
 - Record `hierarchy_level` and `labels` separately in the ticket and `ticket-index.yaml`.
 - Allocate TDD IDs sequentially by requirement as `TDD-NNN`, starting at `001`.
-- Record owner approval as the `owner_approval` attribute, never as a label or hierarchy level.
-- Owner approval changes the Ticket lifecycle status from `awaiting_approval` to `APPROVED`; it must record `approved_by: owner` and a UTC ISO 8601 `approved_at`.
 - Epic status: `BACKLOG`, `IN_PROGRESS`, `CLOSED`.
 - Story status: `BACKLOG`, `IN_PROGRESS`, `DEV_DONE`, `DEPLOYED`, `QA`, `QA_DONE`, `CLOSED`.
 - Subtask status: `BACKLOG`, `IN_PROGRESS`, `DEV_DONE`, `CLOSED`.
@@ -88,7 +85,12 @@ Use stable ticket IDs and preserve them across reopening or revision cycles.
 - Do not estimate effort or assign owners unless the workflow template or owner explicitly requires it.
 - Record requirement ID and architecture version explicitly on every ticket and TDD entry.
 - Every ticket references the correct parent and repository or configuration target according to the hierarchy and contract skills.
+- Config-only deployable tickets must include a repository-owned deployment manifest at `<repository>/deployments/TICKET-NNN.yaml` from `.ai-sdlc/templates/deployment-manifest.yaml`.
+- INFRA manifests own infrastructure services, topology, infrastructure properties, and infrastructure secret references only.
+- BE, FE, and Gateway manifests own only their consumer service, component image, self-service properties, and self-service secret references.
 - INFRA tickets must not build or activate application images from dependent repositories.
+- Secret values are prohibited in tickets, TDDs, manifests, and evidence; manifests may contain only secret references.
+- A manifest must match the Ticket ID, owner repository, primary component label, compose profile, and reviewed repository commit.
 
 ## Execution Rules
 
@@ -132,10 +134,9 @@ Use stable ticket IDs and preserve them across reopening or revision cycles.
 ## Hierarchy and Labels
 
 - `hierarchy_level` is `EPIC`, `STORY`, or `SUBTASK`.
-- `labels` classify work: `BE`, `FE`, `GATEWAY`, `INFRA`, `IDENTITY`, `BE_API_SPEC`, `CONFIG`, `TEST-DATA`, `DOCUMENTATION`, or `VALIDATION`.
+- `labels` classify work: `BE`, `FE`, `GATEWAY`, `INFRA`, `BE_API_SPEC`, `CONFIG`, `TEST-DATA`, `DOCUMENTATION`, or `VALIDATION`.
 - Apply `BE_API_SPEC` only to tickets targeting `gx-lib-api-*` repositories or the API specification library ownership scope.
 - Remove `BE_API_SPEC` from backend, frontend, Gateway, infrastructure, and validation consumer tickets; retain their primary component label and `VALIDATION` where applicable.
-- `IDENTITY` labels are permitted only for `gx-identity-server` Tickets.
 - If repository and label conflict, stop and record a blocking clarification rather than inferring the repository or label.
 
 ## Status Evidence Rules

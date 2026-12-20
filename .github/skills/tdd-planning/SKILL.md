@@ -45,7 +45,6 @@ Create component TDD scope before ticket decomposition. The TDD converts approve
 - Architecture defines component boundaries and integration constraints.
 - Ticket scope must be limited to the approved TDD.
 - Enforce `ticket_agent_scope.tdd_policy` in `.ai-sdlc/config/workflow.yaml` for Ticket-to-TDD mapping and sequencing.
-- Identity scope must own `gx-identity-server`; it must not implement backend REST business logic or frontend application routes.
 
 ## Endpoint Curl Verification
 
@@ -80,7 +79,9 @@ RESPONSE=$(curl -sS -w '\n%{http_code}' -X GET "$BASE_URL/api/resource" \
 # Assert the final status and approved response fields before completing the test.
 ```
 
-## Compose Configuration Planning
+## Deployment Manifest Planning
 
-- INFRA scope owns `docker-compose.yml`, optional override, `.env.example`, and infrastructure secrets outside Git.
-- BE, FE, and Gateway scope owns only its Dockerfile and application runtime property consumption.
+- Every deployable component or INFRA TDD must declare `<repository>/deployments/TICKET-NNN.yaml` ownership.
+- INFRA scope must include infrastructure services/configuration only; no dependent application image build or activation.
+- BE, FE, and Gateway scope must include only the owning service image and self-service runtime configuration.
+- Secret values are prohibited; the manifest and TDD may reference approved secret IDs only.

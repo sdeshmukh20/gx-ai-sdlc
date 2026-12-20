@@ -75,14 +75,14 @@ Preserve the approved local Docker Compose topology and do not activate a new ru
 
 ## Service Port Table
 
-| Service | Container port | Host port | Exposure | Protocol | Approval/source status |
-| --- | ---: | ---: | --- | --- | --- |
-| `gx-api-account` | `8080` | null | Compose network only | HTTP | Current approved local runtime profile; requirement-004 adds no host change |
-| `gx-gateway` | `8081` | `8081` | Host and Compose network | HTTP | Current approved local runtime profile |
-| `gx-bank-ui` | `5173` | `5173` | Host and Compose network | HTTP | Current approved local runtime profile |
-| `gx-identity-server` | `8080` | `8180` | Host and Compose network | HTTP | Requirement-002 architecture-v3 approved and runtime profile TICKET-010 |
-| `gx-mysql-keycloak` | `3306` | `3307` | Host and Compose network | MySQL | Requirement-002 architecture-v3 approved and runtime profile TICKET-010 |
-| `gx-mysql-banking` (implementation detail) | `3306` | null | Compose network only | MySQL | Requirement-004 draft; no host publication; not active |
+| Service                                    | Container port | Host port | Exposure                 | Protocol | Approval/source status                                                      |
+| ------------------------------------------ | -------------: | --------: | ------------------------ | -------- | --------------------------------------------------------------------------- |
+| `gx-api-account`                           |         `8080` |      null | Compose network only     | HTTP     | Current approved local runtime profile; requirement-004 adds no host change |
+| `gx-gateway`                               |         `8081` |    `8081` | Host and Compose network | HTTP     | Current approved local runtime profile                                      |
+| `gx-bank-ui`                               |         `5173` |    `5173` | Host and Compose network | HTTP     | Current approved local runtime profile                                      |
+| `gx-identity-server`                       |         `8080` |    `8180` | Host and Compose network | HTTP     | Requirement-002 architecture-v3 approved and runtime profile TICKET-010     |
+| `gx-mysql-keycloak`                        |         `3306` |    `3307` | Host and Compose network | MySQL    | Requirement-002 architecture-v3 approved and runtime profile TICKET-010     |
+| `gx-mysql-banking` (implementation detail) |         `3306` |      null | Compose network only     | MySQL    | Requirement-004 draft; no host publication; not active                      |
 
 No port outside this table may be invented or activated during architecture-v1.
 

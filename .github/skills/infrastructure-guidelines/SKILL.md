@@ -39,12 +39,8 @@ grafana/
 ## Runtime and Ports
 
 - Read runtime, Docker image, database, and tool values from `.ai-sdlc/config/constraints.yaml`.
-- Read the active profile and centralized service-port authority from `.ai-sdlc/config/local-runtime.yaml`.
-- Read requirement-specific container ports, host ports, exposure, and service topology from the approved architecture.
-- Every deployed Compose service must have an explicit port decision in the architecture and runtime table: container port, host port or null, exposure, and source status.
-- Publish only browser-facing approved services. Databases and application backends remain Compose-network-only unless the approved architecture explicitly publishes a host port.
-- Do not duplicate or invent runtime versions or port values outside the centralized catalogs and approved architecture.
-- Proposed architecture ports are not active until architecture approval and runtime-profile activation.
+- Read requirement-specific host ports and service topology from the approved architecture.
+- Do not duplicate runtime or port values in this guideline.
 
 ## Java Runtime
 
@@ -72,7 +68,7 @@ INFRA deployment records:
 - Merged INFRA commit.
 - Owner confirmation.
 
-The owning BE/FE/Gateway component activates runtime properties in its application image. INFRA verifies infrastructure scope; component deployment verifies application consumption and downstream connectivity.
+The owning BE/FE/Gateway deployment manifest and component deployment activate the property in the application image. INFRA verifies infrastructure scope; the owning component deployment verifies application consumption and downstream connectivity.
 
 ## Observability
 
@@ -121,3 +117,10 @@ Never log `.env` values, private keys, credentials, tokens, or secrets. Grafana,
 
 - Docker operations must use the approved `docker_context` from the constraint catalog.
 - The Colima context uses Engine `27.4.0`; Docker Desktop contexts or other engines are not substitutes.
+
+## Deployment Manifest Ownership
+
+- Each deployable INFRA Ticket must include `<repository>/deployments/TICKET-NNN.yaml` in the INFRA PR.
+- The INFRA manifest owns infrastructure services, topology, infrastructure properties, and infrastructure secret references.
+- The INFRA manifest must not build or activate application images owned by BE, FE, or Gateway repositories.
+- The INFRA PR deploys its own infrastructure manifest only; component manifests are deployed by their respective component Tickets.

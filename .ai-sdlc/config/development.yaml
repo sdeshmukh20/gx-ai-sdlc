@@ -22,15 +22,13 @@ execution:
       FE_QA,
       INFRA_QA,
       LOCAL_DOCKER,
-      IDENTITY,
-      IDENTITY_QA,
     ]
   active_ticket_limit: 1
   ticket_selection:
     eligible_status: BACKLOG
     blocking_dependency_status: satisfied
     ticket_must_have_single_primary_component_label: true
-  lock_rule: Only one agent and one ticket may use the local environment at a time. Development specialists and QA specialists, including BE_API_SPEC_QA, BE_QA, FE_QA, INFRA_QA, and IDENTITY_QA, must not run concurrently.
+  lock_rule: Only one agent and one ticket may use the local environment at a time. Development specialists and QA specialists, including BE_API_SPEC_QA, BE_QA, FE_QA, and INFRA_QA, must not run concurrently.
   no_ticket_action: Stop and report that no eligible ticket is available.
   dependency_authority: .ai-sdlc/artifacts/tickets/requirement-NNN/ticket-index.yaml
   dependency_check: Resolve blocking dependencies from the requirement ticket-index.yaml before changing ticket status or starting work.
@@ -69,17 +67,11 @@ agents:
   INFRA_QA:
     repository_pattern: gx-infra
     guideline: .github/skills/qa-guidelines/SKILL.md
-  IDENTITY_QA:
-    repository_pattern: gx-identity-server
-    guideline: .github/skills/qa-guidelines/SKILL.md
   LOCAL_DOCKER:
     agent: local-docker-agent
     guideline: .github/skills/local-docker-lifecycle/SKILL.md
     runtime_config: .ai-sdlc/config/local-runtime.yaml
     runtime_state: .ai-sdlc/state/local-runtime-state.yaml
-  IDENTITY:
-    repository_pattern: gx-identity-server
-    guideline: .github/skills/identity-guidelines/SKILL.md
 
 shared_guidelines:
   registry: .ai-sdlc/config/guideline-registry.yaml
@@ -92,7 +84,7 @@ shared_guidelines:
 
 label_assignment:
   rule: Assign a Story to exactly one specialist from its one primary component label.
-  allowed_primary_labels: [BE_API_SPEC, BE, FE, INFRA, IDENTITY, GATEWAY]
+  allowed_primary_labels: [BE_API_SPEC, BE, FE, INFRA, GATEWAY]
   GATEWAY_owner: BE
   multiple_labels: Escalate if a Story cannot be assigned to exactly one specialist; do not split scope implicitly.
 
@@ -162,6 +154,7 @@ local_deployment:
     purpose: Infrastructure Story may prepare topology and configuration bindings without starting or restarting application containers.
     property_binding_rule: "An approved property binding is infrastructure metadata; the owning application image activates its value only during its component deployment."
     infra_must_not_start_application_containers: true
+    application_config_requires_be_or_fe_manifest: true
   configuration_contract:
     authority: architecture and ticket-specific TDD
     ticket_index: .ai-sdlc/artifacts/tickets/requirement-NNN/ticket-index.yaml
@@ -176,6 +169,37 @@ local_deployment:
       - secret_ref_required
     infra_creation_rule: Create an INFRA Story only when approved architecture/TDD introduces a Compose, service, database, volume, network, health, secret, or environment-property change.
     no_inferred_ticket_id_rule: Ticket IDs are allocated sequentially from the requirement ticket allocator; no future plan may infer or reuse an ID from another requirement.
+  deployment_manifest:
+    template: .ai-sdlc/templates/deployment-manifest.yaml
+    repository_convention: "<repository>/deployments/TICKET-NNN.yaml"
+    ownership:
+      INFRA: gx-infra
+      BE: gx-api-* | gx-gateway
+      FE: gx-bank-ui
+    envelope:
+      - schema_version
+      - ticket_id
+      - environment
+      - compose_profile
+      - repository
+      - owner_label
+      - deployment_type
+      - consumer_service
+      - services
+      - image
+      - properties
+      - secret_refs
+      - infra_dependencies
+      - owner_confirmation
+    secret_rule: Store secret references only; never actual secret values in manifests or evidence.
+    owner_value_rule: Non-secret values and secret references require owner-approved deployment input.
+    immutability: A manifest is immutable once deployment starts; configuration changes require a new manifest revision or approved reopen.
+    validation:
+      ticket_must_match: true
+      repository_must_match_ticket: true
+      compose_profile_must_match: true
+      owner_label_must_match_primary_label: true
+      manifest_must_be_in_reviewed_repository_commit: true
   method:
     build: Build the active backend repository image.
     start: Start only the active backend container through the Local Docker Agent with --service.
@@ -188,6 +212,7 @@ local_deployment:
     - endpoint verification result
     - container cleanup result
     - resolved redacted configuration hash
+    - configuration manifest path and ticket ID
 
 failure_handling:
   missing_repository: stop-and-ask
@@ -259,20 +284,6 @@ agent_scope:
       - ticket_artifacts
       - workflow_phase
       - lifecycle_catalog
-  release_notes_agent:
-    allowed_mutations:
-      - .ai-sdlc/artifacts/release-notes/requirement-NNN/**
-      - .ai-sdlc/artifacts/tickets/requirement-NNN/tickets/TICKET-NNN.md status_and_release_fields
-      - .ai-sdlc/artifacts/tickets/requirement-NNN/ticket-index.yaml closed_status_fields
-      - .ai-sdlc/state/workflow-state.yaml phases.release_notes
-    application_tag_mutations:
-      - create_annotated_tag_on_epic_feature_branch_head
-      - push_tag_after_explicit_owner_approval
-    forbidden_mutations:
-      - application_source_changes
-      - story_branch_tags
-      - epic_feature_branch_merge_to_main
-      - lifecycle_without_owner_release_approval
   read_only:
     - .ai-sdlc/artifacts/requirements/**
     - .ai-sdlc/artifacts/architecture/**
@@ -310,20 +321,6 @@ qa_handoff:
     - handoff_to_specialist_qa
     - stop_on_qa_completion_or_failure
 
-release_handoff:
-  controller: Release Notes Agent
-  coordinator_responsibilities:
-    - verify_release_phase_owner_approval
-    - verify_qa_phase_completion_and_eligible_story_status
-    - resolve_epic_feature_branches_for_affected_application_repositories
-    - verify_feature_branch_remote_heads_and_clean_worktrees
-    - generate_requirement_release_notes
-    - stop_for_owner_release_approval
-    - close_eligible_qa_done_stories_and_epic_after_owner_approval
-    - create_annotated_feature_branch_release_tags_after_owner_tag_approval
-    - push_release_tags_after_owner_push_approval
-    - stop_without_automatic_next_phase_handoff
-
 branch_handoff:
   epic_branch:
     create_from: main
@@ -344,7 +341,6 @@ pr_review:
     GATEWAY: BE PR Reviewer
     FE: FE PR Reviewer
     INFRA: INFRA PR Reviewer
-    IDENTITY: Identity PR Reviewer
   target: Epic feature branch
   approved_action: merge_story_pr_into_epic_feature_branch
   rejected_action: return_ticket_to_IN_PROGRESS
@@ -373,9 +369,6 @@ deployment_confirmation:
   infrastructure:
     scope: gx-infra
     confirmation: Docker_network_dependencies_and_cleanup_evidence_verified
-  identity:
-    scope: gx-identity-server
-    confirmation: custom image deployed, realm/theme import healthy, registration/login/PKCE/MySQL persistence verified
   evidence_required:
     - owner_confirmation_timestamp
     - deployment_result
@@ -403,28 +396,6 @@ docker_image_build:
     - endpoint_verification_result
     - container_cleanup_result
 
-identity_image_build:
-  applicable_primary_labels: [IDENTITY]
-  applicable_repository_patterns: [gx-identity-server]
-  base_image_source: quay.io/keycloak/keycloak:26.0.5
-  dockerfile_required: true
-  dockerfile_location: repository_root
-  build_context: repository_root
-  build_method: docker build
-  tailwind_build: npm run build
-  realm_import_scope: gx-identity-server realm JSON
-  tag_rule: gx-identity-server:<ticket-id>-<short-sha>
-  local_run_owner: Identity Developer
-  required_evidence:
-    - dockerfile_present
-    - tailwind_build_result
-    - realm_json_validation
-    - keycloak_custom_image_build_result
-    - registration_login_logout_result
-    - pkce_result
-    - mysql_persistence_result
-    - container_cleanup_result
-
 qa_execution:
   eligible_status: DEPLOYED
   active_ticket_limit: 1
@@ -441,7 +412,6 @@ qa_execution:
     GATEWAY: BE_QA
     FE: FE_QA
     INFRA: INFRA_QA
-    IDENTITY: IDENTITY_QA
   qa_report_template: .ai-sdlc/templates/qa-report.md
   qa_report_path: .ai-sdlc/artifacts/qa/requirement-NNN/TICKET-NNN-qa-report.md
   agent_may_modify_application_source: false
@@ -485,66 +455,3 @@ local_runtime_testing:
       qa_testing: centralized_runtime_required
   prohibited: Ad-hoc Docker run/start outside the Local Docker Agent; Docker startup must not change Ticket lifecycle status.
   owner: Local Docker Agent
-
-compose_authority:
-  compose_file: gx-infra/docker-compose.yml
-  compose_override: gx-infra/docker-compose.override.yml
-  env_example: gx-infra/.env.example
-  env_file: gx-infra/.env
-release_notes:
-  template: .ai-sdlc/templates/release-notes.md
-  artifact_path: .ai-sdlc/artifacts/release-notes/requirement-NNN/release-notes.md
-  owner_approval_required: true
-  eligibility:
-    qa_phase: completed
-    story_status: QA_DONE
-    epic_status: IN_PROGRESS
-  source:
-    branch_type: epic_feature_branch
-    branch_pattern: feature/TICKET-NNN-<epic-short-name>
-    forbidden_sources:
-      - story branch
-      - main by default
-  tag_policy:
-    create_tag: true
-    tag_type: annotated
-    tag_name_template: release/<requirement-id>/<epic-ticket-id>
-    target: epic_feature_branch_head
-    one_tag_per_affected_application_repository: true
-    existing_tag_action: stop_and_report
-    force_tag: false
-    owner_approval_for_creation: true
-    owner_approval_for_push: true
-  closure:
-    qa_done_story_transition: QA_DONE_to_CLOSED
-    epic_transition: IN_PROGRESS_to_CLOSED
-    epic_close_gate: all_required_children_closed
-  evidence_required:
-    - release_notes
-    - Ticket and PR merge evidence
-    - deployment evidence
-    - QA evidence
-    - feature branch heads
-    - tag name and target commit
-
-pr_merge_record:
-  mandatory: true
-  required_fields:
-    - pr_number
-    - merge_commit
-    - head_branch
-    - base_epic_branch
-    - merge_timestamp
-    - merge_url
-  missing_record_action: block_deployment_and_dependent_tickets
-deployment_gate:
-  source_status: DEV_DONE
-  target_status: DEPLOYED
-  required_evidence:
-    - pr_merge_record
-    - deployed_component_or_binding_proof
-    - redacted_configuration_hash
-    - health_or_activation_verification
-    - cleanup_or_retention_evidence
-    - owner_confirmation
-  owner_confirmation_required: true

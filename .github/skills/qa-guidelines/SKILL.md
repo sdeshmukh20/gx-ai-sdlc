@@ -57,7 +57,8 @@ Every report must include:
 - Endpoint status/payload/security/correlation
 - Docker health and container behavior
 - Upstream/failure behavior where applicable
-- Docker Compose environment values and required application properties are effective in the running application.
+- Deployment manifest matches the deployed image and Ticket.
+- Required non-secret properties are effective in the running application.
 - Secret references resolve without recording actual secret values.
 - Invalid or missing required configuration fails safely.
 - Required downstream credentials and connectivity are verified when a Ticket changes service use.
@@ -80,16 +81,6 @@ Every report must include:
 - INFRA property activation is binding-only; it does not start or restart consumer application containers.
 - INFRA QA verifies infrastructure scope only; application consumption belongs to the owning BE/FE/Gateway QA specialist.
 - Infrastructure service health is verified separately from component connectivity and datasource behavior.
-
-### IDENTITY
-
-- Keycloak exact base image and custom image build
-- Realm JSON syntax/import/reconciliation
-- Tailwind compiled theme assets
-- Registration, duplicate-email rejection, login/logout
-- PKCE authorization code flow
-- MySQL identity persistence and restart behavior
-- Identity health and browser routes
 
 ## Defect Handling
 

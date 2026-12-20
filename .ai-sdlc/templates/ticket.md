@@ -5,17 +5,12 @@
 - Requirement ID:
 - Architecture Version:
 - Hierarchy Level: EPIC | STORY | SUBTASK
-- Labels: BE | FE | GATEWAY | INFRA | IDENTITY | BE_API_SPEC | CONFIG | TEST-DATA | DOCUMENTATION | VALIDATION
+- Labels: BE | FE | GATEWAY | INFRA | BE_API_SPEC | CONFIG | TEST-DATA | DOCUMENTATION | VALIDATION
 - Primary Label:
 - Parent Ticket:
 - Epic:
 - Repository/Target:
 - Status: BACKLOG
-- Owner Approval:
-  - Status: awaiting_owner_approval | approved | rejected
-  - Approved By:
-  - Approved At:
-  - Not a Label: true
 
 ## Requirement Traceability
 
@@ -82,6 +77,20 @@
 - Compose/service/network/volume/health change:
 - INFRA may deploy property binding: yes | no
 - INFRA must not start or restart application containers: yes | no
+
+### Deployment Manifest
+
+- Template: `.ai-sdlc/templates/deployment-manifest.yaml`
+- Repository convention: `<repository>/deployments/TICKET-NNN.yaml`
+- Manifest owner repository:
+- Manifest owner label: INFRA | BE | FE | GATEWAY | not-applicable
+- Deployment type: infra | component | not-applicable
+- Consumer service:
+- Infrastructure dependencies:
+- Component image: required | not-applicable
+- Secret references only: yes
+- Owner confirmation: required | not-required
+- Manifest reviewed in Story PR: yes | not-applicable
 
 ## Dependencies
 

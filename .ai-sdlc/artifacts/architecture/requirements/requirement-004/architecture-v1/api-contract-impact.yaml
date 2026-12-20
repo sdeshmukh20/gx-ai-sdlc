@@ -3,7 +3,7 @@ requirement_id: requirement-004
 architecture_version: architecture-v1
 status: approved
 approved_by: owner
-approved_at: '2026-12-20T09:13:42Z'
+approved_at: "2026-12-20T09:13:42Z"
 
 contract:
   artifact: com.gx:gx-lib-api-account:<approved-version>

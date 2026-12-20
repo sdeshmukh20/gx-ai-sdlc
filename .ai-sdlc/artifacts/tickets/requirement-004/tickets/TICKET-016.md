@@ -10,9 +10,17 @@
 - Parent Ticket: TICKET-014
 - Epic: TICKET-014
 - Repository/Target: gx-infra
-- Status: DEV_DONE
+- Status: DEPLOYED
 - Owner Approval:
-  - Status: IN_PROGRESS
+  - Status: approved
+  - Approved By: owner
+  - Approved At: 2026-12-20T09:25:01Z
+  - Is Label: false
+- Owner Deployment Confirmation:
+  - Status: approved
+  - Approved By: owner
+  - Confirmed At: 2026-12-20T12:18:13Z
+  - Scope: gx-mysql-banking MySQL 8.0.44 running and healthy; gx_banking schema exists; no host port publication
 - Evidence: `.ai-sdlc/artifacts/development/requirement-004/TICKET-016-evidence.md`
 - PR: https://github.com/sdeshmukh20/gx-infra/pull/5
 - PR state: MERGED

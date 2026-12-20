@@ -10,7 +10,7 @@
 - Parent Ticket: TICKET-014
 - Epic: TICKET-014
 - Repository/Target: gx-lib-api-account
-- Status: DEV_DONE
+- Status: DEPLOYED
 - Owner Approval:
   - Status: approved
   - Approved By: owner
@@ -20,6 +20,13 @@
 - Commit: fdf601167d09a4d7198e24fd446d7bdcb692d215
 - Pull Request: https://github.com/sdeshmukh20/gx-lib-api-account/pull/2
 - Pull Request Number: 2
+- Pull Request State: MERGED
+- Merge Commit: c617ec2da0716d26fc979b31023466e4e9dda2bd
+- Source Branch: story/TICKET-015-gx-account-beneficiary-contract
+- Target Epic Branch: feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries
+- Merge Timestamp: 2026-12-20T11:05:32Z
+- Lifecycle: DEV_DONE -> DEPLOYED
+- Deployment Confirmation: owner-confirmed contract artifact availability
 
 ## Requirement Traceability
 

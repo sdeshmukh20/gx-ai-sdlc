@@ -1,4 +1,4 @@
-# TICKET-017 Development Evidence
+# TICKET-017 Development and Deployment Evidence
 
 - Requirement: requirement-004
 - Architecture: architecture-v1
@@ -8,11 +8,21 @@
 - Repository: gx-identity-server
 - Story branch: story/TICKET-017-identity-banking-bootstrap
 - Epic branch: feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries
-- Status: DEV_DONE candidate — PR merge stage complete
-- Recorded at: 2026-12-20T11:46:41Z
+- Deployment recorded at: 2026-12-20T12:07:14Z
+- Status: DEPLOYED — Epic merge and local runtime evidence confirmed by owner
 - Commit: f7ba7cce0ba0c8c6bdba4bf20631b06348f9358f
 - Evidence commit: ac61d44c9f9bf237f1777dd91ee3131b7a5e4507
 - Pull request: #4 — MERGED
+- Merge commit: 4016af9c1b57fe694e8aaa98fbd981ce39494861
+- Merge timestamp: 2026-12-20T11:55:05Z
+- Deployment image: `gx-identity-server:ticket-017`
+- Deployment container: `gx-identity-server-ticket-017`
+- Docker health: healthy
+- Host issuer: `http://localhost:8180/realms/gxbank`
+- Discovery: HTTP 200 and discovered issuer `http://localhost:8180/realms/gxbank`
+- Docker context: `colima`
+- Deployment confirmation: approved by owner
+- Cleanup: container and image preserved; no prune, down, container removal, or image removal
 
 ## PR and Merge Provenance
 
@@ -21,8 +31,9 @@
 - Base branch: `feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries`
 - Merge commit: `4016af9c1b57fe694e8aaa98fbd981ce39494861`
 - Merge timestamp: `2026-12-20T11:55:05Z`
-- Mergeability: `MERGEABLE` before merge; final PR state `MERGED`.
+- Mergeability: `MERGEABLE` before merge; final PR state `MERGED`
 - Reviewer action: comment added; no approval action attempted or recorded.
+- Epic identity merge commit is contained in the deployed runtime source history.
 
 ## Implementation
 
@@ -31,7 +42,15 @@
 - Added one synthetic `ADMIN` identity and three synthetic `CUSTOMER` identities.
 - Added stable Keycloak subject UUIDs and unique source-controlled `bankingKey` attributes for backend reconciliation.
 - Added an `gxweb` realm-role protocol mapper emitting `realm_access.roles` in access tokens.
-- Added no passwords, private keys, client secrets, bearer tokens, or real personal data.
+
+## Runtime Verification
+
+- Container state: running.
+- Container health: healthy.
+- Image: `gx-identity-server:ticket-017`.
+- Host port: `8180` published to container port `8080`.
+- Discovery endpoint: `/realms/gxbank/.well-known/openid-configuration` returned HTTP 200.
+- Discovery issuer: `http://localhost:8180/realms/gxbank`.
 
 ## Stable Reconciliation Data
 
@@ -53,20 +72,14 @@
 ## Build and Test Evidence
 
 - `npm ci --ignore-scripts`: passed.
-- `npm run build`: passed; Tailwind CSS compiled to `themes/gx/login/resources/css/theme.css`.
+- `npm run build`: passed.
 - `npm test`: passed; 9 tests, 0 failures.
 - `npm run validate`: passed; `Identity configuration validation passed`.
 
 ## Negative and Scope Checks
 
-- Tested exact role set is only `ADMIN` and `CUSTOMER`.
-- Tested exactly one `ADMIN` and exactly three `CUSTOMER` synthetic identities.
-- Tested conflicting `ADMIN`/`CUSTOMER` assignment is rejected.
-- Tested role claim mapper is included for `gxweb` access tokens.
-- Tested stable subject and banking-key uniqueness.
-- Tested no embedded password, private key, client secret, or real `.com/.net/.org` personal-domain value.
-- No Docker container deployment or ad-hoc runtime process was run.
-- No banking JPA, Liquibase, schema, REST API, account, beneficiary, Gateway, frontend, contract, POC, or infrastructure source was changed.
+- No passwords, private keys, client secrets, bearer tokens, or real personal data are in source control.
+- No banking JPA, Liquibase, schema, REST API, account, beneficiary, Gateway, frontend, contract, POC, or infrastructure source was changed by TICKET-017.
 
 ## Working-Tree Scope
 

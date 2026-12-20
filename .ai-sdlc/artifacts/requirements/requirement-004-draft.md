@@ -35,22 +35,22 @@ Enable secure role-based banking operations in which customers can view their ow
 
 ## Functional Requirements
 
-| ID | Requirement | Priority | Acceptance Criteria |
-| --- | ----------- | -------- | ------------------- |
-| FR-001 | A user must be assigned exactly one applicable role: ADMIN or CUSTOMER. | Must | Role assignment prevents simultaneous conflicting role state unless the owner approves a different role model. |
-| FR-002 | An ADMIN must be able to add an account for a selected user. | Must | An authenticated ADMIN can initiate account creation for an eligible user; customer users cannot create accounts for themselves or others. Account creation scope for existing versus newly registered users remains open for clarification. |
-| FR-003 | A CUSTOMER must be able to view accounts authorized to that customer. | Must | The customer receives only accounts owned or assigned to the authenticated customer and cannot view another customer's account. |
-| FR-004 | A CUSTOMER must be able to add a beneficiary. | Must | A beneficiary form/API accepts the owner-approved beneficiary fields and persists the beneficiary for the authenticated customer. Exact fields, validation, uniqueness, and internal/external scope remain open. |
-| FR-005 | A CUSTOMER must be able to view beneficiaries. | Must | The customer can retrieve only beneficiaries owned by that customer; cross-customer beneficiary access is denied. |
-| FR-006 | The bank must support INR only. | Must | Accounts and beneficiary/transfer operations expose INR and reject alternate currencies. |
+| ID     | Requirement                                                             | Priority | Acceptance Criteria                                                                                                                                                                                                                          |
+| ------ | ----------------------------------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| FR-001 | A user must be assigned exactly one applicable role: ADMIN or CUSTOMER. | Must     | Role assignment prevents simultaneous conflicting role state unless the owner approves a different role model.                                                                                                                               |
+| FR-002 | An ADMIN must be able to add an account for a selected user.            | Must     | An authenticated ADMIN can initiate account creation for an eligible user; customer users cannot create accounts for themselves or others. Account creation scope for existing versus newly registered users remains open for clarification. |
+| FR-003 | A CUSTOMER must be able to view accounts authorized to that customer.   | Must     | The customer receives only accounts owned or assigned to the authenticated customer and cannot view another customer's account.                                                                                                              |
+| FR-004 | A CUSTOMER must be able to add a beneficiary.                           | Must     | A beneficiary form/API accepts the owner-approved beneficiary fields and persists the beneficiary for the authenticated customer. Exact fields, validation, uniqueness, and internal/external scope remain open.                             |
+| FR-005 | A CUSTOMER must be able to view beneficiaries.                          | Must     | The customer can retrieve only beneficiaries owned by that customer; cross-customer beneficiary access is denied.                                                                                                                            |
+| FR-006 | The bank must support INR only.                                         | Must     | Accounts and beneficiary/transfer operations expose INR and reject alternate currencies.                                                                                                                                                     |
 
 ## Non-Functional Requirements
 
-| ID | Requirement | Priority | Acceptance Criteria |
-| --- | ----------- | -------- | ------------------- |
-| NFR-001 | Existing OIDC bearer authentication and role enforcement must remain secure. | Must | Protected account and beneficiary APIs require valid authentication and enforce ADMIN or CUSTOMER authorization. |
-| NFR-002 | Customer account and beneficiary queries must enforce object-level authorization. | Must | Direct identifier manipulation cannot expose another customer's accounts or beneficiaries. |
-| NFR-003 | Beneficiary and administrative operations must provide sanitized failures. | Must | Invalid, unauthorized, duplicate, or conflicting operations do not expose internal stack details or unrelated customer data. |
+| ID      | Requirement                                                                       | Priority | Acceptance Criteria                                                                                                          |
+| ------- | --------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| NFR-001 | Existing OIDC bearer authentication and role enforcement must remain secure.      | Must     | Protected account and beneficiary APIs require valid authentication and enforce ADMIN or CUSTOMER authorization.             |
+| NFR-002 | Customer account and beneficiary queries must enforce object-level authorization. | Must     | Direct identifier manipulation cannot expose another customer's accounts or beneficiaries.                                   |
+| NFR-003 | Beneficiary and administrative operations must provide sanitized failures.        | Must     | Invalid, unauthorized, duplicate, or conflicting operations do not expose internal stack details or unrelated customer data. |
 
 ## Actors and Roles
 
@@ -96,26 +96,26 @@ Enable secure role-based banking operations in which customers can view their ow
 
 ## Open Questions
 
-| ID | Question | Status | Resolution |
-| --- | -------- | ------ | ---------- |
+| ID   | Question                                         | Status   | Resolution                                                                               |
+| ---- | ------------------------------------------------ | -------- | ---------------------------------------------------------------------------------------- |
 | None | No unresolved requirement clarification remains. | resolved | Proceed with the owner-approved elicitation answers in the resolved clarification table. |
 
 ## Resolved Clarifications
 
-| ID | Question | Owner Answer | Applied To |
-| --- | -------- | ------------ | ---------- |
-| C-004-001 | What roles are requested? | The owner requests ADMIN and CUSTOMER roles. | Role scope. |
-| C-004-002 | Who should add accounts? | An ADMIN should add an account for a user. | FR-002. |
-| C-004-003 | What account visibility is requested? | A customer should view only authorized accounts. | FR-003. |
-| C-004-004 | What beneficiary operations are requested? | A customer should be able to add and view beneficiaries. | FR-004 and FR-005. |
-| C-004-005 | Which currency is supported? | INR is the only supported currency. | FR-006 and scope. |
-| C-004-006 | When may ADMIN account creation occur? | Both registration and later account creation for an existing registered CUSTOMER are in scope. | FR-002 and account lifecycle. |
-| C-004-007 | What exact account number format applies? | Use exactly 12 numeric digits. | Account creation and uniqueness. |
-| C-004-008 | What beneficiary fields are required? | Store beneficiary name, account holder name, account number, IFSC, and nickname. | Beneficiary add/view requirements. |
-| C-004-009 | Which beneficiary scope applies? | Beneficiaries are internal GX Bank beneficiaries only. No external bank beneficiary or transfer scope is included. | Beneficiary scope and out-of-scope decisions. |
-| C-004-010 | May beneficiaries be edited or deleted? | The MVP includes add and view only; edit and delete are excluded. | Beneficiary lifecycle scope. |
-| C-004-011 | How are roles assigned and may an ADMIN own customer accounts? | ADMIN and CUSTOMER remain mutually exclusive; an identity has only one role, and an Admin is separate from a customer account owner. | Role model and account ownership. |
-| C-004-012 | What initial account values apply? | A newly created account starts with INR 10000 and active status. | Account creation requirements. |
+| ID        | Question                                                       | Owner Answer                                                                                                                         | Applied To                                    |
+| --------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------- |
+| C-004-001 | What roles are requested?                                      | The owner requests ADMIN and CUSTOMER roles.                                                                                         | Role scope.                                   |
+| C-004-002 | Who should add accounts?                                       | An ADMIN should add an account for a user.                                                                                           | FR-002.                                       |
+| C-004-003 | What account visibility is requested?                          | A customer should view only authorized accounts.                                                                                     | FR-003.                                       |
+| C-004-004 | What beneficiary operations are requested?                     | A customer should be able to add and view beneficiaries.                                                                             | FR-004 and FR-005.                            |
+| C-004-005 | Which currency is supported?                                   | INR is the only supported currency.                                                                                                  | FR-006 and scope.                             |
+| C-004-006 | When may ADMIN account creation occur?                         | Both registration and later account creation for an existing registered CUSTOMER are in scope.                                       | FR-002 and account lifecycle.                 |
+| C-004-007 | What exact account number format applies?                      | Use exactly 12 numeric digits.                                                                                                       | Account creation and uniqueness.              |
+| C-004-008 | What beneficiary fields are required?                          | Store beneficiary name, account holder name, account number, IFSC, and nickname.                                                     | Beneficiary add/view requirements.            |
+| C-004-009 | Which beneficiary scope applies?                               | Beneficiaries are internal GX Bank beneficiaries only. No external bank beneficiary or transfer scope is included.                   | Beneficiary scope and out-of-scope decisions. |
+| C-004-010 | May beneficiaries be edited or deleted?                        | The MVP includes add and view only; edit and delete are excluded.                                                                    | Beneficiary lifecycle scope.                  |
+| C-004-011 | How are roles assigned and may an ADMIN own customer accounts? | ADMIN and CUSTOMER remain mutually exclusive; an identity has only one role, and an Admin is separate from a customer account owner. | Role model and account ownership.             |
+| C-004-012 | What initial account values apply?                             | A newly created account starts with INR 10000 and active status.                                                                     | Account creation requirements.                |
 
 ## Acceptance Summary
 

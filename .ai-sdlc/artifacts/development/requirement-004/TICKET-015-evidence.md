@@ -8,12 +8,19 @@
 - Repository: gx-lib-api-account
 - Story branch: story/TICKET-015-gx-account-beneficiary-contract
 - Epic branch: feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries
-- Status: DEV_DONE
+- Status: DEPLOYED
 - Recorded at: 2026-12-20T10:55:25Z
 - Commit: fdf601167d09a4d7198e24fd446d7bdcb692d215
+- Evidence Commit: 151765eda2729a36e0807935d9dde977b1dde6e8
 - Pull request: https://github.com/sdeshmukh20/gx-lib-api-account/pull/2
 - Pull request number: 2
-- Pull request state: OPEN
+- Pull request state: MERGED
+- Merge commit: c617ec2da0716d26fc979b31023466e4e9dda2bd
+- Source branch: story/TICKET-015-gx-account-beneficiary-contract
+- Target Epic branch: feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries
+- Merge timestamp: 2026-12-20T11:05:32Z
+- Lifecycle: DEV_DONE -> DEPLOYED
+- Deployment confirmation: owner-confirmed contract artifact availability
 
 ## Contract Artifact
 
@@ -54,8 +61,8 @@
 ## Scope and Repository State
 
 - Implementation and contract verification are complete on the assigned Story branch.
-- The implementation worktree contains the OpenAPI source, Maven configuration, README, examples, and contract tests.
-- No backend, Gateway, frontend, infrastructure, Docker, deployment, or QA work is included.
-- No remote Maven publication was performed.
-- The implementation is committed, pushed, and has Story PR #2 open against the Epic feature branch.
-- The ticket remains DEV_DONE and has not been merged, deployed, or sent to QA.
+- The implementation is committed and merged through Story PR #2 into the Epic feature branch.
+- The Epic branch contains merge commit `c617ec2da0716d26fc979b31023466e4e9dda2bd`.
+- TICKET-015 is `DEPLOYED` for contract artifact availability.
+- The contract coordinate `com.gx:gx-lib-api-account:1.0.0` is build-ready locally; remote Maven publication was not performed.
+- No backend, Gateway, frontend, infrastructure, Docker runtime activation, QA, Ticket closure, or release work is included.
