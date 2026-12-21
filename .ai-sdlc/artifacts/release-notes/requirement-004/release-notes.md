@@ -52,16 +52,16 @@ The release pass confirms Epic and hotfix PR merge provenance in all affected ap
 
 ## Ticket and PR Evidence
 
-| Ticket     | Repository            | Status      | Story Branch                                     | Epic Feature Branch                                              | PR             | Merge Commit                                                                        | QA Evidence             |
-| ---------- | --------------------- | ----------- | ------------------------------------------------ | ---------------------------------------------------------------- | -------------- | ----------------------------------------------------------------------------------- | ----------------------- |
-| TICKET-014 | gx-api-account        | IN_PROGRESS | N/A                                              | feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries | N/A            | N/A                                                                                 | Epic; no close approval |
-| TICKET-015 | gx-lib-api-account    | DEPLOYED    | story/TICKET-015-gx-account-beneficiary-contract | feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries | 2 and hotfix 3 | c617ec2da0716d26fc979b31023466e4e9dda2bd / 33d7af2245bba245c399309bba03061d28b9bd11 | No QA report            |
-| TICKET-016 | gx-infra              | DEPLOYED    | story/TICKET-016-bank-db                         | feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries | 5 and hotfix 6 | a98cab7c0fed274f387d1b6721c2ebb535fa198d / ffba5b5ad743c6677e0ef0763fab203b07c0403c | No QA report            |
-| TICKET-017 | gx-identity-server    | DEPLOYED    | story/TICKET-017-identity-banking-bootstrap      | feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries | 4              | 4016af9c1b57fe694e8aaa98fbd981ce39494861                                            | No QA report            |
-| TICKET-018 | gx-api-account        | DEPLOYED    | story/TICKET-018-banking-backend                 | feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries | 6 and hotfix 7 | 858dcf89ac1ea4b4f6ec7c4631f0969f18555f84 / 8885bfda1c4ad4636e79912d6e91e0757fddce86 | No QA report            |
-| TICKET-019 | gx-gateway            | DEPLOYED    | story/TICKET-019-banking-gateway                 | feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries | 5 and hotfix 6 | c2741c2069fed7aee08ebfd180104e46b1488b16 / 7d816ebba5fc9bb98cc154e4b7db1f4c9dc22cb  | No QA report            |
+| Ticket     | Repository            | Status      | Story Branch                                     | Epic Feature Branch                                              | PR             | Merge Commit                                                                        | QA Evidence                                         |
+| ---------- | --------------------- | ----------- | ------------------------------------------------ | ---------------------------------------------------------------- | -------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------- |
+| TICKET-014 | gx-api-account        | IN_PROGRESS | N/A                                              | feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries | N/A            | N/A                                                                                 | Epic; no close approval                             |
+| TICKET-015 | gx-lib-api-account    | DEPLOYED    | story/TICKET-015-gx-account-beneficiary-contract | feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries | 2 and hotfix 3 | c617ec2da0716d26fc979b31023466e4e9dda2bd / 33d7af2245bba245c399309bba03061d28b9bd11 | No QA report                                        |
+| TICKET-016 | gx-infra              | DEPLOYED    | story/TICKET-016-bank-db                         | feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries | 5 and hotfix 6 | a98cab7c0fed274f387d1b6721c2ebb535fa198d / ffba5b5ad743c6677e0ef0763fab203b07c0403c | No QA report                                        |
+| TICKET-017 | gx-identity-server    | DEPLOYED    | story/TICKET-017-identity-banking-bootstrap      | feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries | 4              | 4016af9c1b57fe694e8aaa98fbd981ce39494861                                            | No QA report                                        |
+| TICKET-018 | gx-api-account        | DEPLOYED    | story/TICKET-018-banking-backend                 | feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries | 6 and hotfix 7 | 858dcf89ac1ea4b4f6ec7c4631f0969f18555f84 / 8885bfda1c4ad4636e79912d6e91e0757fddce86 | No QA report                                        |
+| TICKET-019 | gx-gateway            | DEPLOYED    | story/TICKET-019-banking-gateway                 | feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries | 5 and hotfix 6 | c2741c2069fed7aee08ebfd180104e46b1488b16 / 7d816ebba5fc9bb98cc154e4b7db1f4c9dc22cb  | No QA report                                        |
 | TICKET-020 | gx-bank-ui            | CLOSED      | story/TICKET-020-banking-frontend                | feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries | 4 and hotfix 5 | 79415d5 / c8d287a812069ce3b90cdadc5d1c144321a2934b                                  | Owner-waived closure; implementation commit efb613a |
-| TICKET-021 | validation-target-set | CLOSED      | N/A                                              | feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries | N/A            | N/A                                                                                 | Owner-waived closure |
+| TICKET-021 | validation-target-set | CLOSED      | N/A                                              | feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries | N/A            | N/A                                                                                 | Owner-waived closure                                |
 
 ## Deployment Evidence
 
@@ -102,8 +102,8 @@ All displayed worktrees were clean and each local Epic branch was tracking the d
 | TICKET-017 | N/A        | No QA evidence        | None      | DEPLOYED; not closure candidate |
 | TICKET-018 | N/A        | No QA evidence        | None      | DEPLOYED; not closure candidate |
 | TICKET-019 | N/A        | No QA evidence        | None      | DEPLOYED; not closure candidate |
-| TICKET-020 | FE_QA      | Owner-waived closure | None      | CLOSED by explicit owner waiver |
-| TICKET-021 | N/A        | Owner-waived closure | None      | CLOSED by explicit owner waiver |
+| TICKET-020 | FE_QA      | Owner-waived closure  | None      | CLOSED by explicit owner waiver |
+| TICKET-021 | N/A        | Owner-waived closure  | None      | CLOSED by explicit owner waiver |
 
 ## Known Issues
 

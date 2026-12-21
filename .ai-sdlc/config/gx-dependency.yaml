@@ -178,3 +178,53 @@ requirements:
     cycle_check:
       result: acyclic
       validation_only_edges_excluded: true
+  requirement-005:
+    architecture_version: architecture-v1
+    status: draft_awaiting_architecture_approval
+    dependency_categories:
+      - contract_owner
+      - contract_consumer
+      - http_upstream_consumer
+      - validation_only
+    repositories:
+      gx-lib-api-account:
+        role: contract_owner
+        depends_on: []
+        validates: [gx-api-account, gx-bank-ui, gx-gateway]
+      gx-api-account:
+        role: contract_consumer
+        depends_on:
+          - repository: gx-lib-api-account
+            category: contract_consumer
+          - repository: gx-identity-server
+            category: http_upstream_consumer
+        validates: [gx-gateway, gx-bank-ui]
+      gx-gateway:
+        role: http_upstream_consumer
+        depends_on:
+          - repository: gx-api-account
+            category: http_upstream_consumer
+          - repository: gx-identity-server
+            category: http_upstream_consumer
+        validates: [gx-bank-ui]
+      gx-bank-ui:
+        role: contract_consumer
+        depends_on:
+          - repository: gx-lib-api-account
+            category: contract_consumer
+          - repository: gx-gateway
+            category: http_upstream_consumer
+          - repository: gx-identity-server
+            category: http_upstream_consumer
+        validates: []
+      gx-identity-server:
+        role: validation_only
+        depends_on: []
+        validates: [gx-api-account, gx-gateway, gx-bank-ui]
+      gx-infra:
+        role: validation_only
+        depends_on: []
+        validates: [gx-api-account, gx-gateway, gx-bank-ui, gx-identity-server]
+    cycle_check:
+      result: acyclic
+      validation_only_edges_excluded: true

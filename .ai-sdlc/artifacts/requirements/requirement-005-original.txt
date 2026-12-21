@@ -1,0 +1,5 @@
+new requirement:
+instead admin directly assign accounts to the user, admin should also select IFSC code for that account.
+for that admin should able to add IFSC code, view IFSC list, add IFSC.
+---
+admin should view the list of existing users(excluding pending users), the select one user out of them. then on user detail page there has to optin to add account and IFSC.

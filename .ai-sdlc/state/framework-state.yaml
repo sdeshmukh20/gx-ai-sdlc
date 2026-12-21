@@ -6,6 +6,19 @@ framework:
   current_step: step_10
   last_approved_step: step_5
 
+policy_changes:
+  - id: contract-git-history-evidence
+    status: approved
+    requested_by: owner
+    requested_at: "2026-12-21T13:22:17Z"
+    approved_by: owner
+    approved_at: "2026-12-21T13:24:08Z"
+    scope: Candidate evidence of existing application contract artifact versions from read-only Git history; catalog authority and owner approval remain required.
+    artifacts:
+      - .github/copilot-instructions.md
+      - .github/agents/solution-architect.agent.md
+      - .ai-sdlc/config/constraints.yaml
+
 steps:
   step_1:
     name: Propose and create the minimal directory structure
@@ -175,6 +188,11 @@ steps:
     approved_by: null
 
 approval_events:
+  - event: contract-git-history-evidence-approved
+    scope: existing_application_contract_artifact_versions_only
+    approved_by: owner
+    approved_at: "2026-12-21T13:24:08Z"
+    source: .ai-sdlc/config/constraints.yaml
   - event: step_1_approved
     step: step_1
     approved_by: owner

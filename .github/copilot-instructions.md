@@ -64,7 +64,9 @@ Natural-language requests such as the following are supported:
 - `.ai-sdlc/config/constraints.yaml` is the centralized, approved, single source of truth for runtime, framework, database, identity, Docker, tool, and package-manager constraints.
 - All SDLC agents must enforce the catalog's `authority.enforcement` and `authority.artifact_validation` policies.
 - Do not copy versions into requirement drafts, agent instructions, guidelines, architecture artifacts, tickets, or implementation files.
-- Never use test fixtures, prior architecture, Git history, repository source, POC files, chat context, or general defaults as version evidence.
+- Never use test fixtures, prior architecture, current working-tree source, POC files, chat context, or general defaults as version evidence.
+- For an existing application contract artifact only, read-only Git history may provide candidate evidence of a previously declared or tagged artifact version. Follow the catalog's `authority.contract_history_evidence` policy; Git evidence is not an approved constraint and must not override or change the catalog without explicit owner approval.
+- Git history is not version evidence for runtime, framework, database, identity, Docker, tool, or package-manager constraints.
 - Use exact values only; never infer, normalize, widen, upgrade, downgrade, or silently substitute versions.
 - Stop and record a blocking clarification or failure event for any catalog conflict. Do not create or approve a conflicting downstream artifact.
 

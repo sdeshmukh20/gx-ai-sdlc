@@ -3,44 +3,62 @@ schema_version: 1
 workflow:
   id: ai-sdlc-local
   status: in_progress
-  current_phase: release_notes
-  active_agent: release-notes-agent
-  last_completed_phase: qa
-  last_event_at: "2026-12-21T11:52:52Z"
+  current_phase: architecture
+  active_agent: solution-architect-agent
+  last_completed_phase: requirement
+  last_event_at: "2026-12-21T13:26:09Z"
 
 phases:
   requirement:
     status: approved
-    requirement_id: requirement-001
-    original_prompt: .ai-sdlc/artifacts/requirements/requirement-001-original.txt
-    refined_draft: .ai-sdlc/artifacts/requirements/requirement-001-draft.md
-    artifact_version: 1
-    started_at: "2026-12-13T15:22:41Z"
-    completed_at: "2026-12-13T16:39:22Z"
-    approved_at: "2026-12-13T16:39:22Z"
+    requirement_id: requirement-005
+    original_prompt: .ai-sdlc/artifacts/requirements/requirement-005-original.txt
+    refined_draft: .ai-sdlc/artifacts/requirements/requirement-005-draft.md
+    artifact_version: 5
+    started_at: "2026-12-21T12:09:51Z"
+    completed_at: "2026-12-21T12:30:49Z"
+    approved_at: "2026-12-21T12:33:04Z"
     approved_by: owner
     reopened: false
     downstream_review_required: false
     blocking_reason: null
 
   architecture:
-    status: approved
-    requirement_id: requirement-001
+    status: blocked
+    requirement_id: requirement-005
     artifact_version: 1
-    overview: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v1/overview.md
-    infra: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v1/infra.md
-    backend: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v1/backend.md
-    frontend: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v1/frontend.md
-    api_contract_impact: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v1/api-contract-impact.yaml
+    overview: .ai-sdlc/artifacts/architecture/requirements/requirement-005/architecture-v1/overview.md
+    infra: .ai-sdlc/artifacts/architecture/requirements/requirement-005/architecture-v1/infra.md
+    backend: .ai-sdlc/artifacts/architecture/requirements/requirement-005/architecture-v1/backend.md
+    frontend: .ai-sdlc/artifacts/architecture/requirements/requirement-005/architecture-v1/frontend.md
+    api_contract_impact: .ai-sdlc/artifacts/architecture/requirements/requirement-005/architecture-v1/api-contract-impact.yaml
     current_architecture: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v1
-    started_at: "2026-12-15T08:50:06Z"
-    completed_at: "2026-12-15T08:50:06Z"
-    approved_at: "2026-12-15T11:59:36Z"
-    approved_by: owner
+    started_at: "2026-12-21T12:45:02Z"
+    completed_at: null
+    approved_at: null
+    approved_by: null
     reopened: false
     downstream_review_required: false
-    blocking_reason: Architecture approved but not yet explicitly activated.
-    activated_at: "2026-12-15T12:30:11Z"
+    blocking_reason: Awaiting verification and approval of the current contract baseline and target release sequence for the breaking change (Q-016).
+    activated_at: null
+    previous_phase:
+      status: approved
+      requirement_id: requirement-001
+      artifact_version: 1
+      overview: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v1/overview.md
+      infra: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v1/infra.md
+      backend: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v1/backend.md
+      frontend: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v1/frontend.md
+      api_contract_impact: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v1/api-contract-impact.yaml
+      current_architecture: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v1
+      started_at: "2026-12-15T08:50:06Z"
+      completed_at: "2026-12-15T08:50:06Z"
+      approved_at: "2026-12-15T11:59:36Z"
+      approved_by: owner
+      reopened: false
+      downstream_review_required: false
+      blocking_reason: Architecture approved but not yet explicitly activated.
+      activated_at: "2026-12-15T12:30:11Z"
 
   tickets:
     status: approved
@@ -114,6 +132,72 @@ phases:
     blocking_reason: null
 
 clarifications:
+  - id: Q-017
+    requirement_id: requirement-005
+    phase: architecture
+    question: Should existing beneficiary APIs continue accepting and returning the existing eleven-character IFSC while new versioned APIs use four-character codes, or should the existing beneficiary APIs change as previously requested?
+    status: resolved
+    resolution: "Owner directed use of the four-character IFSC code everywhere, including existing beneficiary behavior; retaining eleven-character beneficiary API behavior is not requested. This is a breaking change and requires coordinated migration."
+  - id: Q-016
+    requirement_id: requirement-005
+    phase: architecture
+    question: What is the approved current contract artifact version, and is the selected target intended despite not being the first release in its major line?
+    status: open
+    resolution: null
+  - id: Q-014
+    requirement_id: requirement-005
+    phase: architecture
+    question: What exact contract artifact version is approved for the breaking account and beneficiary contract change, to be recorded through the constraints catalog authority?
+    status: resolved
+    resolution: "Owner selected the target value recorded in constraints.yaml under contracts.gx_lib_api_account.requirement_005_target_version. Baseline verification is tracked separately in Q-016."
+  - id: Q-015
+    requirement_id: requirement-005
+    phase: architecture
+    question: May the approved GX dependency tracker be updated with the Requirement 005 repository dependency and validation graph?
+    status: resolved
+    resolution: "Owner authorized updating the GX dependency tracker with the Requirement 005 draft repository dependency and validation graph."
+  - id: Q-012
+    requirement_id: requirement-005
+    phase: architecture
+    question: Should the new four-character account city code remain separate from the existing eleven-character beneficiary IFSC, or should beneficiary IFSC behavior change to use the new code?
+    status: resolved
+    resolution: "Beneficiary IFSC behavior should change to use the four-character code; beneficiary account number and IFSC must match a local Account record, with a corresponding beneficiary-table foreign constraint."
+  - id: Q-013
+    requirement_id: requirement-005
+    phase: architecture
+    question: May Requirement 005 be reopened to include four-character beneficiary IFSC, local account-number/IFSC validation, and the beneficiary-table foreign constraint?
+    status: resolved
+    resolution: "Owner declined to reopen Requirement 005 and explicitly instructed the Solution Architect to include the additional beneficiary scope in the architecture draft. This does not amend the approved requirement or approve the architecture."
+  - id: Q-006
+    requirement_id: requirement-005
+    question: Which non-pending users should be listed and eligible for a new account, and what details must the list and user detail page show?
+    status: resolved
+    resolution: "List customers only; no administrator should have a bank account. Exclude ID and subject ID from display; delegate remaining display-field choices to the future Solution Architecture draft."
+  - id: Q-007
+    requirement_id: requirement-005
+    question: What IFSC format, associated information, and duplicate handling are required when an administrator adds a code?
+    status: resolved
+    resolution: "Four uppercase alphabetic characters, example MUMB; city and state are required and duplicate codes are rejected. Delhi's state/union-territory representation is tracked in Q-011."
+  - id: Q-008
+    requirement_id: requirement-005
+    question: On the user detail page, must account creation select an existing IFSC only, or also support adding a new IFSC inline? Do existing account creation rules change?
+    status: resolved
+    resolution: "Select an existing IFSC from the IFSC code table; no inline addition. Account-creation rules change; details tracked in Q-009."
+  - id: Q-009
+    requirement_id: requirement-005
+    question: How should existing customer accounts be assigned an IFSC, and what account-creation rules change beyond mandatory IFSC selection?
+    status: resolved
+    resolution: "Create new accounts with an IFSC foreign key; assign existing accounts an IFSC randomly. Other existing account-creation rules remain unchanged."
+  - id: Q-010
+    requirement_id: requirement-005
+    question: Should codes for all Indian state capitals be prepopulated, or added by administrators, and who supplies the four-letter code for each city?
+    status: resolved
+    resolution: "Owner approved the proposed 20 city-code pairs listed in the Requirement 005 draft."
+  - id: Q-011
+    requirement_id: requirement-005
+    question: For Delhi, should the required state field accept a union-territory value?
+    status: resolved
+    resolution: "The required state field can accept a union-territory value for Delhi."
   - id: Q-001
     requirement_id: requirement-001
     question: Which dashboard route or page should display the message?
@@ -160,6 +244,28 @@ failure_events:
     evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-006-evidence.md
     resolution: Resolved by restoring Docker context colima with Engine 27.4.0; context constraint is now explicitly approved and cataloged.
 approval_events:
+  - event: requirement-005-contract-target-approved
+    requirement_id: requirement-005
+    phase: architecture
+    scope: contract_target_value_only
+    approved_by: owner
+    approved_at: "2026-12-21T13:16:06Z"
+    source: .ai-sdlc/config/constraints.yaml
+    note: Baseline and major-version compatibility remain unverified under Q-016.
+  - event: requirement-005-dependency-tracker-update-authorized
+    requirement_id: requirement-005
+    phase: architecture
+    scope: add_requirement_005_draft_dependency_graph
+    approved_by: owner
+    approved_at: "2026-12-21T13:08:35Z"
+    artifact: .ai-sdlc/config/gx-dependency.yaml
+  - event: requirement-005-approved
+    requirement_id: requirement-005
+    phase: requirement
+    approved_by: owner
+    approved_at: "2026-12-21T12:33:04Z"
+    artifact: .ai-sdlc/artifacts/requirements/requirement-005-draft.md
+    artifact_version: 5
   - event: requirement-004-ticket-020-021-owner-waiver-closure
     requirement_id: requirement-004
     scope: explicit_ticket_closure_waiver

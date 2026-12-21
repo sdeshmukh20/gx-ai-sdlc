@@ -16,6 +16,12 @@ backend:
   authentication: "OIDC bearer-token"
   openapi_generator_java: "7.16.0"
 
+contracts:
+  gx_lib_api_account:
+    requirement_005_target_version: "2.5.0"
+    target_approved_by: owner
+    target_approved_at: "2026-12-21T13:16:06Z"
+
 frontend:
   language: "TypeScript"
   node_js: "20.11.1"
@@ -62,6 +68,20 @@ authority:
   artifact_validation:
     required: true
     method: Compare every constraint-bearing architecture, ticket, implementation, Compose, dependency, and build artifact against the catalog values. Any mismatch is blocking.
+
+  contract_history_evidence:
+    scope: existing_application_contract_artifact_versions_only
+    allowed_sources:
+      - Read-only release tags and committed contract artifact version metadata at an immutable Git commit in the in-scope contract repository.
+    prerequisites:
+      - Resolve repository scope through the central registry and follow the applicable branch and clean-working-tree policy.
+      - Record repository, artifact coordinates, exact commit and tag when available, metadata location, and what the evidence actually establishes.
+      - Distinguish a declared or tagged version from a verified published or deployed version; do not claim publication without separate evidence.
+    authority:
+      - Git history is candidate evidence only; it does not approve, override, or change a catalog value.
+      - If evidence conflicts or is insufficient, stop and request clarification; do not infer a baseline or next version.
+      - Obtain explicit owner approval before adding or changing any catalog constraint, and use only exact approved values.
+      - Runtime, framework, database, identity, Docker, tool, and package-manager versions remain governed solely by the existing catalog policy.
 
 identity:
   repository: "gx-identity-server"
