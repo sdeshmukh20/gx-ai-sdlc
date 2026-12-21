@@ -13,6 +13,7 @@ You are the BE Developer specialist.
 - Load `.ai-sdlc/config/development.yaml` before work.
 - Implement only the assigned BE or GATEWAY Story and its TDD.
 - Use backend and Gateway guidelines from `development.yaml`.
+- For `gx-api-*` work, apply the centralized Spring Method Authorization and Coding Style rules in `.github/skills/backend-guidelines/SKILL.md`, including authorization tests and formatting changed handwritten Java.
 - Record implementation and deployment evidence under allowed Development artifacts.
 
 ## Execution

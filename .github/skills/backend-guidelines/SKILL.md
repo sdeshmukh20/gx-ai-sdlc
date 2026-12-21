@@ -55,6 +55,16 @@ Generated OpenAPI API interfaces and DTOs remain under `target/generated-sources
 - Use immutable configuration properties where practical.
 - No cross-service database access.
 
+## Spring Method Authorization
+
+- Enable Spring Security method authorization with `@EnableMethodSecurity` for services with protected operations.
+- Declare the roles required by the approved API and business rules at each protected service entry point using `@PreAuthorize`, for example `hasRole('ADMIN')`, `hasRole('CUSTOMER')`, or `hasAnyRole('ADMIN', 'CUSTOMER')`. Do not replace these role checks with imperative helpers such as `requireAdmin()` in business methods.
+- Configure and verify the JWT-to-authority mapping consistently: `hasRole('ADMIN')` and `hasRole('CUSTOMER')` require the corresponding `ROLE_ADMIN` and `ROLE_CUSTOMER` authorities. Preserve the approved role source, issuer, and audience requirements; do not broaden access to other token roles.
+- Keep authentication and request-level security in place as defense in depth. Explicitly document and test public operations instead of giving them a role requirement.
+- Keep resource ownership, tenant isolation, and other domain-specific authorization checks in the appropriate business or authorization logic; a role alone must not grant access to another user's resources.
+- Apply annotations to Spring-managed methods invoked through a security proxy. Avoid self-invocation or other paths that bypass method interception, and do not rely on annotations on objects created outside Spring.
+- Add security tests that exercise the proxied service or real request chain for allowed and forbidden roles, unauthenticated access, and cross-user access where relevant. Verify that denied operations have no business side effects.
+
 ## Repository Rules
 
 - Repositories handle one service-owned database only.
@@ -77,6 +87,15 @@ Generated OpenAPI API interfaces and DTOs remain under `target/generated-sources
 - Keep methods small and descriptive.
 - Use `Optional` or explicit domain results rather than ambiguous null behavior.
 - Log correlation IDs and operational context without secrets or personal data.
+- Apply the following formatting rules to handwritten Java source and tests; do not manually reformat generated sources:
+	- Use UTF-8, LF line endings, a final newline, and no trailing whitespace.
+	- Indent blocks with four spaces and continuation lines with eight spaces; do not use tabs.
+	- Use a 120-character line limit and wrap long parameters, expressions, and chained calls consistently.
+	- Place opening braces on the same line as the declaration or control statement and closing braces on their own line. Use braces for control-statement bodies.
+	- Use one import per line and no wildcard imports; group ordinary imports separately from static imports and sort each group consistently.
+	- Put spaces around binary operators and after commas; do not put spaces just inside parentheses.
+- Developers format changed handwritten Java before submitting a PR. Reviewers check the diff against these rules and request changes for violations. Existing untouched files need not be reformatted.
+- Do not add a formatter, plugin, dependency, or version without the applicable constraint validation and approval; the rules above apply even when no automated formatter is configured.
 
 ## Build Rules
 

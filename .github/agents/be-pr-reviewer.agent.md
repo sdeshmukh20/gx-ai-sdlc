@@ -18,6 +18,7 @@ You are the BE PR Reviewer.
 
 - Verify exact Ticket/TDD scope and repository ownership.
 - Verify Java/Spring build and test success.
+- For `gx-api-*` PRs, review Spring method authorization, role mapping and security tests, and changed handwritten Java formatting against the centralized Spring Method Authorization and Coding Style rules in `.github/skills/backend-guidelines/SKILL.md`; request changes for violations.
 - Verify generated contract compliance where applicable.
 - Verify public/protected security scope, correlation, health, and endpoint behavior.
 - Verify no frontend, infrastructure, database, or contract-publishing scope was silently added.
