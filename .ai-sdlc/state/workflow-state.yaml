@@ -4,9 +4,9 @@ workflow:
   id: ai-sdlc-local
   status: in_progress
   current_phase: architecture
-  active_agent: solution-architect-agent
-  last_completed_phase: requirement
-  last_event_at: "2026-12-21T13:26:09Z"
+  active_agent: null
+  last_completed_phase: architecture
+  last_event_at: "2026-12-21T13:50:55Z"
 
 phases:
   requirement:
@@ -24,23 +24,34 @@ phases:
     blocking_reason: null
 
   architecture:
-    status: blocked
+    status: approved
     requirement_id: requirement-005
-    artifact_version: 1
-    overview: .ai-sdlc/artifacts/architecture/requirements/requirement-005/architecture-v1/overview.md
-    infra: .ai-sdlc/artifacts/architecture/requirements/requirement-005/architecture-v1/infra.md
-    backend: .ai-sdlc/artifacts/architecture/requirements/requirement-005/architecture-v1/backend.md
-    frontend: .ai-sdlc/artifacts/architecture/requirements/requirement-005/architecture-v1/frontend.md
-    api_contract_impact: .ai-sdlc/artifacts/architecture/requirements/requirement-005/architecture-v1/api-contract-impact.yaml
+    artifact_version: 2
+    overview: .ai-sdlc/artifacts/architecture/requirements/requirement-005/architecture-v2/overview.md
+    infra: .ai-sdlc/artifacts/architecture/requirements/requirement-005/architecture-v2/infra.md
+    backend: .ai-sdlc/artifacts/architecture/requirements/requirement-005/architecture-v2/backend.md
+    frontend: .ai-sdlc/artifacts/architecture/requirements/requirement-005/architecture-v2/frontend.md
+    api_contract_impact: .ai-sdlc/artifacts/architecture/requirements/requirement-005/architecture-v2/api-contract-impact.yaml
     current_architecture: .ai-sdlc/artifacts/architecture/requirements/requirement-001/architecture-v1
-    started_at: "2026-12-21T12:45:02Z"
-    completed_at: null
-    approved_at: null
-    approved_by: null
-    reopened: false
-    downstream_review_required: false
-    blocking_reason: Awaiting verification and approval of the current contract baseline and target release sequence for the breaking change (Q-016).
+    started_at: "2026-12-21T13:48:34Z"
+    completed_at: "2026-12-21T13:49:10Z"
+    approved_at: "2026-12-21T13:50:55Z"
+    approved_by: owner
+    reopened: true
+    downstream_review_required: true
+    blocking_reason: null
     activated_at: null
+    supersedes_version: 1
+    preserved_approved_version:
+      status: approved
+      artifact_version: 1
+      overview: .ai-sdlc/artifacts/architecture/requirements/requirement-005/architecture-v1/overview.md
+      infra: .ai-sdlc/artifacts/architecture/requirements/requirement-005/architecture-v1/infra.md
+      backend: .ai-sdlc/artifacts/architecture/requirements/requirement-005/architecture-v1/backend.md
+      frontend: .ai-sdlc/artifacts/architecture/requirements/requirement-005/architecture-v1/frontend.md
+      api_contract_impact: .ai-sdlc/artifacts/architecture/requirements/requirement-005/architecture-v1/api-contract-impact.yaml
+      approved_at: "2026-12-21T13:42:53Z"
+      approved_by: owner
     previous_phase:
       status: approved
       requirement_id: requirement-001
@@ -141,9 +152,9 @@ clarifications:
   - id: Q-016
     requirement_id: requirement-005
     phase: architecture
-    question: What is the approved current contract artifact version, and is the selected target intended despite not being the first release in its major line?
-    status: open
-    resolution: null
+    question: What is the approved current contract artifact version, and what next-major target is approved for the breaking change?
+    status: resolved
+    resolution: "Read-only candidate evidence: gx-lib-api-account clean main HEAD e7fc59d71d15e0912b58d30395fe257b6f61d62f declares 1.0.0 in pom.xml. Immutable tag release/requirement-001/TICKET-001 points to commit 1f07583cfb99c074f766bba684565cea8b6efc91, whose POM also declares 1.0.0; tag object 4fdc288693738f6b58ee246f1922e95846453a76. Publication/deployment is unverified. Owner approved baseline 1.0.0 and next-major target 2.0.0; arbitrary 2.5.0 withdrawn. Values recorded in the constraints catalog."
   - id: Q-014
     requirement_id: requirement-005
     phase: architecture
@@ -244,6 +255,29 @@ failure_events:
     evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-006-evidence.md
     resolution: Resolved by restoring Docker context colima with Engine 27.4.0; context constraint is now explicitly approved and cataloged.
 approval_events:
+  - event: requirement-005-architecture-v2-approved
+    requirement_id: requirement-005
+    phase: architecture
+    artifact_version: 2
+    approved_by: owner
+    approved_at: "2026-12-21T13:50:55Z"
+    artifact: .ai-sdlc/artifacts/architecture/requirements/requirement-005/architecture-v2/overview.md
+    note: Architecture-current remains unchanged pending explicit activation.
+  - event: requirement-005-contract-baseline-and-target-approved
+    requirement_id: requirement-005
+    phase: architecture
+    scope: contract_baseline_1_0_0_and_next_major_target_2_0_0
+    approved_by: owner
+    approved_at: "2026-12-21T13:46:56Z"
+    source: .ai-sdlc/config/constraints.yaml
+    note: Candidate Git evidence does not establish publication or deployment.
+  - event: requirement-005-architecture-reopened
+    requirement_id: requirement-005
+    phase: architecture
+    scope: version_2_reconciled_contract_baseline_and_target
+    approved_by: owner
+    approved_at: "2026-12-21T13:46:56Z"
+    note: Preserve approved architecture-v1; do not activate architecture-current.
   - event: requirement-005-contract-target-approved
     requirement_id: requirement-005
     phase: architecture
@@ -264,8 +298,22 @@ approval_events:
     phase: requirement
     approved_by: owner
     approved_at: "2026-12-21T12:33:04Z"
-    artifact: .ai-sdlc/artifacts/requirements/requirement-005-draft.md
+    artifact: .ai-sdlc/artifacts/requirements/requirement-005-draft.md"
     artifact_version: 5
+  - event: requirement-005-architecture-approved
+    requirement_id: requirement-005
+    phase: architecture
+    approved_by: owner
+    approved_at: "2026-12-21T13:42:53Z"
+  - event: requirement-005-architecture-draft-approved
+    requirement_id: requirement-005
+    phase: architecture
+    scope: approve_existing_architecture_v1_draft
+    approved_by: owner
+    approved_at: "2026-12-21T13:42:53Z"
+    artifact: .ai-sdlc/artifacts/architecture/requirements/requirement-005/architecture-v1/overview.md
+    artifact_version: 1
+    note: Owner accepted candidate 1.0.0 baseline evidence and approved proceeding with the existing draft. Catalog target 2.5.0 remains exact; activation was not requested and remains pending.
   - event: requirement-004-ticket-020-021-owner-waiver-closure
     requirement_id: requirement-004
     scope: explicit_ticket_closure_waiver

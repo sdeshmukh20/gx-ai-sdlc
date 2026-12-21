@@ -2,7 +2,10 @@
 
 - Requirement ID: requirement-005
 - Architecture Version: architecture-v1
-- Status: draft — blocked on Q-016
+- Status: approved
+- Approved by: owner
+- Approved at: 2026-12-21T13:42:53Z
+- Activated at:
 - Inputs: approved Requirement 005 version 5; owner clarifications Q-012 and Q-013 in workflow state.
 
 ## Project Summary
@@ -35,7 +38,7 @@ The account and beneficiary API changes are breaking; see `api-contract-impact.y
 
 ## Dependency Compatibility
 
-The constraints catalog remains the only source for runtime and tool values. No additional framework is proposed. The official Spring Cloud release-train table associates the catalog's Cloud train with the catalog's Boot line: https://spring.io/projects/spring-cloud. That table reports the train as end-of-life; record this as an operational risk and do not silently upgrade. Exact Java, Maven and generator compatibility with the chosen contract artifact must be validated during the scoped implementation build. The owner-selected target contract version is in the constraints catalog; its compatibility with the current approved contract baseline remains unverified.
+The constraints catalog remains the only source for runtime and tool values. No additional framework is proposed. The official Spring Cloud release-train table associates the catalog's Cloud train with the catalog's Boot line: https://spring.io/projects/spring-cloud. That table reports the train as end-of-life; record this as an operational risk and do not silently upgrade. Exact Java, Maven and generator compatibility with the chosen contract artifact must be validated during the scoped implementation build. The owner-selected target contract version is in the constraints catalog; candidate Git history under `gx-lib-api-account` shows `main` clean at `e7fc59d71d15e0912b58d30395fe257b6f61d62f`, with tag `release/requirement-001/TICKET-001` peeling to `1f07583cfb99c074f766b684565cea8b6efc91` and the POM/OpenAPI metadata declaring `1.0.0`. This is candidate declared/tagged evidence only, not a verified published or approved baseline. The target `2.5.0` remains unapproved as a current-baseline or major-release-sequence decision and Git evidence does not change the constraints catalog.
 
 The current merged main baseline includes pending-user listing/detail, role assignment and My Profile operations in addition to account and beneficiary APIs. Preserve and regression-test these hotfix features; do not infer their absence from earlier architecture.
 
@@ -51,13 +54,13 @@ The current merged main baseline includes pending-user listing/detail, role assi
 ## Open Questions
 
 - Q-014 resolved: the owner selected an exact target contract version, recorded in the constraints catalog.
-- Q-016: The current approved contract version is absent from the constraints catalog, so the target cannot yet be verified as a major-version increase for the breaking change. The target also has a nonzero minor component and is not the first release of its major line; clarify the desired release sequence.
+- Q-016: Candidate evidence establishes only that the existing contract repository has a clean `main`, tag `release/requirement-001/TICKET-001`, and declared POM/OpenAPI versions of `1.0.0`. It does not verify publication/deployment or approve the baseline or target sequence. Owner confirmation is still required for the approved current contract baseline and whether catalog target `2.5.0` is the intended major-line release for this breaking change.
 - Q-015 resolved: the owner authorized adding the Requirement 005 draft dependency graph to the tracker. The graph remains subject to architecture approval.
 - Q-017 resolved: the owner directed four-character codes everywhere, including existing beneficiary behavior; existing clients require coordinated migration.
 - If migration finds orphan beneficiary rows, stop and obtain owner-directed remediation; do not infer permission to delete or alter them.
 
 ## Approval
 
-- Status: pending
-- Approved by:
-- Approved at:
+- Status: approved
+- Approved by: owner
+- Approved at: 2026-12-21T13:42:53Z

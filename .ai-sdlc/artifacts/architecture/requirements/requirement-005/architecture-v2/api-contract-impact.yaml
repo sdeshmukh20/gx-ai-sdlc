@@ -1,0 +1,170 @@
+schema_version: 1
+requirement_id: requirement-005
+architecture_version: architecture-v2
+status: approved
+
+contract:
+  artifact: com.gx:gx-lib-api-account
+  artifact_version: constraints_catalog.contracts.gx_lib_api_account.requirement_005_target_version
+  baseline_version: constraints_catalog.contracts.gx_lib_api_account.requirement_005_current_baseline_version
+  jar_resource: openapi/gx-api-account.yaml
+  change_type: breaking
+  semver_policy: owner_approved_next_major
+  migration_required: true
+
+new_operations:
+  - operation_id: listAdminIfscCodes
+    method: GET
+    path: /api/admin/ifsc-codes
+    artifact_version: constraints_catalog.contracts.gx_lib_api_account.requirement_005_target_version
+    affected_repositories: [gx-lib-api-account, gx-api-account, gx-gateway, gx-bank-ui]
+    compatibility: additive
+    required_ticket_scope: admin_code_list_contract_backend_gateway_and_frontend
+    authorization: ADMIN
+  - operation_id: createAdminIfscCode
+    method: POST
+    path: /api/admin/ifsc-codes
+    artifact_version: constraints_catalog.contracts.gx_lib_api_account.requirement_005_target_version
+    affected_repositories: [gx-lib-api-account, gx-api-account, gx-gateway, gx-bank-ui]
+    compatibility: additive
+    required_ticket_scope: admin_code_create_validation_uniqueness_and_frontend
+    authorization: ADMIN
+  - operation_id: listAdminCustomers
+    method: GET
+    path: /api/admin/customers
+    artifact_version: constraints_catalog.contracts.gx_lib_api_account.requirement_005_target_version
+    affected_repositories: [gx-lib-api-account, gx-api-account, gx-gateway, gx-bank-ui]
+    compatibility: additive
+    required_ticket_scope: non_pending_customer_list_and_identity_reconciliation
+    authorization: ADMIN
+  - operation_id: getAdminCustomer
+    method: GET
+    path: /api/admin/customers/{subjectId}
+    artifact_version: constraints_catalog.contracts.gx_lib_api_account.requirement_005_target_version
+    affected_repositories: [gx-lib-api-account, gx-api-account, gx-gateway, gx-bank-ui]
+    compatibility: additive
+    required_ticket_scope: customer_detail_and_create_account_navigation
+    authorization: ADMIN
+
+changed_operations:
+  - operation_id: createAccount
+    method: POST
+    path: /api/accounts
+    artifact_version: constraints_catalog.contracts.gx_lib_api_account.requirement_005_target_version
+    affected_repositories: [gx-lib-api-account, gx-api-account, gx-gateway, gx-bank-ui]
+    compatibility: breaking_required_request_field
+    required_ticket_scope: selected_customer_and_required_city_code
+  - operation_id: getCustomerAccounts
+    method: GET
+    path: /api/accounts
+    artifact_version: constraints_catalog.contracts.gx_lib_api_account.requirement_005_target_version
+    affected_repositories: [gx-lib-api-account, gx-api-account, gx-gateway, gx-bank-ui]
+    compatibility: response_schema_changed
+    required_ticket_scope: include_account_city_code_and_consumer_migration
+  - operation_id: addBeneficiary
+    method: POST
+    path: /api/beneficiaries
+    artifact_version: constraints_catalog.contracts.gx_lib_api_account.requirement_005_target_version
+    affected_repositories: [gx-lib-api-account, gx-api-account, gx-gateway, gx-bank-ui]
+    compatibility: breaking_ifsc_format_and_pair_validation
+    required_ticket_scope: four_character_code_and_local_account_pair_validation
+  - operation_id: getCustomerBeneficiaries
+    method: GET
+    path: /api/beneficiaries
+    artifact_version: constraints_catalog.contracts.gx_lib_api_account.requirement_005_target_version
+    affected_repositories: [gx-lib-api-account, gx-api-account, gx-gateway, gx-bank-ui]
+    compatibility: breaking_response_ifsc_format
+    required_ticket_scope: migrate_existing_beneficiary_response_consumers
+
+affected_shared_components:
+  - component: CreateAccountRequest
+    change: require_city_code_reference
+    consumed_by_operations: [createAccount]
+    reassessment_required_repositories: [gx-lib-api-account, gx-api-account, gx-bank-ui]
+    out_of_scope_repositories: []
+  - component: Account
+    change: add_city_code_reference
+    consumed_by_operations: [createAccount, getCustomerAccounts]
+    reassessment_required_repositories: [gx-lib-api-account, gx-api-account, gx-bank-ui]
+    out_of_scope_repositories: []
+  - component: CreateBeneficiaryRequest
+    change: replace_legacy_ifsc_with_four_character_city_code
+    consumed_by_operations: [addBeneficiary]
+    reassessment_required_repositories: [gx-lib-api-account, gx-api-account, gx-bank-ui]
+    out_of_scope_repositories: []
+  - component: Beneficiary
+    change: expose_four_character_city_code
+    consumed_by_operations: [addBeneficiary, getCustomerBeneficiaries]
+    reassessment_required_repositories: [gx-lib-api-account, gx-api-account, gx-bank-ui]
+    out_of_scope_repositories: []
+  - component: IfscCode
+    change: new_unique_four_character_city_and_state_schema
+    consumed_by_operations: [listAdminIfscCodes, createAdminIfscCode]
+    reassessment_required_repositories: [gx-lib-api-account, gx-api-account, gx-bank-ui]
+    out_of_scope_repositories: []
+  - component: AdminCustomer
+    change: new_non_pending_customer_list_and_detail_schema
+    consumed_by_operations: [listAdminCustomers, getAdminCustomer]
+    reassessment_required_repositories: [gx-lib-api-account, gx-api-account, gx-bank-ui]
+    out_of_scope_repositories: []
+
+impact_summary:
+  requires_contract_ticket: true
+  affected_repositories: [gx-lib-api-account, gx-api-account, gx-gateway, gx-bank-ui, gx-identity-server, gx-infra]
+  affected_downstream_endpoints:
+    - GET /api/admin/ifsc-codes
+    - POST /api/admin/ifsc-codes
+    - GET /api/admin/customers
+    - GET /api/admin/customers/{subjectId}
+    - POST /api/accounts
+    - GET /api/accounts
+    - POST /api/beneficiaries
+    - GET /api/beneficiaries
+  compatibility: breaking_coordinated_contract_and_database_migration
+  regression_scope: pending_users_role_assignment_my_profile_account_beneficiary_authentication_authorization_and_correlation
+
+rationale:
+  - The owner approved current baseline and next-major target; both exact values are sourced from the constraints catalog.
+  - Four-character code use everywhere, including existing beneficiary APIs, is intentionally breaking; no parallel eleven-character API is retained.
+  - Existing hotfix operations getPendingUsers, getPendingUser, assignUserRole and getMyProfile remain unchanged and require regression validation.
+  - Database migration must backfill code references and enforce account-number/code referential integrity without silently deleting data.
+
+repository_dependencies:
+  categories: [contract_owner, contract_consumer, http_upstream_consumer, validation_only]
+  repositories:
+    gx-lib-api-account:
+      role: contract_owner
+      depends_on: []
+      validates: [gx-api-account, gx-bank-ui, gx-gateway]
+    gx-api-account:
+      role: contract_consumer
+      depends_on:
+        - { repository: gx-lib-api-account, category: contract_consumer }
+        - { repository: gx-identity-server, category: http_upstream_consumer }
+      validates: [gx-gateway, gx-bank-ui]
+    gx-gateway:
+      role: http_upstream_consumer
+      depends_on:
+        - { repository: gx-api-account, category: http_upstream_consumer }
+        - { repository: gx-identity-server, category: http_upstream_consumer }
+      validates: [gx-bank-ui]
+    gx-bank-ui:
+      role: contract_consumer
+      depends_on:
+        - { repository: gx-lib-api-account, category: contract_consumer }
+        - { repository: gx-gateway, category: http_upstream_consumer }
+        - { repository: gx-identity-server, category: http_upstream_consumer }
+      validates: []
+    gx-identity-server:
+      role: validation_only
+      depends_on: []
+      validates: [gx-api-account, gx-gateway, gx-bank-ui]
+    gx-infra:
+      role: validation_only
+      depends_on: []
+      validates: [gx-api-account, gx-gateway, gx-bank-ui, gx-identity-server]
+
+cycle_check:
+  algorithm: directed_dependency_graph
+  result: acyclic
+  validation_only_edges_excluded: true

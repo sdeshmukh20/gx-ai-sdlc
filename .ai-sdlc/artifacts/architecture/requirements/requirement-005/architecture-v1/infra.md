@@ -10,14 +10,14 @@ Reuse the existing local Compose deployment: frontend, Gateway, account service,
 
 ## Local Service Ports
 
-| Service | Container port | Host port | Exposure | Protocol | Authority/status |
-| --- | --- | --- | --- | --- | --- |
-| gx-bank-ui | 5173 | 5173 | Browser/host | HTTP | Host port: approved local runtime profile; container port: existing Compose baseline |
-| gx-gateway | 8081 | 8081 | Browser/host | HTTP | Host port: approved local runtime profile; container port: existing Compose baseline |
-| gx-api-account | 8080 | null | Internal application network | HTTP | Host absence: approved local runtime profile; container port: existing Compose baseline |
-| gx-identity-server | 8080 | 8180 | Browser/host | HTTP | Existing Compose baseline; host mapping requires confirmation against runtime authority |
-| gx-mysql-keycloak | 3306 | 3307 | Host and internal network | MySQL/TCP | Existing Compose baseline; host mapping requires confirmation against runtime authority |
-| gx-mysql-banking | 3306 | 3308 | Host and internal network | MySQL/TCP | Existing Compose baseline; host mapping requires confirmation against runtime authority |
+| Service            | Container port | Host port | Exposure                     | Protocol  | Authority/status                                                                        |
+| ------------------ | -------------- | --------- | ---------------------------- | --------- | --------------------------------------------------------------------------------------- |
+| gx-bank-ui         | 5173           | 5173      | Browser/host                 | HTTP      | Host port: approved local runtime profile; container port: existing Compose baseline    |
+| gx-gateway         | 8081           | 8081      | Browser/host                 | HTTP      | Host port: approved local runtime profile; container port: existing Compose baseline    |
+| gx-api-account     | 8080           | null      | Internal application network | HTTP      | Host absence: approved local runtime profile; container port: existing Compose baseline |
+| gx-identity-server | 8080           | 8180      | Browser/host                 | HTTP      | Existing Compose baseline; host mapping requires confirmation against runtime authority |
+| gx-mysql-keycloak  | 3306           | 3307      | Host and internal network    | MySQL/TCP | Existing Compose baseline; host mapping requires confirmation against runtime authority |
+| gx-mysql-banking   | 3306           | 3308      | Host and internal network    | MySQL/TCP | Existing Compose baseline; host mapping requires confirmation against runtime authority |
 
 The active local-runtime profile explicitly lists frontend and Gateway host ports and no backend host port; identity and database host mappings are not listed there and are recorded as baseline values pending owner/runtime-authority confirmation, not new approved ports. Do not copy runtime/image versions here: consult the constraints catalog for exact approved values.
 

@@ -179,8 +179,8 @@ requirements:
       result: acyclic
       validation_only_edges_excluded: true
   requirement-005:
-    architecture_version: architecture-v1
-    status: draft_awaiting_architecture_approval
+    architecture_version: architecture-v2
+    status: approved
     dependency_categories:
       - contract_owner
       - contract_consumer

@@ -1,14 +1,28 @@
 schema_version: 1
 requirement_id: requirement-005
 architecture_version: architecture-v1
-status: draft
+status: approved
 
 contract:
   artifact: com.gx:gx-lib-api-account
   artifact_version: constraints_catalog.contracts.gx_lib_api_account.requirement_005_target_version
   jar_resource: openapi/gx-api-account.yaml
   change_type: breaking
-  version_gate: "The owner-selected target is in the constraints catalog; validate its major-version compatibility against an owner-approved current baseline before architecture completion."
+  version_gate: "Candidate Git evidence is not published or approved baseline evidence. Owner approval is required for the current baseline and target release sequence."
+  candidate_history_evidence:
+    repository: gx-lib-api-account
+    branch: main
+    clean_worktree: true
+    head_commit: e7fc59d71d15e0912b58d30395fe257b6f61d62f
+    immutable_tag: release/requirement-001/TICKET-001
+    tag_object_commit: 4fdc288693738f6b58ee246f1922e95846453a76
+    peeled_commit: 1f07583cfb99c074f766bca684565cea8b6efc91
+    metadata_location: pom.xml and src/main/resources/openapi/gx-api-account.yaml
+    declared_artifact_version: 1.0.0
+    openapi_info_version: 1.0.0
+    evidence_type: candidate_declared_or_tagged_version_only
+    publication_status: unverified
+    authority: git_history_candidate_only_constraints_catalog_not_changed
 
 new_operations:
   - operation_id: listAdminIfscCodes
@@ -127,6 +141,7 @@ rationale:
   - Owner Q-017 directs four-character IFSC use everywhere, including existing beneficiary APIs; retaining the old eleven-character API behavior is not part of this design.
   - Existing hotfix operations getPendingUsers, getPendingUser, assignUserRole and getMyProfile remain unchanged and require regression validation.
   - The owner-selected target is cataloged; validate it against an approved current contract baseline before architecture completion or dependency changes.
+  - Candidate history from the existing gx-lib-api-account repository shows a clean main branch and tagged POM/OpenAPI declaration 1.0.0; this is not publication or catalog approval evidence.
 
 repository_dependencies:
   categories: [contract_owner, contract_consumer, http_upstream_consumer, validation_only]

@@ -18,9 +18,17 @@ backend:
 
 contracts:
   gx_lib_api_account:
-    requirement_005_target_version: "2.5.0"
+    requirement_005_current_baseline_version: "1.0.0"
+    baseline_approved_by: owner
+    baseline_approved_at: "2026-12-21T13:46:56Z"
+    requirement_005_target_version: "2.0.0"
     target_approved_by: owner
-    target_approved_at: "2026-12-21T13:16:06Z"
+    target_approved_at: "2026-12-21T13:46:56Z"
+    requirement_005_withdrawn_arbitrary_target:
+      value: "2.5.0"
+      status: withdrawn_by_owner
+      withdrawn_at: "2026-12-21T13:43:13Z"
+      reason: Owner clarified this target was supplied arbitrarily and was not the intended release version.
 
 frontend:
   language: "TypeScript"
