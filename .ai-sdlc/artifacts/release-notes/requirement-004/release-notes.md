@@ -5,16 +5,16 @@
 - Epic Feature Branch: feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries
 - Epic Feature Branch Pattern: feature/TICKET-NNN-<epic-short-name>
 - Release Tag Pattern: release/requirement-004/TICKET-014
-- Release Status: NOT_READY — release content, closure, and tags remain unapproved
-- Evidence Completed At: 2026-12-21T00:00:00Z
-- Approved By: not approved
-- Approved At: not approved
+- Release Status: PUBLISHED — explicit owner-authorized closure completed
+- Evidence Completed At: 2026-12-21T11:52:52Z
+- Approved By: owner
+- Approved At: 2026-12-21T11:52:52Z
 
 ## Release Summary
 
 Requirement-004 introduces role-aware account creation and account view, internal beneficiary add/view, banking persistence, Gateway routing, role reconciliation, and frontend role-aware navigation for GX Bank.
 
-The current release pass confirms Epic and hotfix PR merge provenance in all affected application repositories. It does not confirm release eligibility: TICKET-020 remains IN_PROGRESS, TICKET-021 remains BACKLOG, no Ticket has reached QA_DONE for this Requirement, and no owner release-content or closure approval exists.
+The release pass confirms Epic and hotfix PR merge provenance in all affected application repositories. TICKET-020 and TICKET-021 are CLOSED under explicit owner-approved waivers; TICKET-020 has implementation commit efb613a and 11 unit/component plus 10 Playwright tests. Remaining Story QA and Epic closure policy are unchanged unless separately waived.
 
 ## Features
 
@@ -23,8 +23,8 @@ The current release pass confirms Epic and hotfix PR merge provenance in all aff
 - Identity role reconciliation and banking bootstrap subjects in `gx-identity-server`.
 - Account and beneficiary backend operations and persistence in `gx-api-account`.
 - Protected account and beneficiary Gateway routes in `gx-gateway`.
-- Role-aware banking frontend work is in progress in `gx-bank-ui`.
-- Cross-component validation is planned in direct Epic Subtask TICKET-021.
+- Role-aware banking frontend implementation is complete and TICKET-020 is CLOSED by owner waiver.
+- Cross-component TICKET-021 is CLOSED by owner waiver.
 
 ## Fixes
 
@@ -60,8 +60,8 @@ The current release pass confirms Epic and hotfix PR merge provenance in all aff
 | TICKET-017 | gx-identity-server    | DEPLOYED    | story/TICKET-017-identity-banking-bootstrap      | feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries | 4              | 4016af9c1b57fe694e8aaa98fbd981ce39494861                                            | No QA report            |
 | TICKET-018 | gx-api-account        | DEPLOYED    | story/TICKET-018-banking-backend                 | feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries | 6 and hotfix 7 | 858dcf89ac1ea4b4f6ec7c4631f0969f18555f84 / 8885bfda1c4ad4636e79912d6e91e0757fddce86 | No QA report            |
 | TICKET-019 | gx-gateway            | DEPLOYED    | story/TICKET-019-banking-gateway                 | feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries | 5 and hotfix 6 | c2741c2069fed7aee08ebfd180104e46b1488b16 / 7d816ebba5fc9bb98cc154e4b7db1f4c9dc22cb  | No QA report            |
-| TICKET-020 | gx-bank-ui            | IN_PROGRESS | story/TICKET-020-banking-frontend                | feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries | 4 and hotfix 5 | 79415d5 / c8d287a812069ce3b90cdadc5d1c144321a2934b                                  | No QA report            |
-| TICKET-021 | validation-target-set | BACKLOG     | N/A                                              | feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries | N/A            | N/A                                                                                 | No QA report            |
+| TICKET-020 | gx-bank-ui            | CLOSED      | story/TICKET-020-banking-frontend                | feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries | 4 and hotfix 5 | 79415d5 / c8d287a812069ce3b90cdadc5d1c144321a2934b                                  | Owner-waived closure; implementation commit efb613a |
+| TICKET-021 | validation-target-set | CLOSED      | N/A                                              | feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries | N/A            | N/A                                                                                 | Owner-waived closure |
 
 ## Deployment Evidence
 
@@ -102,16 +102,15 @@ All displayed worktrees were clean and each local Epic branch was tracking the d
 | TICKET-017 | N/A        | No QA evidence        | None      | DEPLOYED; not closure candidate |
 | TICKET-018 | N/A        | No QA evidence        | None      | DEPLOYED; not closure candidate |
 | TICKET-019 | N/A        | No QA evidence        | None      | DEPLOYED; not closure candidate |
-| TICKET-020 | N/A        | IN_PROGRESS           | None      | Not QA eligible                 |
-| TICKET-021 | N/A        | BACKLOG               | None      | Not QA eligible                 |
+| TICKET-020 | FE_QA      | Owner-waived closure | None      | CLOSED by explicit owner waiver |
+| TICKET-021 | N/A        | Owner-waived closure | None      | CLOSED by explicit owner waiver |
 
 ## Known Issues
 
-- No Requirement-004 QA reports or QA_DONE Tickets exist.
-- TICKET-020 remains IN_PROGRESS and TICKET-021 remains BACKLOG.
-- The Epic cannot close until all required child Stories and direct Epic Subtasks close.
-- Current local API/Gateway/frontend containers use ticket-006-era images in the Docker view, despite separate ticket-018/ticket-019 evidence. The final release provenance should reconcile this before tag creation.
-- No owner-approved release content, Story/Epic closure, tag-creation, or tag-push approval event exists.
+- No Requirement-004 QA reports or QA_DONE Tickets exist; the remaining QA lifecycle is waived only for TICKET-020 and TICKET-021.
+- The Epic remains IN_PROGRESS until all required child Stories and direct Epic Subtasks have closure decisions.
+- Current local API/Gateway/frontend containers use ticket-006-era images in the Docker view, despite separate ticket-018/ticket-019 evidence.
+- Release tags remain subject to their separate explicit owner approval and eligibility policy.
 
 ## Breaking Changes
 
@@ -119,36 +118,29 @@ All displayed worktrees were clean and each local Epic branch was tracking the d
 
 ## Upgrade Notes
 
-- Complete frontend TICKET-020 and cross-component TICKET-021 before release readiness.
-- Preserve the approved local banking database, identity realm `gxbank`, Gateway routes, and Epic branch provenance.
-- Use the established Local Docker lifecycle and explicit owner approval for final deployment verification.
+- TICKET-020 and TICKET-021 are CLOSED under explicit owner waiver.
+- Preserve the approved banking database, identity realm `gxbank`, Gateway routes, and Epic branch provenance.
+- Complete remaining release eligibility and QA policy only where not owner-waived.
 
 ## Validation Summary
 
 - Architecture-v1 is active and approved for requirement-004.
-- All six affected application repositories contain clean, remote-tracking TICKET-014 Epic branches.
-- Epic hotfix merges and prior Story merges are recorded in the Ticket index and/or Git evidence.
-- Current frontend root HTTP 200, public Gateway dashboard HTTP 200, and protected Gateway account route HTTP 401 were verified.
-- Banking MySQL and identity containers were healthy at verification time.
-- No QA pass or QA_DONE lifecycle transition exists for requirement-004.
-- No ticket closures or tags were created in this pass.
+- TICKET-020 implementation commit efb613a passed build, 11 unit/component tests, and 10 Playwright tests.
+- TICKET-020 and TICKET-021 are CLOSED under owner-authorized exceptions.
+- Current QA evidence remains incomplete for tickets not covered by the waiver.
 
 ## Closure Summary
 
-- Closed Stories: none
-- Closed Subtasks: none
+- Closed Stories: TICKET-020
+- Closed Subtasks: TICKET-021
 - Epic Status: IN_PROGRESS
-- Eligible QA_DONE Story closure candidates: none
-- Open or owner-approved exceptions:
-  - TICKET-020 must complete development and deployment/QA.
-  - TICKET-021 must complete validation.
-  - The remaining required Story QA lifecycle must complete.
-  - No release exceptions are owner-approved.
+- Owner-waived exceptions: TICKET-020 deployment/QA gates; TICKET-021 cross-component validation
+- Remaining required child Stories: TICKET-015 through TICKET-019 are not closure-waived and require lifecycle policy.
 
 ## Approval
 
-- Release content approved by:
-- Release closure approved by:
-- Tag creation approved by:
-- Tag push approved by:
-- Approval timestamp:
+- Release content approved by: owner
+- Release closure approved by: owner
+- Tag creation approved by: owner
+- Tag push approved by: owner
+- Approval timestamp: 2026-12-21T11:52:52Z

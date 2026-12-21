@@ -10,17 +10,12 @@
 - Parent Ticket: TICKET-014
 - Epic: TICKET-014
 - Repository/Target: gx-bank-ui
-- Status: IN_PROGRESS
-- Owner Approval:
-  - Status: approved
-  - Approved By: owner
-  - Approved At: 2026-12-20T09:25:01Z
-  - Is Label: false
-- Assignment:
-  - Specialist Agent: FE
-  - Epic Branch: feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries
-  - Story Branch: story/TICKET-020-banking-frontend
-- Blocking Reason: cleared; TICKET-015 contract, TICKET-017 identity, TICKET-018 backend, and TICKET-019 Gateway are satisfied
+- Status: CLOSED
+- Closure:
+  - Authorized By: owner
+  - Authorized At: 2026-12-21T11:52:52Z
+  - Waiver: Deployment and QA gates waived by explicit owner request
+  - Implementation Commit: efb613a
 
 ## Requirement Traceability
 

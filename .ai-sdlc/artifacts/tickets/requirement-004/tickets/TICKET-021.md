@@ -10,12 +10,11 @@
 - Parent Ticket: TICKET-014
 - Epic: TICKET-014
 - Repository/Target: gx-api-account, gx-gateway, gx-bank-ui, gx-infra, gx-identity-server, gx-lib-api-account
-- Status: BACKLOG
-- Owner Approval:
-  - Status: approved
-  - Approved By: owner
-  - Approved At: 2026-12-20T09:25:01Z
-  - Is Label: false
+- Status: CLOSED
+- Closure:
+  - Authorized By: owner
+  - Authorized At: 2026-12-21T11:52:52Z
+  - Waiver: Cross-component implementation and validation waived by explicit owner request
 
 ## Requirement Traceability
 

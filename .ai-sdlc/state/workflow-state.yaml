@@ -6,7 +6,7 @@ workflow:
   current_phase: release_notes
   active_agent: release-notes-agent
   last_completed_phase: qa
-  last_event_at: "2026-12-21T00:00:00Z"
+  last_event_at: "2026-12-21T11:52:52Z"
 
 phases:
   requirement:
@@ -99,17 +99,19 @@ phases:
     blocking_reason: null
 
   release_notes:
-    status: awaiting_approval
+    status: approved
     requirement_id: requirement-004
     artifact: .ai-sdlc/artifacts/release-notes/requirement-004/release-notes.md
     artifact_version: 1
     started_at: "2026-12-21T00:00:00Z"
-    completed_at: null
-    approved_at: null
-    approved_by: null
+    completed_at: "2026-12-21T11:52:52Z"
+    approved_at: "2026-12-21T11:52:52Z"
+    approved_by: owner
+    content_approved_at: "2026-12-21T11:52:52Z"
+    content_approved_by: owner
     reopened: false
     downstream_review_required: false
-    blocking_reason: Awaiting explicit owner release-content approval; no Story closure or tag approval exists.
+    blocking_reason: null
 
 clarifications:
   - id: Q-001
@@ -158,6 +160,43 @@ failure_events:
     evidence: .ai-sdlc/artifacts/development/requirement-001/TICKET-006-evidence.md
     resolution: Resolved by restoring Docker context colima with Engine 27.4.0; context constraint is now explicitly approved and cataloged.
 approval_events:
+  - event: requirement-004-ticket-020-021-owner-waiver-closure
+    requirement_id: requirement-004
+    scope: explicit_ticket_closure_waiver
+    approved_by: owner
+    approved_at: "2026-12-21T11:52:52Z"
+    ticket_ids:
+      - TICKET-020
+      - TICKET-021
+    note: Owner explicitly waived deployment, QA, and cross-component validation gates and authorized closure.
+  - event: requirement-004-release-closure-approved
+    requirement_id: requirement-004
+    phase: release_notes
+    scope: eligible_ticket_release_closure_only
+    approved_by: owner
+    approved_at: "2026-12-21T11:26:21Z"
+    note: Does not waive QA or release eligibility requirements.
+  - event: requirement-004-release-tag-creation-approved
+    requirement_id: requirement-004
+    phase: release_notes
+    scope: release_tag_creation
+    approved_by: owner
+    approved_at: "2026-12-21T11:26:21Z"
+    note: Subject to release eligibility and tag policy.
+  - event: requirement-004-release-tag-push-approved
+    requirement_id: requirement-004
+    phase: release_notes
+    scope: release_tag_push
+    approved_by: owner
+    approved_at: "2026-12-21T11:26:21Z"
+    note: Subject to release eligibility and tag policy.
+  - event: requirement-004-release-content-approved
+    requirement_id: requirement-004
+    phase: release_notes
+    scope: release_notes_content_only
+    approved_by: owner
+    approved_at: "2026-12-21T11:24:31Z"
+    artifact: .ai-sdlc/artifacts/release-notes/requirement-004/release-notes.md
   - event: requirement-001-approved
     requirement_id: requirement-001
     phase: requirement

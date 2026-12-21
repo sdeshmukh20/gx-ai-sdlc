@@ -217,7 +217,12 @@ tickets:
     parent_ticket: TICKET-014
     epic_id: TICKET-014
     repository: gx-bank-ui
-    status: IN_PROGRESS
+    status: CLOSED
+    closure:
+      authorized_by: owner
+      authorized_at: "2026-12-21T11:52:52Z"
+      waiver: Explicit owner waiver of deployment and QA lifecycle gates for implementation-complete TICKET-020
+      evidence_commit: efb613a
     assignment:
       specialist_agent: FE
       epic_branch: feature/TICKET-014-gx-bank-role-aware-accounts-and-beneficiaries
@@ -244,7 +249,11 @@ tickets:
     parent_ticket: TICKET-014
     epic_id: TICKET-014
     repository: validation-target-set
-    status: BACKLOG
+    status: CLOSED
+    closure:
+      authorized_by: owner
+      authorized_at: "2026-12-21T11:52:52Z"
+      waiver: Explicit owner waiver of cross-component implementation and validation for TICKET-021
     owner_approval:
       status: approved
       approved_by: owner
