@@ -1,26 +1,26 @@
 # Current Architecture
 
 - Status: active
-- Current Requirement: requirement-004
-- Architecture Version: architecture-v1
-- Overview: .ai-sdlc/artifacts/architecture/requirements/requirement-004/architecture-v1/overview.md
-- Infra: .ai-sdlc/artifacts/architecture/requirements/requirement-004/architecture-v1/infra.md
-- Backend: .ai-sdlc/artifacts/architecture/requirements/requirement-004/architecture-v1/backend.md
-- Frontend: .ai-sdlc/artifacts/architecture/requirements/requirement-004/architecture-v1/frontend.md
-- API Contract Impact: .ai-sdlc/artifacts/architecture/requirements/requirement-004/architecture-v1/api-contract-impact.yaml
+- Current Requirement: requirement-005
+- Architecture Version: architecture-v2
+- Overview: .ai-sdlc/artifacts/architecture/requirements/requirement-005/architecture-v2/overview.md
+- Infra: .ai-sdlc/artifacts/architecture/requirements/requirement-005/architecture-v2/infra.md
+- Backend: .ai-sdlc/artifacts/architecture/requirements/requirement-005/architecture-v2/backend.md
+- Frontend: .ai-sdlc/artifacts/architecture/requirements/requirement-005/architecture-v2/frontend.md
+- API Contract Impact: .ai-sdlc/artifacts/architecture/requirements/requirement-005/architecture-v2/api-contract-impact.yaml
 - Approved By: owner
-- Approved At: "2026-12-20T09:13:42Z"
-- Activated At: "2026-12-20T09:13:42Z"
+- Approved At: "2026-12-21T13:50:55Z"
+- Activated At: "2026-12-22T13:11:11Z"
 - Git Commit: pending
 
 ## Document Map
 
 - Overview: Project scope and cross-layer integration
-- Infra: Local infrastructure and deployment topology
-- Backend: Microservices, APIs, security, and databases
-- Frontend: React/Vite application and Gateway integration
-- API Contract Impact: API operation and shared-component impact analysis
+- Infra: Docker, Compose, databases, identity, networking, and ports
+- Backend: Services, APIs, Gateway, OIDC bearer security, and database ownership
+- Frontend: React/Vite structure, PKCE, generated SDK, and Playwright testing
+- API Contract Impact: Canonical API operation and shared-component impact analysis
 
 ## Scope
 
-Architecture-v1 is active for requirement-004 and applies to role-aware account creation, customer account view, internal beneficiary add/view, banking persistence, Gateway, frontend, and identity integration work under its approved architecture scope.
+Architecture-v2 is active for requirement-005 and applies to administrator IFSC management, customer selection, account creation with required IFSC mapping, beneficiary validation, and role-aware banking integration work under its approved architecture scope.
